@@ -1,14 +1,15 @@
 {
-  "name": "binary-upload-boom",
+  "name": "needful-things",
   "version": "1.0.0",
-  "description": "100Devs Social Network",
+  "description": "Donation platform for electronics",
   "main": "server.js",
   "scripts": {
-    "start": "nodemon server.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "seed": "node scripts/seed.js",
-    "seed:images": "node scripts/uploadSeedImages.js"
-  },
+  "start": "nodemon server.js",
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "something-dev-added": "...",
+  "seed": "node scripts/seed.js",
+  "seed:images": "node scripts/uploadSeedImages.js"
+},
   "author": "",
   "license": "MIT",
   "dependencies": {
