@@ -16,7 +16,8 @@ Fills the dev database with sample data so the team can test the app without an 
 - `scripts/seed.js` - added. Deletes **all** users and posts in the target database, then inserts the 2 test users and 10 sample listings.
 - `scripts/uploadSeedImages.js` - added. One-time script that uploaded the 10 seed images to Cloudinary. Only needs to run again if the images get deleted.
 - `package.json` - edited. Added two scripts, `seed` and `seed:images`.
-- `scripts/README.md` - added. This file.
+- `config/.env.example` - added. Template for the environment variables the app and scripts need.
+- `DemoDataREADME.md` - added. This file.
 
 No models, routes, controllers, or views were changed.
 
@@ -28,15 +29,14 @@ From the project root:
 npm run seed
 ```
 
-You can run it as many times as you want. Each run wipes all users and posts (including any accounts you created yourself) and inserts fresh sample data.
+You can run it as many times as you want on **dev**. Each run wipes all users and posts (including any accounts you created yourself) and inserts fresh sample data.
 
-## Test login
+## Test logins
 
-- Email: testuser1@example.com
-- Password: password123
+Both use the password `password123`.
 
-- Email: testuser2@example.com
-- Password: password123
+- testuser1@example.com
+- testuser2@example.com
 
 ## Notes
 
@@ -44,7 +44,7 @@ You can run it as many times as you want. Each run wipes all users and posts (in
 - Listings are split 5 and 5 between the two test users, with spread-out dates, varied likes, and overlapping keywords, so search, filters, and sorting can be tested.
 - Passwords are hashed through the User model pre-save hook.
 - Sample comments will be added once the Comment schema lands.
-- Needs `DB_STRING` in `config/.env`. The image upload script also needs `CLOUD_NAME`, `API_KEY`, and `API_SECRET`.
+- Needs `DB_STRING` in `config/.env` (see `config/.env.example`). The image upload script also needs `CLOUD_NAME`, `API_KEY`, and `API_SECRET`.
 
 ## Known follow-ups
 
