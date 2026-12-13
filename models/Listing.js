@@ -12,11 +12,11 @@ const ListingSchema = new mongoose.Schema({
   category: {
     type: String, 
     required: true,
-    enum: [phones, computers, entertainment, wellness, camera, appliances ]
+    enum: [ 'phones', 'computers', 'entertainment', 'wellness', 'camera', 'appliances' ]
   },
   condition: { 
     type: String, 
-    enum: [ likeNew, good, fair, poor ] 
+    enum: [ 'likeNew', 'good', 'fair', 'poor' ] 
   },
   whatsIncluded: {
     type: String,

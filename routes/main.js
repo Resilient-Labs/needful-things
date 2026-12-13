@@ -10,9 +10,9 @@ router.get("/", homeController.getIndex);
 router.get("/profile", ensureAuth, listingsController.getProfile);
 router.get("/feed", ensureAuth, listingsController.getFeed);
 router.get("/login", authController.getLogin);
-router.post("/login", authController.listingLogin);
+router.post("/login", authController.postLogin);
 router.get("/logout", authController.logout);
 router.get("/signup", authController.getSignup);
-router.listing("/signup", authController.listingsignup);
+router.post("/signup", authController.postSignup);
 
 module.exports = router;
