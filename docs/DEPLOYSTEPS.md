@@ -1,24 +1,22 @@
-**This is an Internal document. Do not release to the public**
-
-**Goal of this Internal Document:** This is the Infrastructure and Release Runbook. This is an internal document. This document is owned by Desiree and Thay (along with Cameron who will be reviewing the repo workflow). It will change whenever server configs, Render and/or .env keys change, etc. Ultimately, merges into UAT branch.
+ This is the Infrastructure and Release Runbook. This document is owned by Desiree and Thay (along with Cameron who will be reviewing the repo workflow). It will change whenever server configs, Render and/or .env keys change, etc. Ultimately, merges into UAT branch.
 
 # needful-things: deploy steps
 
 Last updated: 12.13.26 · Owner: Desiree (UAT), Thay (dev and production)
 
 ## Environments
-   **Needed for UAT Environments** Three live onrender.com links (these are each different services). 
+   **Needed for UAT Environments** Live Render link(s)
 | Environment | Branch | Render service | URL | Database |
 |---|---|---|---|---|
-| Dev | `dev` | needful-things-dev | [URL] | needful-things-dev |
-| UAT | `uat` | needful-things-uat | [URL] | needful-things-uat |
-| Production | `main` | needful-things-prod | [URL] | needful-things-prod |
+| Dev | `dev` | Pending | **Pending** |MongoDB |
+| UAT | `uat` | Pending | **Pending** | MongoDB|
+
 
 
 
 Each site deploys automatically when code is merged into its branch.
 
-## Setting up a service 
+## Setting up a service on Render
 
 1. Render: **New → Web Service**
 2. Connect **Resilient-Labs/needful-things**
@@ -40,9 +38,9 @@ Names only. Values are in .env. **Never** put values in this doc or the repo.
 | Key | Dev | UAT | Production | Who has the value |
 |---|---|---|---|---|
 | `DB_STRING` | ends in `/needful-things`| ends in `/needful-things-uat`  Jorge, Cameron, Thay | no prod string
-| `CLOUD_NAME` | ✓ | ✓ | ✓ | Jorge |
-| `API_KEY` | ✓ | ✓ | ✓ | Jorge |
-| `API_SECRET` | ✓ | ✓ | ✓ | Jorge |
+| `CLOUD_NAME` | ✓ | Pending | Pending | Jorge |
+| `API_KEY` | ✓ |  | Pending | Jorge |
+| `API_SECRET` | ✓ | Pending| Jorge |
 
 
 Don't set `PORT`. Render provides it. PORT is used to run NeedfulThings locally on your own machine.
@@ -53,8 +51,10 @@ Don't set `PORT`. Render provides it. PORT is used to run NeedfulThings locally 
 2. Render starts a new deploy automatically
 3. Check the deploy (below)
 4. Post in the team channel: "[Environment] deployed: [what changed]". **<- This step is subject to change**
+Handoff Instructions*. After deploying to dev, Cameron will send to UAT branch for UAT. UAT commences and bugs, issues, comments will be created. UAT branch working can be sent back to dev. (steps can be updated after official Monday meeting.)
+   * Thay sets .env for Render into the environment either through copy and pasting .env variables and values individually into input blocks or pasting env values and variables into plaintext Render env.
 
-## Checking a deploy
+## Checking a deploy 
 
 - [ ] Render logs show "Server is running" with no errors
 - [ ] The site loads
