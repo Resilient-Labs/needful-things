@@ -7,9 +7,9 @@
 
 |Stage| Render URL | Deploys from [branch] | Who can deploy | Database | Cloud |
 |---|---|---|---|---|---|
-|Dev | Pending | dev | Cameron, Project Manager(s) | /needful-things | Cloudinary
+|Dev | Pending | dev | Cameron, Project Manager(s), FE/BE | /needful-things | Cloudinary
 |UAT | Pending | uat | Desiree, DevOps team | /needful-things-uat | Pending
-|Prod | Pending | main | PMs | Pending | Pending
+|Prod/main | Pending | main | PMs | Pending | Pending
 
 ### Stage Rules: 
 * There are three separate environments that are created (dev, uat, prod). They all should have their own URL, database, and secrets. 
@@ -63,6 +63,8 @@
 ## Rolling Back
 Decision rests on PMs; provide them with adequate and all requested information. Suggestion: If not working within 15 mins, rollback to previous version and then debug, to maintain stability of production site and ensure positive user exp. 
 
+
+
 ### App Rollback
 1. [Redeploy the previous tag v[ ] — exact steps / button]
 2. Confirm the previous version is live: [how to verify — version endpoint / footer / pipeline]
@@ -70,8 +72,9 @@ Decision rests on PMs; provide them with adequate and all requested information.
 4. Announce in [channel]: rolled back to v[ ] , reason, next steps.
 
 ### Database Rollback 
+General database rollback: Pending (Jorge)
 Migrations are not automatically rolled back. If a migration caused the problem:
-1. Stop and get [Jorge (Databse owner) / Cameron (DevOps PM)] involved before touching the prod data. Do not modify this data w/o informing Cameron at minimum. 
+1. Stop and get [Jorge (Database owner) / Cameron (DevOps PM)] involved before touching the prod data. Do not modify this data w/o informing Cameron at minimum. 
 2. Restore path: Pending
 
 ## Backups 
@@ -83,8 +86,8 @@ Migrations are not automatically rolled back. If a migration caused the problem:
 ## Configs and secrets
 * Where do secrets live? In .env (must be gitignored); new secret manager pending
 * Required variables : DB_STRING (Jorge), CLOUD_NAME (Jorge), API_KEY (Jorge), API_SECRET (Jorge)
-* Who has prod access: Kat, Cameron; Swabira; everyone else must request changes through DevOps team
-* Secret Leakage: Notify your PM *immediately* and rotate the key. Update secrets manager and then redeploy. Do not simply delete from repo; it has already been stored in git history or exposed via other means (docs, Slack, Remo/virtual events, etc)
+* Who has prod access: Kat, Cameron; Swabira; Thay; everyone else must request changes through DevOps team
+* Secret Leakage: Notify your PM *immediately*  and rotate the key. Update secrets manager and then redeploy. Do not simply delete from repo; it has already been stored in git history or exposed via other means (docs, Slack, Remo/virtual events, etc)
 
 | Key | Dev | UAT | Production | Who has the value |
 |---|---|---|---|---|
