@@ -49,4 +49,4 @@ Both use the password `password123`.
 ## Known follow-ups
 
 - **Don't delete seed posts through the app yet.** The delete-post controller removes the post's Cloudinary image, which would break that seed image for everyone. Fix: skip `cloudinary.uploader.destroy` for ids starting with `seed/`.
-- The Post model has `require: true` on `image` and `cloudinaryId`. It should be `required: true`.
+- The Listing model has `require: true` on `image` and `cloudinaryId`. It should be `required: true`.
