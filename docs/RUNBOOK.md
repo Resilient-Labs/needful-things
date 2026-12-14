@@ -82,9 +82,11 @@ Migrations are not automatically rolled back. If a migration caused the problem:
 
 ## Configs and secrets
 * Where do secrets live? In .env (must be gitignored); new secret manager pending
-* Required variables: DB_STRING, CLOUD_NAME, API_KEY, API_SECRET
+* Required variables: DB_STRING (Jorge), CLOUD_NAME (Jorge), API_KEY (Jorge), API_SECRET (Jorge)
 * Who has prod access: Kat, Cameron; Swabira; everyone else must request changes through DevOps team
 * Secret Leakage: Notify your PM *immediately* and rotate the key. Update secrets manager and then redeploy. Do not simply delete from repo; it has already been stored in git history or exposed via other means (docs, Slack, Remo/virtual events, etc)
+
+
 
 ## Monitoring and alerts 
 * Logs: 

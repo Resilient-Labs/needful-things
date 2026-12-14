@@ -44,7 +44,7 @@ Run this regression suite on **UAT** (`[needful-things-uat URL]`) after every me
 - [ ] **Empty comment guard:** Attempt to submit a blank comment → Submission is blocked or displays a validation message without creating an empty comment record.
 - [ ] **Delete own comment (if supported):** Click **Delete** on your own comment → Comment disappears and is removed from MongoDB; non-owners cannot delete other users' comments.
 
-## 4. Claiming a Listing **<- Verify this is in scope** 
+## 4. Claiming a Listing 
 
 - [ ] **Claim an available listing:** Logged in as a **non-owner**, click **Claim** on an unclaimed listing → Button updates to **Claimed**, status updates on the feed/detail view, and the listing owner sees that their item has been claimed.
 - [ ] **Prevent self-claim:** View your own listing while logged in as the owner → **Claim** button is hidden or disabled; owner cannot claim their own listing.
