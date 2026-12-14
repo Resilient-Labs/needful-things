@@ -1,13 +1,19 @@
-// seed.js - fills the database with sample data so the team can test
+// seed.js - fills the DEV database with sample data so the team can test
 // run it from the project root with: npm run seed
-// it clears the users and posts collections first, then inserts fresh
-// sample data, so it is safe to run as many times as you want
+// it clears the users, listings and comments collections first, then inserts fresh
+// sample data. Safe to re-run on dev only: it deletes ALL users, listings and comments
+// in the database it connects to.
 
+require("dotenv").config({ path: "config/.env" });
 const mongoose = require("mongoose");
 const User = require("../models/User");
-const Post = require("../models/Post");
-// const Comment = require("../models/Comment"); // add once Comment schema lands
-require("dotenv").config({ path: "config/.env" });
+const Listing = require("../models/Listing");
+const Comment = require("../models/Comment");
+
+if (!process.env.DB_STRING) {
+  console.error("DB_STRING is not set in config/.env.");
+  process.exit(1);
+}
 
 // two test users, test emails only, no real personal data
 // passwords get hashed by the pre-save hook in models/User.js
@@ -16,123 +22,152 @@ const userData = [
     userName: "testuser1",
     email: "testuser1@example.com",
     password: "password123",
+    zipCode: "02119",
   },
   {
     userName: "testuser2",
     email: "testuser2@example.com",
     password: "password123",
+    zipCode: "02130",
   },
 ];
 
-// 10 sample listings, electrical and electronics needs only
-// the user field gets filled in below once the test users exist
+// 10 sample donated electronics, matching models/Listing.js
 // dates spread out so newest-first sorting has something to sort
-// likes varied so sorting by likes can be tested too
+// category must be one of: phones, computers, entertainment, wellness, camera, appliances
+// condition must be one of: likeNew, good, fair, poor
 // images live in the team Cloudinary under seed/ ids, uploaded once
 // with scripts/uploadSeedImages.js
-const postData = [
+const listingData = [
   {
-    title: "Laptop for school, anything that runs a browser",
-    caption:
-      "Starting classes in January and my old laptop died. Does not need to be fancy, just needs to handle docs, email, and video calls. Astoria area.",
+    title: "Laptop, good for school and video calls",
+    brand: "Dell",
+    category: "computers",
+    condition: "good",
+    whatsIncluded: "Laptop and charger",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177625/seed/laptop-needed.jpg",
     cloudinaryId: "seed/laptop-needed",
-    likes: 12,
     createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Charger for an old Game Boy Advance SP",
-    caption:
-      "Found my childhood Game Boy in a drawer but the charger is long gone. It is the SP model with the folding screen, odd plug shape. Jackson Heights area.",
+    title: "Game Boy Advance SP",
+    brand: "Nintendo",
+    category: "entertainment",
+    condition: "fair",
+    whatsIncluded: "Console and charger, no games",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177626/seed/gameboy-charger.jpg",
     cloudinaryId: "seed/gameboy-charger",
-    likes: 25,
     createdAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Phone charger, USB-C, mine just died",
-    caption:
-      "Cable frayed at the neck and stopped charging last night. Any spare USB-C cable works, I have the wall plug. Sunnyside area.",
+    title: "USB-C charging cable",
+    brand: "Anker",
+    category: "phones",
+    condition: "likeNew",
+    whatsIncluded: "One 6 ft USB-C to USB-C cable",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177627/seed/usb-c-charger.jpg",
     cloudinaryId: "seed/usb-c-charger",
-    likes: 3,
     createdAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Lamp repair, switch clicks but no light",
-    caption:
-      "Desk lamp stopped turning on. Tried a new bulb already. Probably the switch or the cord, I do not know enough to open it safely. Elmhurst area.",
+    title: "Desk lamp",
+    brand: "IKEA",
+    category: "appliances",
+    condition: "good",
+    whatsIncluded: "Lamp with LED bulb",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177628/seed/lamp-repair.jpg",
     cloudinaryId: "seed/lamp-repair",
-    likes: 7,
     createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Tablet for my kid's homework",
-    caption:
-      "School sends assignments through an app now and we share one phone. An older tablet that still holds a charge would help a lot. Corona area.",
+    title: "Tablet, holds a full charge",
+    brand: "Samsung",
+    category: "computers",
+    condition: "good",
+    whatsIncluded: "Tablet, case and charger",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177628/seed/tablet-needed.jpg",
     cloudinaryId: "seed/tablet-needed",
-    likes: 18,
     createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Extension cord and power strip for a small room",
-    caption:
-      "One outlet in the whole bedroom and it is behind the bed. A power strip with a long cord would fix my setup. Astoria area.",
+    title: "Power strip with long cord",
+    brand: "Belkin",
+    category: "appliances",
+    condition: "likeNew",
+    whatsIncluded: "6-outlet power strip, 8 ft cord",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177629/seed/power-strip.jpg",
     cloudinaryId: "seed/power-strip",
-    likes: 2,
     createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Headphones for online classes",
-    caption:
-      "Taking evening classes from a shared apartment. Any wired headphones with a mic, even basic ones, would make a difference. Jackson Heights area.",
+    title: "Over-ear headphones",
+    brand: "Sony",
+    category: "entertainment",
+    condition: "good",
+    whatsIncluded: "Headphones and 3.5 mm cable",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177630/seed/headphones.jpg",
     cloudinaryId: "seed/headphones",
-    likes: 9,
     createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Microwave stopped heating, repair advice or help",
-    caption:
-      "Lights and turntable work but food comes out cold. Trying to figure out if it is worth fixing before I replace it. Sunnyside area.",
+    title: "Countertop microwave",
+    brand: "Panasonic",
+    category: "appliances",
+    condition: "fair",
+    whatsIncluded: "Microwave with glass turntable",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177631/seed/microwave-repair.jpg",
     cloudinaryId: "seed/microwave-repair",
-    likes: 5,
     createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Laptop battery replacement help",
-    caption:
-      "Battery is swollen and the trackpad is lifting. I have the replacement battery, just nervous about opening the case myself. Elmhurst area.",
+    title: "Laptop, needs a new battery",
+    brand: "Lenovo",
+    category: "computers",
+    condition: "poor",
+    whatsIncluded: "Laptop only, works when plugged in",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177631/seed/laptop-battery.jpg",
     cloudinaryId: "seed/laptop-battery",
-    likes: 14,
     createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
   },
   {
-    title: "Scientific calculator for an exam next week",
-    caption:
-      "Exam allows a scientific calculator but not a phone. Borrowing one for a week is fine too, I will bring it right back. Corona area.",
+    title: "Scientific calculator",
+    brand: "Texas Instruments",
+    category: "computers",
+    condition: "likeNew",
+    whatsIncluded: "Calculator with cover",
     image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177632/seed/calculator.jpg",
     cloudinaryId: "seed/calculator",
-    likes: 6,
     createdAt: new Date(),
   },
 ];
 
+// sample comments, matching models/Comment.js
+// listingIndex is the listing's position in listingData above (0 = the first one)
+const commentData = [
+  { listingIndex: 0, comment: "Is this still available? My daughter starts college in January." },
+  { listingIndex: 0, comment: "Does the battery hold a charge without being plugged in?" },
+  { listingIndex: 1, comment: "My son would love this. Can I pick it up this weekend?" },
+  { listingIndex: 4, comment: "What size is the tablet screen?" },
+  { listingIndex: 6, comment: "Do these have a microphone for video calls?" },
+  { listingIndex: 7, comment: "Does it still heat evenly?" },
+  { listingIndex: 9, comment: "Is this the TI-30X? That is the one my class allows." },
+];
+
 async function connectingSeedData() {
   try {
-    await mongoose.connect(process.env.DB_STRING); // database connection
-    console.log("Connected to MongoDB");
+    // options silence Mongoose 5 deprecation warnings
+    await mongoose.connect(process.env.DB_STRING, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      useCreateIndex: true,
+    });
+    console.log(`Connected to MongoDB database: ${mongoose.connection.name}`);
 
-    // clear old seed data so every run starts clean
-    await Post.deleteMany({});
+    // clear old data so every run starts clean
+    await Comment.deleteMany({});
+    await Listing.deleteMany({});
     await User.deleteMany({});
-    // await Comment.deleteMany({}); // add once Comment schema lands
-    console.log("Cleared old users and posts");
+    console.log("Cleared old users, listings and comments");
 
     // insert users one by one with create(), not insertMany()
     // insertMany skips the pre-save hook, so passwords would not get hashed
@@ -143,19 +178,29 @@ async function connectingSeedData() {
     console.log(`Inserted ${users.length} test users`);
 
     // attach each listing to a test user, split 5 and 5
-    const posts = postData.map((post, index) => ({
-      ...post,
+    const listings = listingData.map((listing, index) => ({
+      ...listing,
       user: users[index % 2]._id,
     }));
 
-    await Post.insertMany(posts); // insert all seed listings
-    console.log(`Inserted ${posts.length} sample listings`);
+    const savedListings = await Listing.insertMany(listings);
+    console.log(`Inserted ${savedListings.length} sample listings`);
+
+    // attach each sample comment to a listing by its position in listingData
+    const comments = commentData.map((c) => ({
+      listing: savedListings[c.listingIndex]._id,
+      comment: c.comment,
+    }));
+
+    await Comment.insertMany(comments);
+    console.log(`Inserted ${comments.length} sample comments`);
 
     console.log("Seed done. Test login: testuser1@example.com / password123");
   } catch (err) {
-    console.log(err);
+    console.error(err);
+    process.exitCode = 1;
   }
-  await mongoose.disconnect(); // node process exits cleanly
+  await mongoose.disconnect();
 }
 
 connectingSeedData();
