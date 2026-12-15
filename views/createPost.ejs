@@ -1,8 +1,6 @@
 
 <%- include('partials/header') %>
 
-<link rel="stylesheet" href="/css/createPost.css">
-
 <main class="create-post">
 
     <h1>Create a post</h1>
@@ -41,22 +39,20 @@
         </div>
 
 
-        <!-- LEFT SIDE: Device details -->
+        <!-- Device details -->
 
         <section class="device-details">
 
             <h2>Device details</h2>
 
-            <!-- Title -->
-
             <div class="post-field">
 
                 <label for="title" class="gift-only">
-                    Title
+                    Title *
                 </label>
 
                 <label for="title" class="need-only">
-                    What do you need?
+                    What do you need? *
                 </label>
 
                 <input type="text"
@@ -74,10 +70,9 @@
 
                 <div class="post-field">
 
-                    <label for="category">Category</label>
+                    <label for="category">Category *</label>
 
                     <select id="category" name="category" required>
-
                         <option value="">Select category</option>
                         <option value="phones">Phones</option>
                         <option value="computers">Computers</option>
@@ -87,23 +82,20 @@
                         <option value="health and wellness">
                             Health and Wellness
                         </option>
-
                     </select>
 
                 </div>
 
                 <div class="gift-only post-field">
 
-                    <label for="condition">Condition</label>
+                    <label for="condition">Condition *</label>
 
-                    <select id="condition" name="condition">
-
+                    <select id="condition" name="condition" required>
                         <option value="">Select condition</option>
                         <option value="like new">Like New</option>
                         <option value="good">Good</option>
                         <option value="fair">Fair</option>
                         <option value="poor">Poor</option>
-
                     </select>
 
                 </div>
@@ -162,7 +154,7 @@
 
             <div class="post-field">
 
-                <label for="meetupSpot">Meetup Area</label>
+                <label for="meetupSpot">Meetup Area *</label>
 
                 <input type="text"
                        id="meetupSpot"
@@ -177,13 +169,12 @@
             </div>
 
 
-            <!-- Pictures and video -->
+            <!-- Picture upload -->
 
             <div class="post-field">
 
-                <h3 class="gift-only">Pictures</h3>
-
-                <h3 class="need-only">Pictures (Optional)</h3>
+                <h3 class="gift-only">Picture *</h3>
+                <h3 class="need-only">Picture (Optional)</h3>
 
                 <p class="need-only field-help">
                     A reference photo of what you are looking for,
@@ -192,56 +183,75 @@
 
                 <div class="media-grid">
 
-                    <!-- First two pictures -->
+                    <!-- Backend only accepts one image for now -->
 
-                    <% for (let i = 1; i <= 2; i++) { %>
+                    <label class="media-box">
 
-                        <label class="media-box">
+                        <span class="media-icon">+</span>
+                        <span id="photoLabel">Add photo</span>
 
-                            <span class="media-icon">+</span>
+                        <small class="gift-only">Required</small>
 
-                            <span>Add photo</span>
+                        <input type="file"
+                               id="postImage"
+                               name="img"
+                               accept="image/*"
+                               aria-label="Upload device photo"
+                               required>
 
-                            <small class="gift-only">Required</small>
-
-                            <input type="file"
-                                   name="<%= i === 1 ? 'img' : 'extraImage' %>"
-                                   accept="image/*"
-                                   aria-label="Photo <%= i %>">
-
-                        </label>
-
-                    <% } %>
+                    </label>
 
 
-                    <!-- Three additional gift pictures -->
+                    <!--
+                    Commented out for now until the backend
+                    supports multiple images.
 
-                    <% for (let i = 3; i <= 5; i++) { %>
+                    Second picture:
 
-                        <label class="gift-only media-box">
+                    <label class="media-box">
 
-                            <span class="media-icon">+</span>
+                        <span class="media-icon">+</span>
+                        <span>Add photo</span>
 
-                            <span>Add photo</span>
+                        <small class="gift-only">Required</small>
 
-                            <input type="file"
-                                   name="extraImage"
-                                   accept="image/*"
-                                   aria-label="Photo <%= i %>">
+                        <input type="file"
+                               name="extraImage"
+                               accept="image/*"
+                               aria-label="Photo 2">
 
-                        </label>
+                    </label>
+                    -->
 
-                    <% } %>
+
+                    <%# Additional pictures - enable when backend supports them %>
+
+                    <%# for (let i = 3; i <= 5; i++) { %>
+
+                    <!--
+                    <label class="gift-only media-box">
+
+                        <span class="media-icon">+</span>
+                        <span>Add photo</span>
+
+                        <input type="file"
+                               name="extraImage"
+                               accept="image/*"
+                               aria-label="Additional photo">
+
+                    </label>
+                    -->
+
+                    <%# } %>
 
 
-                    <!-- Optional video -->
+                    <!--
+                    Optional video - commented out for now.
 
                     <label class="gift-only media-box">
 
                         <span class="media-icon">&#9654;</span>
-
                         <span>Video</span>
-
                         <small>Optional</small>
 
                         <input type="file"
@@ -250,35 +260,38 @@
                                aria-label="Optional video">
 
                     </label>
+                    -->
 
                 </div>
 
                 <p class="gift-only field-help">
-                    At least 2 pictures required, up to 5,
-                    plus 1 optional video.
+                    Upload a picture showing the condition of your device.
                 </p>
+
+                <!--
+                At least 2 pictures required, up to 5,
+                plus 1 optional video.
+                -->
 
             </div>
 
 
             <!-- Post buttons -->
 
-            <button type="button"
-                    class="gift-only post-button"
-                    disabled>
+            <button type="submit"
+                    class="gift-only post-button">
                 Post Gift
             </button>
 
-            <button type="button"
-                    class="need-only post-button"
-                    disabled>
+            <button type="submit"
+                    class="need-only post-button">
                 Post Need
             </button>
 
         </section>
 
 
-        <!-- RIGHT SIDE: Gift safety instructions -->
+        <!-- Gift safety checklist -->
 
         <aside class="gift-only device-checklist">
 
@@ -317,7 +330,7 @@
         </aside>
 
 
-        <!-- RIGHT SIDE: Need safety instructions -->
+        <!-- Need safety checklist -->
 
         <aside class="need-only device-checklist">
 
@@ -344,5 +357,55 @@
     </form>
 
 </main>
+
+
+<script>
+
+    const giftTab = document.getElementById("giftTab");
+    const needTab = document.getElementById("needTab");
+    const condition = document.getElementById("condition");
+    const postImage = document.getElementById("postImage");
+    const title = document.getElementById("title");
+    const description = document.getElementById("description");
+    const photoLabel = document.getElementById("photoLabel");
+
+    // Condition and picture are only required for Gifts
+    function updatePostFields() {
+
+        condition.required = giftTab.checked;
+        condition.disabled = needTab.checked;
+
+        postImage.required = giftTab.checked;
+
+        description.disabled = giftTab.checked;
+
+        // Update the title placeholder
+        if (giftTab.checked) {
+            title.placeholder = "e.g. Lenovo ThinkPad T480";
+        } else {
+            title.placeholder = "e.g. Laptop for school";
+        }
+
+    }
+
+    // Update fields when switching between Gifts and Needs
+    giftTab.addEventListener("change", updatePostFields);
+    needTab.addEventListener("change", updatePostFields);
+
+    // Show the selected file name
+    postImage.addEventListener("change", function () {
+
+        if (postImage.files.length > 0) {
+            photoLabel.textContent = postImage.files[0].name;
+        } else {
+            photoLabel.textContent = "Add photo";
+        }
+
+    });
+
+    // Set the correct fields when the page loads
+    updatePostFields();
+
+</script>
 
 <%- include('partials/footer') %>
