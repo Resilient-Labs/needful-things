@@ -2,7 +2,7 @@ const meetupSpots = [
     {
         key: "williamsburgh-library",
         name: "Williamsburgh Library",
-        address: "240 Division Ave. at Marcy Ave. Brooklyn,NY 11211",
+        address: "240 Division Ave. at Marcy Ave. Brooklyn, NY 11211",
         lat: 40.706917,
         lng: -73.957546
 
@@ -11,9 +11,9 @@ const meetupSpots = [
     {
         key: "dekalb-library",
         name: "DeKalb Library",
-        address: "790 Bushwick Ave. at, Dekalb Ave, Brooklyn, NY 11221",
-        lat: 40.706981,
-        lng: -73.929503
+        address: "790 Bushwick Ave. at DeKalb Ave. Brooklyn, NY 11221",
+        lat: 40.694786,
+        lng: -73.928404
     },
 
 
@@ -27,7 +27,7 @@ const meetupSpots = [
 
     {
         key: "paerdegat-library",
-        name: "Paerdegat Library ",
+        name: "Paerdegat Library",
         address: "850 E. 59th St. at Paerdegat Ave. South Brooklyn, NY 11234",
         lat: 40.635592,
         lng: -73.921242
@@ -56,6 +56,54 @@ const meetupSpots = [
         address: "8202 13th Ave. (@ 82nd St.) Brooklyn, NY 11228",
         lat:40.6163073,
         lng: -74.0120002
+    },
+
+    {
+        key: "fdny-engine-211",
+        name: "FDNY Engine 211/Ladder 119",
+        address: "26 Hooper St, Brooklyn, NY 11211",
+        lat: 40.701379,
+        lng: -73.962289
+    },
+
+    {
+        key: "fdny-engine-231",
+        name: "FDNY Engine 231/Ladder 120/Battalion 44",
+        address: "107 Watkins St, Brooklyn, NY 11212",
+        lat: 40.670570,
+        lng: -73.907891
+    },
+
+    {
+        key: "fdny-engine-255",
+        name: "FDNY Engine 255/Ladder 157",
+        address: "1367 Rogers Ave, Brooklyn, NY 11210",
+        lat: 40.636430,
+        lng: -73.950650
+    },
+
+    {
+        key: "fdny-engine-246",
+        name: "FDNY Engine 246/Ladder 169",
+        address: "2732 E 11th St, Brooklyn, NY 11235",
+        lat: 40.584275,
+        lng: -73.959413
+    },
+
+    {
+        key: "fdny-engine-330",
+        name: "FDNY Engine 330/Ladder 172",
+        address: "2312 65th St, Brooklyn, NY 11204",
+        lat: 40.612127,
+        lng: -73.979153
+    },
+
+    {
+        key: "fdny-engine-242",
+        name: "FDNY Engine 242",
+        address: "9219 5th Ave, Brooklyn, NY 11209",
+        lat: 40.617389,
+        lng: -74.029520
     },
 
     {
@@ -94,7 +142,7 @@ const meetupSpots = [
 
     {
         key: "dodge-ymca",
-        name: "Dodge YMCA ",
+        name: "Dodge YMCA",
         address: "225 Atlantic Ave, Brooklyn, NY 11201",
         lat:40.6895877,
         lng: -73.9915189
@@ -119,8 +167,8 @@ const meetupSpots = [
     },
     {
         key: "brooklyn-college",
-        name: "Brooklyn College (Burdar's office)",
-        address: "2900 Brooklyn Ave, Brooklyn, Ny 11210",
+        name: "Brooklyn College (Bursar’s office)",
+        address: "2900 Bedford Ave, Brooklyn, NY 11210",
         lat: 40.6310463,
         lng: -73.9523602
     }
