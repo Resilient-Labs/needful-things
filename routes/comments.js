@@ -1,25 +1,20 @@
 const express = require('express');
-const router = express.Router();
+const router = express.Router({ mergeParams: true });
 const commentsController = require('../controllers/comments');
 const { ensureAuth } = require('../middleware/auth');
 
 //Comment Routes
-router.get('/listings/:id', ensureAuth, commentsController.getComments);
+
+router.post('/comments', ensureAuth, commentsController.createComment);
 
 router.post(
-  '/listings/:id/comments',
-  ensureAuth,
-  commentsController.createComment,
-);
-
-router.post(
-  '/listings/:id/:commentId/replies',
+  '/comments/:commentId/replies',
   ensureAuth,
   commentsController.createCommentReply,
 );
 
 router.delete(
-  '/listings/:id/:commentId',
+  '/comments/:commentId',
   ensureAuth,
   commentsController.deleteComment,
 );
