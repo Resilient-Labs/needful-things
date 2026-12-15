@@ -23,6 +23,7 @@ This project is currently in development, and the README will be updated as new 
 - Cloudinary
 - Multer
 - Git and GitHub
+- Railway
 
 ## Getting Started
 
@@ -30,8 +31,6 @@ This project is currently in development, and the README will be updated as new 
 
 - Node.js and npm
 - Git
-- MongoDB
-- Cloudinary account
 
 ### 1. Clone the Repository
 
@@ -54,29 +53,35 @@ git checkout dev
 ### 2. Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
+
+This installs the project dependencies using the existing
+`package-lock.json` file without modifying it.
 
 ### 3. Set Up Environment Variables
 
-Copy the provided `.env.example` file:
+Contact the DevOps team to receive the development
+environment values through the shared Bitwarden link.
 
-```bash
-cp config/.env.example config/.env
-```
-
-Add your credentials to the `.env` file inside the `config` folder.
+Create a `.env` file inside the `config` folder and
+add the values provided by DevOps.
 
 ```env
 PORT=2121
-DB_STRING=your_mongodb_connection_string
+DB_STRING_DEV=your_dev_database_connection_string
 SESSION_SECRET=your_session_secret
 CLOUD_NAME=your_cloudinary_cloud_name
 API_KEY=your_cloudinary_api_key
 API_SECRET=your_cloudinary_api_secret
 ```
 
-Make sure not to commit your `.env` file to GitHub.
+Use the shared development credentials provided by the
+DevOps team. Personal MongoDB and Cloudinary accounts
+are not required.
+
+Do not commit your `.env` file or share private
+credentials on GitHub.
 
 ### 4. Run the Application
 
@@ -84,17 +89,13 @@ Make sure not to commit your `.env` file to GitHub.
 npm start
 ```
 
-To run the application in development mode:
-
-```bash
-npm run dev
-```
-
 ### 5. Open the Application
 
 Once the server is running, open your browser and go to:
 
 http://localhost:2121
+
+If a different port is configured, use that port instead.
 
 ## Project Structure
 
@@ -109,7 +110,8 @@ http://localhost:2121
 
 ## Contributing
 
-Before making changes, pull the latest version of the development branch.
+Before making changes, pull the latest version of
+the development branch.
 
 ```bash
 git checkout dev
@@ -118,21 +120,47 @@ git pull origin dev
 
 Create a new branch for your assigned task.
 
+### Branch Naming Conventions
+
+- `feature/fe-feature-name` - Frontend features
+- `feature/be-feature-name` - Backend features
+- `fix/issue-name` - Bug fixes
+
+For example:
+
 ```bash
-git checkout -b your-branch-name
+git checkout -b feature/fe-user-profile
 ```
 
-Once your changes are complete, commit and push your branch to GitHub and create a pull request for review.
+Once your changes are complete, review, commit, and
+push your branch to GitHub.
+
+All pull requests go into the `dev` branch and must
+be reviewed and approved before merging.
+
+Do not push directly to `dev`.
+
+For additional instructions on branching, commits,
+and pull requests, refer to the team's
+[Git Workflow Guide](https://notes.granola.ai/d/a3ea6353-c6a9-4008-b0b7-35dc9dfe4b3b).
 
 ## Deployment
 
-Render
+The application will be hosted on Railway.
 
 The live application link will be added once available.
 
+Deployment information will be updated as the project
+continues through development.
+
 ## Testing and Bug Reports
 
-Testing will be conducted throughout development. Any bugs found will be documented and shared with the appropriate team.
+Testing will be conducted throughout development.
+
+Any bugs found will be documented and shared with the
+appropriate team. Once fixes are implemented, testing
+will be conducted again to verify that the issues
+have been resolved.
 
 ## Contributors
 
