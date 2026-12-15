@@ -6,8 +6,7 @@ const ListingSchema = new mongoose.Schema({
     required: true,
   },
   brand: {
-    type: String, 
-    required: true
+    type: String,
   },
   category: {
     type: String, 
@@ -16,19 +15,33 @@ const ListingSchema = new mongoose.Schema({
   },
   condition: { 
     type: String, 
-    enum: [ 'likeNew', 'good', 'fair', 'poor' ] 
+    enum: [ 'likeNew', 'good', 'fair', 'poor' ],
+    required: function() {
+      return this.postType === "give"
+    }, 
   },
-  whatsIncluded: {
+  postType: {
+    type: String, 
+    enum: ['give', 'need'],
+    required: true,
+  },
+  meetupSpot: {
     type: String,
     required: true,
   },
-  image: {
+  status: {
     type: String,
-    required: true,
+    enum: ['available', 'pending'], 
+    default: 'available',
+  },
+  img: {
+    type: String,
+    required: function() {
+      return this.postType === "give"
+    },
   },
   cloudinaryId: {
     type: String,
-    required: true,
   },
   user: {
     type: mongoose.Schema.Types.ObjectId,
