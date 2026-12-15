@@ -5,11 +5,10 @@ const listingsController = require("../controllers/listings");
 const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
 //Listing Routes - simplified for now
+router.get("/new", ensureAuth, listingsController.getNewListing);
 router.get("/:id", ensureAuth, listingsController.getListing);
-
-router.post("/createListing", upload.single("file"), listingsController.createListing);
-
-router.put("/likeListing/:id", listingsController.likeListing)
-router.delete("/deleteListing/:id", listingsController.deleteListing);
+router.post("/", ensureAuth, upload.single("img"), listingsController.createListing);
+router.put("/:id/status", ensureAuth, listingsController.updateStatus);
+router.delete("/:id", ensureAuth, listingsController.deleteListing);
 
 module.exports = router;
