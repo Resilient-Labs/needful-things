@@ -1,17 +1,21 @@
 // seed.js - fills the DEV database with sample data so the team can test
 // run it from the project root with: npm run seed
-// it clears the users, listings and comments collections first, then inserts fresh
-// sample data. Safe to re-run on dev only: it deletes ALL users, listings and comments
-// in the database it connects to.
+// it deletes ALL users and listings in the database it connects to, then inserts
+// fresh sample data. Safe to re-run on dev only.
 
 require("dotenv").config({ path: "config/.env" });
+
+if (process.env.NODE_ENV === "production") {
+  console.log("Seed is blocked in production");
+  process.exit(1);
+}
+
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const Listing = require("../models/Listing");
-const Comment = require("../models/Comment");
 
-if (!process.env.DB_STRING) {
-  console.error("DB_STRING is not set in config/.env.");
+if (!process.env.DB_STRING_DEV) {
+  console.error("DB_STRING_DEV is not set in config/.env.");
   process.exit(1);
 }
 
@@ -19,144 +23,136 @@ if (!process.env.DB_STRING) {
 // passwords get hashed by the pre-save hook in models/User.js
 const userData = [
   {
+    name: "Test User One",
     userName: "testuser1",
     email: "testuser1@example.com",
     password: "password123",
-    zipCode: "02119",
+    neighborhood: "Williamsburg",
   },
   {
+    name: "Test User Two",
     userName: "testuser2",
     email: "testuser2@example.com",
     password: "password123",
-    zipCode: "02130",
   },
 ];
 
-// 10 sample donated electronics, matching models/Listing.js
-// dates spread out so newest-first sorting has something to sort
-// category must be one of: phones, computers, entertainment, wellness, camera, appliances
-// condition must be one of: likeNew, good, fair, poor
+// used to spread createdAt out so newest-first sorting has something to sort
+function daysAgo(days) {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+}
+
+const imageUrl = "https://res.cloudinary.com/ngvfjy9o/image/upload";
+
+// 6 gives and 4 needs
 // images live in the team Cloudinary under seed/ ids, uploaded once
 // with scripts/uploadSeedImages.js
+// no cloudinaryId here, so deleting a seed listing never removes a shared image
 const listingData = [
   {
+    postType: "give",
     title: "Laptop, good for school and video calls",
     brand: "Dell",
     category: "computers",
     condition: "good",
-    whatsIncluded: "Laptop and charger",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177625/seed/laptop-needed.jpg",
-    cloudinaryId: "seed/laptop-needed",
-    createdAt: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
+    description: "Laptop and charger. Works well for homework and video calls.",
+    meetupSpot: "williamsburgh-library",
+    img: `${imageUrl}/v1797177625/seed/laptop-needed.jpg`,
+    createdAt: daysAgo(9),
   },
   {
+    postType: "need",
+    title: "Phone for job applications",
+    category: "phones",
+    description: "Looking for any working smartphone so employers can reach me.",
+    meetupSpot: "dekalb-library",
+    createdAt: daysAgo(8),
+  },
+  {
+    postType: "give",
     title: "Game Boy Advance SP",
     brand: "Nintendo",
     category: "entertainment",
     condition: "fair",
-    whatsIncluded: "Console and charger, no games",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177626/seed/gameboy-charger.jpg",
-    cloudinaryId: "seed/gameboy-charger",
-    createdAt: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000),
+    description: "Console and charger, no games.",
+    meetupSpot: "stone-avenue-library",
+    img: `${imageUrl}/v1797177626/seed/gameboy-charger.jpg`,
+    status: "pending",
+    createdAt: daysAgo(7),
   },
   {
+    postType: "give",
     title: "USB-C charging cable",
     brand: "Anker",
     category: "phones",
-    condition: "likeNew",
-    whatsIncluded: "One 6 ft USB-C to USB-C cable",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177627/seed/usb-c-charger.jpg",
-    cloudinaryId: "seed/usb-c-charger",
-    createdAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
+    condition: "like new",
+    description: "One 6 ft USB-C to USB-C cable.",
+    meetupSpot: "paerdegat-library",
+    img: `${imageUrl}/v1797177627/seed/usb-c-charger.jpg`,
+    createdAt: daysAgo(6),
   },
   {
-    title: "Desk lamp",
-    brand: "IKEA",
-    category: "appliances",
-    condition: "good",
-    whatsIncluded: "Lamp with LED bulb",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177628/seed/lamp-repair.jpg",
-    cloudinaryId: "seed/lamp-repair",
-    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+    postType: "need",
+    title: "Camera for a photography class",
+    category: "cameras",
+    description: "A basic digital camera would help me finish my class projects.",
+    meetupSpot: "cortelyou-library",
+    createdAt: daysAgo(5),
   },
   {
-    title: "Tablet, holds a full charge",
-    brand: "Samsung",
-    category: "computers",
-    condition: "good",
-    whatsIncluded: "Tablet, case and charger",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177628/seed/tablet-needed.jpg",
-    cloudinaryId: "seed/tablet-needed",
-    createdAt: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
-  },
-  {
-    title: "Power strip with long cord",
-    brand: "Belkin",
-    category: "appliances",
-    condition: "likeNew",
-    whatsIncluded: "6-outlet power strip, 8 ft cord",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177629/seed/power-strip.jpg",
-    cloudinaryId: "seed/power-strip",
-    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-  },
-  {
+    postType: "give",
     title: "Over-ear headphones",
     brand: "Sony",
     category: "entertainment",
     condition: "good",
-    whatsIncluded: "Headphones and 3.5 mm cable",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177630/seed/headphones.jpg",
-    cloudinaryId: "seed/headphones",
-    createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+    description: "Headphones and 3.5 mm cable.",
+    meetupSpot: "homecrest-library",
+    img: `${imageUrl}/v1797177630/seed/headphones.jpg`,
+    createdAt: daysAgo(4),
   },
   {
+    postType: "need",
+    title: "Blood pressure monitor",
+    category: "health and wellness",
+    description: "Need to check my blood pressure at home.",
+    meetupSpot: "dyker-library",
+    status: "pending",
+    createdAt: daysAgo(3),
+  },
+  {
+    postType: "give",
     title: "Countertop microwave",
-    brand: "Panasonic",
     category: "appliances",
     condition: "fair",
-    whatsIncluded: "Microwave with glass turntable",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177631/seed/microwave-repair.jpg",
-    cloudinaryId: "seed/microwave-repair",
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+    description: "Microwave with glass turntable.",
+    meetupSpot: "north-brooklyn-ymca",
+    img: `${imageUrl}/v1797177631/seed/microwave-repair.jpg`,
+    createdAt: daysAgo(2),
   },
   {
-    title: "Laptop, needs a new battery",
-    brand: "Lenovo",
+    postType: "need",
+    title: "Laptop for online classes",
     category: "computers",
-    condition: "poor",
-    whatsIncluded: "Laptop only, works when plugged in",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177631/seed/laptop-battery.jpg",
-    cloudinaryId: "seed/laptop-battery",
-    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+    description: "Starting classes soon and need a laptop that can run a browser.",
+    meetupSpot: "brooklyn-college",
+    createdAt: daysAgo(1),
   },
   {
-    title: "Scientific calculator",
-    brand: "Texas Instruments",
-    category: "computers",
-    condition: "likeNew",
-    whatsIncluded: "Calculator with cover",
-    image: "https://res.cloudinary.com/ngvfjy9o/image/upload/v1797177632/seed/calculator.jpg",
-    cloudinaryId: "seed/calculator",
-    createdAt: new Date(),
+    postType: "give",
+    title: "Desk lamp",
+    category: "appliances",
+    condition: "good",
+    description: "Lamp with LED bulb.",
+    meetupSpot: "flatbush-ymca",
+    img: `${imageUrl}/v1797177628/seed/lamp-repair.jpg`,
+    createdAt: daysAgo(0),
   },
-];
-
-// sample comments, matching models/Comment.js
-// listingIndex is the listing's position in listingData above (0 = the first one)
-const commentData = [
-  { listingIndex: 0, comment: "Is this still available? My daughter starts college in January." },
-  { listingIndex: 0, comment: "Does the battery hold a charge without being plugged in?" },
-  { listingIndex: 1, comment: "My son would love this. Can I pick it up this weekend?" },
-  { listingIndex: 4, comment: "What size is the tablet screen?" },
-  { listingIndex: 6, comment: "Do these have a microphone for video calls?" },
-  { listingIndex: 7, comment: "Does it still heat evenly?" },
-  { listingIndex: 9, comment: "Is this the TI-30X? That is the one my class allows." },
 ];
 
 async function connectingSeedData() {
   try {
     // options silence Mongoose 5 deprecation warnings
-    await mongoose.connect(process.env.DB_STRING, {
+    await mongoose.connect(process.env.DB_STRING_DEV, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
       useCreateIndex: true,
@@ -164,10 +160,9 @@ async function connectingSeedData() {
     console.log(`Connected to MongoDB database: ${mongoose.connection.name}`);
 
     // clear old data so every run starts clean
-    await Comment.deleteMany({});
     await Listing.deleteMany({});
     await User.deleteMany({});
-    console.log("Cleared old users, listings and comments");
+    console.log("Cleared old users and listings");
 
     // insert users one by one with create(), not insertMany()
     // insertMany skips the pre-save hook, so passwords would not get hashed
@@ -175,7 +170,6 @@ async function connectingSeedData() {
     for (const user of userData) {
       users.push(await User.create(user));
     }
-    console.log(`Inserted ${users.length} test users`);
 
     // attach each listing to a test user, split 5 and 5
     const listings = listingData.map((listing, index) => ({
@@ -184,17 +178,8 @@ async function connectingSeedData() {
     }));
 
     const savedListings = await Listing.insertMany(listings);
-    console.log(`Inserted ${savedListings.length} sample listings`);
 
-    // attach each sample comment to a listing by its position in listingData
-    const comments = commentData.map((c) => ({
-      listing: savedListings[c.listingIndex]._id,
-      comment: c.comment,
-    }));
-
-    await Comment.insertMany(comments);
-    console.log(`Inserted ${comments.length} sample comments`);
-
+    console.log(`Inserted ${users.length} users and ${savedListings.length} listings`);
     console.log("Seed done. Test login: testuser1@example.com / password123");
   } catch (err) {
     console.error(err);
