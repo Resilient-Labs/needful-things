@@ -8,14 +8,17 @@ const ListingSchema = new mongoose.Schema({
   brand: {
     type: String,
   },
+  description: {
+    type: String,
+  },
   category: {
     type: String, 
     required: true,
-    enum: [ 'phones', 'computers', 'entertainment', 'wellness', 'camera', 'appliances' ]
+    enum: [ 'phones', 'computers', 'entertainment', 'appliances', 'cameras', 'health and wellness' ]
   },
   condition: { 
     type: String, 
-    enum: [ 'likeNew', 'good', 'fair', 'poor' ],
+    enum: [ 'like new', 'good', 'fair', 'poor' ],
     required: function() {
       return this.postType === "give"
     }, 
