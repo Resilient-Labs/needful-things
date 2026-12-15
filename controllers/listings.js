@@ -33,7 +33,7 @@ module.exports = {
 
       await Listing.create({
         title: req.body.title,
-        image: result.secure_url,
+        img: result.secure_url,
         cloudinaryId: result.public_id,
         caption: req.body.caption,
         likes: 0,
