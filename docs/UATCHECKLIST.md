@@ -1,8 +1,8 @@
-Goal of this document: This is the Quality Assurance and Go/No-Go specs documentation. This is owned by Desiree. This document changes whenever a new feature that is user-facing is added or modified. 
+Goal of this document: This is the Quality Assurance and Go/No-Go specs documentation. This document changes whenever a new feature that is user-facing is added or modified or when the details of this document are modified. 
 
 # needful-things: UAT Test Checklist & Release Gate
 
-Last updated: December 13, 2026 · Owners: Desiree (UAT Lead)
+Last updated: December 13, 2026 ·
 
 ## How to Use This Checklist
 
@@ -81,7 +81,7 @@ All failed checklist items must be logged in **Resilient-Labs/needful-things →
 2. 
 **Expected Result:** 
 **Actual Result:** 
-**Screenshot / Render Log Snippet:**
+**Screenshot / Railway Log Snippet:**
 
 ### Go/No-Go Rule(s)
 * Go: if all of required tests run; successful on desktop; successful on mobile; must work after merge; full run decides verifation; 'smoke tests' required done as well during routine merges
