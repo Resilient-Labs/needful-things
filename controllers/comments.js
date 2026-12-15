@@ -1,38 +1,6 @@
 const Comment = require('../models/Comment');
-const Listing = require('../models/Listing');
 
 module.exports = {
-  //CONTROLLER LOGIC FOR RETRIEVING ALL COMMENTS RELATED TO A POST
-  getComments: async (req, res) => {
-    try {
-      const listingId = req.params.id;
-      const listing = await Listing.findById(listingId).lean();
-
-      //CHECK THAT LISTING EXISTS
-      if (!listing) {
-        return res.status(404).send('Listing not found.');
-      }
-
-      //GRAB ALL REGULAR COMMENTS
-      const comments = await Comment.find({ listing: listingId, parent: null })
-        .populate('user', 'userName')
-        .lean();
-
-      //GRAB THE SINGULAR REPLY COMMENT
-      const reply = await Comment.findOne({
-        listing: listingId,
-        parent: { $ne: null },
-      })
-        .populate('user', 'userName')
-        .lean();
-
-      //RENDER THE LISTING PAGE PASSING THRU ALL DATA RELATED TO THE LISTING, ITS COMMENTS AND POTENTIAL REPLY
-      res.render('listing.ejs', { listing, comments, reply });
-    } catch (err) {
-      console.log(err);
-      res.status(500).send('Issue with loading comments.');
-    }
-  },
   //CONTROLLER LOGIC FOR CREATING A NEW COMMENT
   createComment: async (req, res) => {
     try {
