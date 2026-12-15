@@ -6,29 +6,45 @@ const ListingSchema = new mongoose.Schema({
     required: true,
   },
   brand: {
-    type: String, 
-    required: true
+    type: String,
+  },
+  description: {
+    type: String,
   },
   category: {
     type: String, 
     required: true,
-    enum: [ 'phones', 'computers', 'entertainment', 'wellness', 'camera', 'appliances' ]
+    enum: [ 'phones', 'computers', 'entertainment', 'appliances', 'cameras', 'health and wellness' ]
   },
   condition: { 
     type: String, 
-    enum: [ 'likeNew', 'good', 'fair', 'poor' ] 
+    enum: [ 'like new', 'good', 'fair', 'poor' ],
+    required: function() {
+      return this.postType === "give"
+    }, 
   },
-  whatsIncluded: {
+  postType: {
+    type: String, 
+    enum: ['give', 'need'],
+    required: true,
+  },
+  meetupSpot: {
     type: String,
     required: true,
   },
-  image: {
+  status: {
     type: String,
-    require: true,
+    enum: ['available', 'pending'], 
+    default: 'available',
+  },
+  img: {
+    type: String,
+    required: function() {
+      return this.postType === "give"
+    },
   },
   cloudinaryId: {
     type: String,
-    require: true,
   },
   user: {
     type: mongoose.Schema.Types.ObjectId,
