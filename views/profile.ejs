@@ -58,8 +58,10 @@
 
                   <article class="profile-card">
                     <a href="/listing/<%= listings[i]._id %>">
-                      <img class="profile-card-image" src="<%= listings[i].image %>" alt="<%= listings[i].title %>">
-                    </a>
+<% if (listings[i].img) { %>
+  <img class="profile-card-image" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
+                <% } %>                  
+                        </a>
 
                     <h3>
                       <%= listings[i].title %>

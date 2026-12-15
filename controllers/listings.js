@@ -1,15 +1,8 @@
 const cloudinary = require("../middleware/cloudinary");
 const Listing = require("../models/Listing");
+const Comment = require("../models/Comment");
 
 module.exports = {
-  getProfile: async (req, res) => {
-    try {
-      const listings = await Listing.find({ user: req.user.id });
-      res.render("profile.ejs", { listings: listings, user: req.user });
-    } catch (err) {
-      console.log(err);
-    }
-  },
   getFeed: async (req, res) => {
     try {
       const listings = await Listing.find().sort({ createdAt: "desc" }).lean();
@@ -18,58 +11,88 @@ module.exports = {
       console.log(err);
     }
   },
+  getNewListing: (req, res) => {
+    res.render("createPost.ejs", { user: req.user })
+  },
   getListing: async (req, res) => {
     try {
-      const listing = await Listing.findById(req.params.id);
-      res.render("listing.ejs", { listing: listing, user: req.user });
+      const listing = await Listing.findById(req.params.id).populate("user").lean();
+      if (!listing) {
+        return res.redirect("/listings");
+      }
+      const comments = await Comment.find({ listing: req.params.id }).sort({ createdAt: "asc" }).lean();
+      res.render("listing.ejs", { listing: listing, comments: comments, user: req.user });
     } catch (err) {
       console.log(err);
+      res.redirect("/listings");
     }
   },
   createListing: async (req, res) => {
     try {
-      // Upload image to cloudinary
-      const result = await cloudinary.uploader.upload(req.file.path);
+      let img;
+      let cloudinaryId;
 
+      if (req.file) {
+        const result = await cloudinary.uploader.upload(req.file.path);
+        img = result.secure_url;
+        cloudinaryId = result.public_id;
+      }
       await Listing.create({
+        postType: req.body.postType,
         title: req.body.title,
-        image: result.secure_url,
-        cloudinaryId: result.public_id,
-        caption: req.body.caption,
-        likes: 0,
+        category: req.body.category,
+        description: req.body.description,
+        condition: req.body.condition || undefined,
+        brand: req.body.brand,
+        meetupSpot: req.body.meetupSpot,
+        img: img,
+        cloudinaryId: cloudinaryId,
         user: req.user.id,
       });
-      console.log("Listing has been added!");
-      res.redirect("/profile");
+      console.log("listing has been added");
+      res.redirect("/listings");
     } catch (err) {
       console.log(err);
+      res.redirect("/listings/new");
     }
   },
-  likeListing: async (req, res) => {
+  updateStatus: async (req, res) => {
     try {
+      const listing = await Listing.findById(req.params.id);
+      if (!listing || listing.user.toString() !== req.user.id) {
+        return res.redirect("/profile");
+      }
+      if (req.body.status !== "available" && req.body.status !== "pending") {
+        return res.redirect("/profile");
+      }
       await Listing.findOneAndUpdate(
         { _id: req.params.id },
-        {
-          $inc: { likes: 1 },
-        }
-      );
-      console.log("Likes +1");
-      res.redirect(`/listing/${req.params.id}`);
-    } catch (err) {
-      console.log(err);
+        { status: req.body.status },
+      )
+      console.log("status updated")
+      res.redirect("/profile");
+    } catch (error) {
+      console.log(error);
+      res.redirect("/profile");
     }
   },
   deleteListing: async (req, res) => {
     try {
+      const listing = await Listing.findById(req.params.id);
       // Find listing by id
-      let listing = await Listing.findById({ _id: req.params.id });
-      // Delete image from cloudinary
-      await cloudinary.uploader.destroy(listing.cloudinaryId);
-      // Delete listing from db
+      if (!listing || listing.user.toString() !== req.user.id) {
+        return res.redirect("/profile");
+      }
+
+      if (listing.cloudinaryId) {
+        await cloudinary.uploader.destroy(listing.cloudinaryId);
+      }
+      await Comment.deleteMany({ listing: req.params.id });
       await Listing.remove({ _id: req.params.id });
       console.log("Deleted Listing");
       res.redirect("/profile");
     } catch (err) {
+      console.log(err)
       res.redirect("/profile");
     }
   },
