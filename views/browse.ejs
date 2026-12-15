@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Needful Things</title>
+</head>
+<body>
+    <header>
+        <h1>Good tech. Great Neighbors</h1>
+        <p> Give used electronics a second life in your neighboorhood</p>
+    </header>
+    <main>
+        <section id="searchNav">
+        <label for="siteSearch">Search the site:</label>
+            <input type="search" id="siteSearch" name="q" />
+            <button>Search</button> 
+            <a class = "button" href="/ShowMap" target="_blank">Show Map</a>
+
+            <label for="postType">Choose a post type</label>
+            <select name="postType" id="postType">
+            <option value="give">Give</option>
+            <option value="need">Need</option>
+            <option value="need">All</option>
+            </select>
+
+              <label for="itemCategory">Choose a item category</label>
+            <select name="itemCategory" id="itemCategory">
+            <option value="camera">Camera</option>
+            <option value="computer">Computer</option>
+            <option value="games">Games</option>
+             <option value="music">Music</option>
+            <option value="phone">Phone</option>
+            <option value="tablet">Tablets</option>
+             <option value="tv-monitor">TVs/Monitors</option>
+            <option value="accessories">Accessories</option>
+            <option value="miscellaneous">Miscellaneous</option>
+            </select>
+
+            <label for="itemCondition">Choose a item condition</label>
+            <select name="itemCondition" id="itemCondition">
+            <option value="new">New</option>
+            <option value="likeNew">Used - Like New</option>
+            <option value="good"> Used - Good</option>
+            <option value="fair"> Used - Fair</option>
+            </select>
+        </section>
+        <h2> Free Nearby</h2>
+        <section class="itemCards">
+            <div>show items cards here</div>
+        </section>
+    </main>
+    
+</body>
+</html>
