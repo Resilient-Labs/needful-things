@@ -1,0 +1,163 @@
+/* Main Profile Container */
+
+.profile-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+/* Profile Heading */
+
+.profile-heading {
+    margin-bottom: 32px;
+}
+
+.profile-heading h1 {
+    margin-bottom: 8px;
+}
+
+.profile-heading p {
+    margin: 0;
+}
+
+/* Profile Layout */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+/* Profile Sidebar */
+
+.profile-sidebar {
+    border: 1px solid;
+    border-radius: 12px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.profile-sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+}
+
+.profile-sidebar h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.profile-sidebar p {
+    margin-bottom: 24px;
+}
+
+.profile-sidebar button {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Profile Navigation */
+
+.profile-tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.profile-tabs button {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Profile Listings */
+
+.profile-listings h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Listing Cards */
+
+.profile-card {
+    border: 1px solid;
+    border-radius: 12px;
+    padding: 16px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.profile-card h3 {
+    font-size: 18px;
+    margin: 16px 0 12px;
+}
+
+.profile-card p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* Listing Images */
+
+.profile-card-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/*RESPONSIVE LAYOUT*/
+
+/* Tablet Layout */
+
+@media (max-width: 1024px) {
+    .profile-page {
+        padding: 24px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .profile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Mobile Layout */
+
+@media (max-width: 768px) {
+    .profile-page {
+        padding: 16px;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-tabs {
+        gap: 8px;
+    }
+
+    .profile-tabs button {
+        padding: 10px 8px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
