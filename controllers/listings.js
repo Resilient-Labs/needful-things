@@ -1,30 +1,52 @@
-const cloudinary = require("../middleware/cloudinary");
-const Listing = require("../models/Listing");
-const Comment = require("../models/Comment");
+const cloudinary = require('../middleware/cloudinary');
+const Listing = require('../models/Listing');
+const Comment = require('../models/Comment');
 
 module.exports = {
   getFeed: async (req, res) => {
     try {
-      const listings = await Listing.find().sort({ createdAt: "desc" }).lean();
-      res.render("feed.ejs", { listings: listings });
+      const listings = await Listing.find().sort({ createdAt: 'desc' }).lean();
+      res.render('feed.ejs', { listings: listings });
     } catch (err) {
       console.log(err);
     }
   },
   getNewListing: (req, res) => {
-    res.render("createPost.ejs", { user: req.user })
+    res.render('createPost.ejs', { user: req.user });
   },
   getListing: async (req, res) => {
     try {
-      const listing = await Listing.findById(req.params.id).populate("user").lean();
+      const listing = await Listing.findById(req.params.id)
+        .populate('user')
+        .lean();
       if (!listing) {
-        return res.redirect("/listings");
+        return res.redirect('/listings');
       }
-      const comments = await Comment.find({ listing: req.params.id }).sort({ createdAt: "asc" }).lean();
-      res.render("listing.ejs", { listing: listing, comments: comments, user: req.user });
+      const comments = await Comment.find({
+        listing: req.params.id,
+        parent: null,
+      })
+        .sort({ createdAt: 'asc' })
+        .populate('user', 'userName')
+        .lean();
+
+      //GRAB THE SINGULAR REPLY COMMENT
+      const reply = await Comment.findOne({
+        listing: req.params.id,
+        parent: { $ne: null },
+      })
+        .populate('user', 'userName')
+        .lean();
+
+      res.render('listing.ejs', {
+        listing: listing,
+        comments: comments,
+        reply: reply,
+        user: req.user,
+      });
     } catch (err) {
       console.log(err);
-      res.redirect("/listings");
+      res.redirect('/listings');
     }
   },
   createListing: async (req, res) => {
@@ -49,31 +71,31 @@ module.exports = {
         cloudinaryId: cloudinaryId,
         user: req.user.id,
       });
-      console.log("listing has been added");
-      res.redirect("/listings");
+      console.log('listing has been added');
+      res.redirect('/listings');
     } catch (err) {
       console.log(err);
-      res.redirect("/listings/new");
+      res.redirect('/listings/new');
     }
   },
   updateStatus: async (req, res) => {
     try {
       const listing = await Listing.findById(req.params.id);
       if (!listing || listing.user.toString() !== req.user.id) {
-        return res.redirect("/profile");
+        return res.redirect('/profile');
       }
-      if (req.body.status !== "available" && req.body.status !== "pending") {
-        return res.redirect("/profile");
+      if (req.body.status !== 'available' && req.body.status !== 'pending') {
+        return res.redirect('/profile');
       }
       await Listing.findOneAndUpdate(
         { _id: req.params.id },
         { status: req.body.status },
-      )
-      console.log("status updated")
-      res.redirect("/profile");
+      );
+      console.log('status updated');
+      res.redirect('/profile');
     } catch (error) {
       console.log(error);
-      res.redirect("/profile");
+      res.redirect('/profile');
     }
   },
   deleteListing: async (req, res) => {
@@ -81,7 +103,7 @@ module.exports = {
       const listing = await Listing.findById(req.params.id);
       // Find listing by id
       if (!listing || listing.user.toString() !== req.user.id) {
-        return res.redirect("/profile");
+        return res.redirect('/profile');
       }
 
       if (listing.cloudinaryId) {
@@ -89,11 +111,11 @@ module.exports = {
       }
       await Comment.deleteMany({ listing: req.params.id });
       await Listing.remove({ _id: req.params.id });
-      console.log("Deleted Listing");
-      res.redirect("/profile");
+      console.log('Deleted Listing');
+      res.redirect('/profile');
     } catch (err) {
-      console.log(err)
-      res.redirect("/profile");
+      console.log(err);
+      res.redirect('/profile');
     }
   },
 };
