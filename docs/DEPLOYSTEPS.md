@@ -31,7 +31,7 @@ Names only. Values are in .env. **Never** put values in this doc or the repo.
 | `CLOUD_NAME` | `CLOUD_NAME_DEV` | `CLOUD_NAME_UAT` | `CLOUD_NAME_PROD` | Jorge |
 | `API_KEY` | `API_KEY_DEV` | `API_KE_UAT` | `API_KEY_PROD` | Jorge |
 | `API_SECRET` | `API_SECRET_DEV` | `API_SECRET_UAT`|  `API_SECRET_PROD`| Jorge |
-| SESSION_SECRET | SESSION_SECRET_DEV | SESSION_SECRET_UAT| SESSION_SECRET_PROD | Jorge or generate your own session secret using this command: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"| 
+| `SESSION_SECRET` | `SESSION_SECRET_DEV` | `SESSION_SECRET_UAT`| `SESSION_SECRET_PROD` | Jorge or generate your own session secret using this command: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"| 
 
 Note: Render set PORT previously. However, after transitioning to Railway, check whether PORT must be provided to Railway service. 
 
