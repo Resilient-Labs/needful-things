@@ -2,7 +2,7 @@ const cloudinary = require("../middleware/cloudinary");
 const Listing = require("../models/Listing");
 
 module.exports = {
-    getListings: async (req, res) => {
+    getListing: async (req, res) => {
         try {
             const listings = await Listing.find({ status: { $in: ["available", "pending"] } }).populate("user").sort({ createdAt: "desc" }).lean()
             res.render("browse.ejs", { listings: listings, user: req.user });
