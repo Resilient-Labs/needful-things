@@ -1,6 +1,7 @@
 //import dependencies profile.js
 const User = require('../models/User');
 const Listing = require("../models/Listing");
+//const profile
 
 module.exports = {
   getProfile: async (req, res) => {
@@ -17,8 +18,7 @@ module.exports = {
       }).sort({ createdAt: "desc" });
 
       res.render("profile.ejs", {
-        giveListings: giveListings,
-        needListings: needListings,
+        listings: [...giveListings, ...needListings],
         user: req.user,
       });
     } catch (err) {
