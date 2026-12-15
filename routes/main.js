@@ -3,13 +3,15 @@ const router = express.Router();
 const authController = require("../controllers/auth");
 const homeController = require("../controllers/home");
 const listingsController = require("../controllers/listings");
-const browseController = require("../controllers/browse")
+const profileController = require("../controllers/profile");
+const browseController = require("../controllers/browse");
 const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
 //Main Routes - simplified for now
 
 router.get("/", homeController.getIndex);
-router.get("/profile", ensureAuth, listingsController.getProfile);
+router.get("/profile", ensureAuth, profileController.getProfile);
+router.put("/profile", ensureAuth, profileController.updateProfile);
 router.get("/feed", ensureAuth, listingsController.getFeed);
 router.get("/listings", ensureAuth, browseController.getListing);
 router.get("/login", authController.getLogin);
