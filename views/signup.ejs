@@ -14,6 +14,10 @@
                 <% } %>
                 <form action="/signup" method="POST">
                     <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Full name" required>
+                      </div>
+                    <div class="mb-3">
                         <label for="userName" class="form-label">User Name</label>
                         <input type="text" class="form-control" id="userName" name="userName">
                       </div>
@@ -29,10 +33,6 @@
                     <div class="mb-3">
                         <label for="confirmPassword" class="form-label">Confirm Password</label>
                         <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
-                      </div>
-                      <div class="mb-3">
-                        <label for="zipCode" class="form-label">Zip code</label>
-                        <input type="text" class="form-control" id="zipCode" name="zipCode" required>
                       </div>
                     <button type="submit" class="btn btn-primary">Submit</button>
                   </form>
