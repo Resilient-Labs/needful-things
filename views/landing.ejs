@@ -1,0 +1,73 @@
+<body>
+    <header>
+        <%- include('partials/header') -%>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero_copy">
+                <h1 id="hero-title">Your old tech, someone's next tool</h1>
+                <p class="hero_mission">
+                    Give electronics you don't use. Find ones you need.
+                    Free between neighbors, no selling, no trading.
+                </p>
+
+                <div class="hero_cta">
+                    <a href="#map" class="btn btn_primary">Find free tech near me</a>
+                    <a href="/items/new" class="btn">Give an item</a>
+                </div>
+
+                <p class="auth">
+                    New here? <a href="/signup">Sign up</a> · Already a member? <a href="/login">Log in</a>
+                </p>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How it works</h2>
+            <ol>
+                <li>
+                    <h3>Post or browse</h3>
+                    <p>List something you don't use, or search what's free in your area.</p>
+                </li>
+                <li>
+                    <h3>Coordinate in the comments</h3>
+                    <p>Work out the details right on the post. No selling, no trading.</p>
+                </li>
+                <li>
+                    <h3>Meet somewhere public</h3>
+                    <p>Hand it off at a library, cafe, or the YMCA.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="map-section">
+            <div id="map" class="map"></div>
+
+            <aside class="give-find">
+                <h2>Give or find</h2>
+                <p>Post what you don't need or find what you do.</p>
+
+                <form class="location-search" action="/items" method="GET" role="search">
+                    <label for="location">Neighborhood or ZIP</label>
+                    <input type="search" id="location" name="location" placeholder="Neighborhood or ZIP">
+                </form>
+
+                <div class="actions">
+                    <a href="/requests/new">Request</a>
+                    <a href="/items/new">Give</a>
+                </div>
+            </aside>
+        </section>
+
+        <section>
+            <h2>Available donations</h2>
+
+            <!-- To be filled by whoever is responsible for cards -->
+        </section>
+    </main>
+
+    <footer>
+        <%- include('partials/footer') -%>
+    </footer>
+</body>
