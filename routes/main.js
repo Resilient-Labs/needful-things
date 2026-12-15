@@ -15,6 +15,7 @@ router.post("/login", authController.postLogin);
 router.get("/logout", authController.logout);
 router.get("/signup", authController.getSignup);
 router.post("/signup", authController.postSignup);
+router.get("/showMaps", homeController.getShowMaps );
 router.get("/health", (req, res) => {
     res.status(200).json({ status: "ok" });
 });

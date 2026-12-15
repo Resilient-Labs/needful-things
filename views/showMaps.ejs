@@ -1,78 +1,44 @@
+ <%- include('partials/header') -%>
  <main class="mapPage">
     <section class="hero">
       <h1 class="hero_title">Good tech. Great neighbors</h1>
       <p class="hero_text">Give used electronics a second life in our neighborhood</p>
     </section>
-    <form class="filterBar filterBar-maps" role="search" action="/map" method="GET">
-      <section class="filterBar_row">
-      <section class="filterBar_row">
-      <section class="filterBar_row">
-        <div class="filterBar_search">
-          <img class="filterBar_searchIcon" src="" alt="">
-          <label class="visuallyHidden" for="location">Search neighborhood or ZIP</label>
-          <input class="filterBar_input" type="search" id="location" name="location"
-                 placeholder="Search neighborhood or ZIP">
-        </div>
-        <button class="filterBar_locateButton jsLocateMe" type="button" aria-label="Use my location">
-          <img src="" alt="">
-        </button>
+    <form class="filterBar-maps" role="search" action="/map" method="GET">
+        <section class="filterBar">
+            <div class="filterBar_search">
+            <img class="filterBar_searchIcon" src="" alt="">
+            <label class="visuallyHidden" for="location">Search:</label>
+            <input class="filterBar_input" type="search" id="location" name="location"
+                    placeholder="Search neighborhood or ZIP">
+            </div>
 
-        <a class="filterBar_toggle" href="/listings">Listing</a>
+            <button class="filterBar_toggle" href="/listings">Listing</button>
 
-        <label class="visuallyHidden" for="postType">Post type</label>
-        <select class="filterBar_select" id="postType" name="postType">
-          <option value="">Post Type</option>
-          <option value="give">Give</option>
-          <option value="need">Need</option>
-        </select>
+            <label class="visuallyHidden" for="postType">Post type</label>
+            <select class="filterBar_select" id="postType" name="postType">
+            <option value="">Post Type</option>
+            <option value="give">Give</option>
+            <option value="need">Need</option>
+            </select>
 
-        <label class="visuallyHidden" for="category">Category</label>
-        <select class="filterBar_select" id="category" name="category">
-          <option value="">Category</option>
-          <option value="laptop">Laptop</option>
-          <option value="phone">Phone</option>
-          <option value="tablet">Tablet</option>
-          <option value="monitor">Monitor</option>
-        </select>
+            <label class="visuallyHidden" for="category">Category</label>
+            <select class="filterBar_select" id="category" name="category">
+            <option value="">Category</option>
+            <option value="laptop">Laptop</option>
+            <option value="phone">Phone</option>
+            <option value="tablet">Tablet</option>
+            <option value="monitor">Monitor</option>
+            </select>
 
-        <label class="visuallyHidden" for="condition">Condition</label>
-        <select class="filterBar_select" id="condition" name="condition">
-          <option value="">Condition</option>
-          <option value="new">Like new</option>
-          <option value="good">Good</option>
-          <option value="fair">Fair</option>
-        </select>
-    </section>
-
-      <!-- RADIUS CHIPS -->
-      <fieldset class="radiusPicker">
-        <legend class="visuallyHidden">Search radius</legend>
-
-        <label class="radiusPicker_option">
-          <input class="radiusPicker_input" type="radio" name="radius" value="1">
-          <span class="radiusPicker_label">1 mi</span>
-        </label>
-        <label class="radiusPicker_option">
-          <input class="radiusPicker_input" type="radio" name="radius" value="3">
-          <span class="radiusPicker_label">3 mi</span>
-        </label>
-        <label class="radiusPicker_option">
-          <input class="radiusPicker_input" type="radio" name="radius" value="5" checked>
-          <span class="radiusPicker_label">5 mi</span>
-        </label>
-        <label class="radiusPicker_option">
-          <input class="radiusPicker_input" type="radio" name="radius" value="10">
-          <span class="radiusPicker_label">10 mi</span>
-        </label>
-        <label class="radiusPicker_option">
-          <input class="radiusPicker_input" type="radio" name="radius" value="25">
-          <span class="radiusPicker_label">25 mi</span>
-        </label>
-        <button class="radiusPicker_filtersButton jsOpenFilters" type="button">
-          <img src="" alt="">
-          Filters
-        </button>
-      </fieldset>
+            <label class="visuallyHidden" for="condition">Condition</label>
+            <select class="filterBar_select" id="condition" name="condition">
+            <option value="">Condition</option>
+            <option value="new">Like new</option>
+            <option value="good">Good</option>
+            <option value="fair">Fair</option>
+            </select>
+        </section>
     </form>
 
     <!-- MAP -->
@@ -81,3 +47,4 @@
     </section>
 
   </main>
+  <%- include('partials/footer') -%>
