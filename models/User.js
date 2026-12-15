@@ -5,6 +5,14 @@ const UserSchema = new mongoose.Schema({
   userName: { type: String, unique: true },
   email: { type: String, unique: true },
   password: String,
+  zipCode: { 
+    type: String,
+    required: true, 
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now
+  }
 });
 
 // Password hash middleware.
