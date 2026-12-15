@@ -9,7 +9,7 @@ const { ensureAuth, ensureGuest } = require("../middleware/auth");
 //Main Routes - simplified for now
 router.get("/", homeController.getIndex);
 router.get("/profile", ensureAuth, profileController.getProfile);
-router.get("/profile", ensureAuth, profileController.updateProfile);
+router.put("/profile", ensureAuth, profileController.updateProfile);
 router.get("/feed", ensureAuth, listingsController.getFeed);
 router.get("/login", authController.getLogin);
 router.post("/login", authController.postLogin);
