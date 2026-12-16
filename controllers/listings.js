@@ -20,6 +20,14 @@ const getComments = async (listingId) => {
 };
 
 module.exports = {
+  getFeed: async (req, res) => {
+    try {
+      const listings = await Listing.find().sort({ createdAt: 'desc' }).lean();
+      res.render('feed.ejs', { listings: listings });
+    } catch (err) {
+      console.log(err);
+    }
+  },
   getNewListing: (req, res) => {
     res.render('createPost.ejs', { user: req.user, meetupSpots: meetupSpots });
   },
