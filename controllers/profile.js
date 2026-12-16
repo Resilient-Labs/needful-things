@@ -18,10 +18,12 @@ module.exports = {
         postType: "need",
       }).sort({ createdAt: "desc" });
 
-      res.render("profile.ejs", {
-        listings: [...giveListings, ...needListings],
-        user: req.user,
-      });
+     res.render("profile.ejs", {
+  gives: giveListings,
+  needs: needListings,
+  listings: [...giveListings, ...needListings],
+  user: req.user,
+});
     } catch (err) {
       console.log(err);
       res.status(500).send("Server Error");
