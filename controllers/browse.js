@@ -13,6 +13,7 @@ module.exports = {
             .lean()
 
             res.render("browse.ejs", { 
+                user:req.user, // protection(optional)
                 listings, 
                 query: req.query 
             });
