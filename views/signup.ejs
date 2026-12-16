@@ -1,43 +1,64 @@
 <%- include('partials/header') -%>
-    <main class="container">
-        <div class="row justify-content-center">
-            <section class="col-6 mt-5">
-                <% if (locals.messages.errors) { %>
-                    <% messages.errors.forEach( el => { %>
-                        <div class="alert alert-danger"><%= el.msg %></div>
-                    <% }) %>    
-                <% } %>
-                <% if (locals.messages.info) { %>
-                    <% messages.info.forEach( el => { %>
-                        <div class="alert alert-info"><%= el.msg %></div>
-                    <% }) %>    
-                <% } %>
-                <form action="/signup" method="POST">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Full name" required>
-                      </div>
-                    <div class="mb-3">
-                        <label for="userName" class="form-label">User Name</label>
-                        <input type="text" class="form-control" id="userName" name="userName">
-                    </div>
-                    <div class="mb-3">
-                        <label for="exampleInputEmail1" class="form-label">Email address</label>
-                        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email">
-                        <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password">
-                    </div>
-                    <div class="mb-3">
-                        <label for="confirmPassword" class="form-label">Confirm Password</label>
-                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
-                      </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                </form>
-            </section>
-        </div>
-    </main>
+
+<main>
+
+  <section class="signupPage">
+
+    <div class="sloganCard">
+      <h1 class="sloganCard_title">Needful Things,<br>Shared Nearby.</h1>
+      <p class="sloganCard_text">Share electronics you do not need and find ones you do.</p>
+    </div>
+
+    <form class="signupForm" action="/signup" method="post">
+      <h2 class="signupForm_title">Sign Up</h2>
+
+      <%# If signup fails, the server sends back a list of errors. Show each one here. %>
+      <% if (locals.messages && messages.errors) { %>
+        <% messages.errors.forEach(el => { %>
+          <p class="signupForm_error"><%= el.msg %></p>
+        <% }) %>
+      <% } %>
+
+      <div class="signupForm_row">
+        <label for="name" class="signupForm_label">Full Name</label>
+        <input type="text" id="name" name="name" class="signupForm_input" placeholder="Full Name"
+               value="<%= locals.formData ? formData.name : '' %>" required>
+
+        <label for="userName" class="signupForm_label">Username</label>
+        <input type="text" id="userName" name="userName" class="signupForm_input" placeholder="Username"
+               value="<%= locals.formData ? formData.userName : '' %>" required>
+      </div>
+
+      <label for="email" class="signupForm_label">Email</label>
+      <input type="email" id="email" name="email" class="signupForm_input" placeholder="Email"
+             value="<%= locals.formData ? formData.email : '' %>" required>
+
+      <%# Never send the password back to the page. %>
+      <label for="password" class="signupForm_label">Password</label>
+      <input type="password" id="password" name="password" class="signupForm_input" placeholder="Password" required>
+
+      <%# The server checks that this matches the password above. %>
+      <label for="confirmPassword" class="signupForm_label">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" class="signupForm_input" placeholder="Confirm Password" required>
+
+      <button type="submit" class="btn btn-primary btn-wide">Create My Account</button>
+
+      <p class="signupForm_switch">Already have an account? <a href="/login">Log In</a></p>
+    </form>
+
+  </section>
+
+  <section class="photoStrip">
+    <img src="#" alt="photo" class="photoStrip_image">
+    <img src="#" alt="photo" class="photoStrip_image">
+    <img src="#" alt="photo" class="photoStrip_image">
+    <img src="#" alt="photo" class="photoStrip_image">
+    <img src="#" alt="photo" class="photoStrip_image">
+    <img src="#" alt="photo" class="photoStrip_image">
+    <img src="#" alt="photo" class="photoStrip_image">
+    <img src="#" alt="photo" class="photoStrip_image">
+  </section>
+
+</main>
 
 <%- include('partials/footer') -%>
