@@ -142,7 +142,7 @@ function infoPinCard(item) {
 
   // ======Button to go the a single item========= 
   const button = helper("a", "mapCard_button", "View listing");
-  button.href = "/listing/" + item._id;
+  button.href = "/listings/" + item._id;
 
   card.append(top, button);
   return card;

@@ -20,14 +20,6 @@ const getComments = async (listingId) => {
 };
 
 module.exports = {
-  getFeed: async (req, res) => {
-    try {
-      const listings = await Listing.find().sort({ createdAt: 'desc' }).lean();
-      res.render('feed.ejs', { listings: listings });
-    } catch (err) {
-      console.log(err);
-    }
-  },
   getNewListing: (req, res) => {
     res.render('createPost.ejs', { user: req.user, meetupSpots: meetupSpots });
   },
@@ -75,7 +67,6 @@ module.exports = {
         cloudinaryId: cloudinaryId,
         user: req.user.id,
       });
-      console.log('listing has been added');
       res.redirect('/listings');
     } catch (err) {
       console.log(err);
@@ -95,7 +86,6 @@ module.exports = {
         { _id: req.params.id },
         { status: req.body.status },
       );
-      console.log('status updated');
       res.redirect('/profile');
     } catch (error) {
       console.log(error);
@@ -115,7 +105,6 @@ module.exports = {
       }
       await Comment.deleteMany({ listing: req.params.id });
       await Listing.deleteOne({ _id: req.params.id });
-      console.log('Deleted Listing');
       res.redirect('/profile');
     } catch (err) {
       console.log(err);
