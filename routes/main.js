@@ -19,8 +19,8 @@ router.post("/login", authController.postLogin);
 router.get("/logout", authController.logout);
 router.get("/signup", authController.getSignup);
 router.post("/signup", authController.postSignup);
-router.get("/map", homeController.getShowMaps );
-router.get("/api/mapPin", apiController.getMapPin);
+router.get("/map", ensureAuth, homeController.getShowMaps );
+router.get("/api/mapPin", ensureAuth, apiController.getMapPin);
 
 router.get("/health", (req, res) => {
     res.status(200).json({ status: "ok" });
