@@ -1,0 +1,395 @@
+
+/* Create post page */
+
+.create-post {
+    --post-primary: #52674e;
+    --post-border: #d4d4d4;
+
+    max-width: 1100px;
+    margin: 12px auto;
+    padding: 0 20px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #222;
+}
+
+.create-post * {
+    box-sizing: border-box;
+}
+
+.create-post h1 {
+    font-size: 24px;
+    margin: 0 0 4px;
+    font-weight: 600;
+}
+
+.create-post h2 {
+    font-size: 17px;
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+
+.create-post h3 {
+    font-size: 14px;
+    margin: 0;
+    font-weight: 500;
+}
+
+
+/* Main layout */
+
+.create-post .create-post-form {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 10px 18px;
+    align-items: start;
+}
+
+.create-post .post-intro {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+
+/* Hide the original radio buttons */
+
+.create-post .post-radio {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+
+/* Gifts and Needs toggle */
+
+.create-post .post-tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    width: 200px;
+    border: 1px solid var(--post-border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.create-post .post-tabs label {
+    flex: 1;
+    padding: 7px 12px;
+    margin: 0;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    background: #f5f5f5;
+    cursor: pointer;
+}
+
+#giftTab:checked ~ .post-tabs label[for="giftTab"],
+#needTab:checked ~ .post-tabs label[for="needTab"] {
+    background: var(--post-primary);
+    color: white;
+}
+
+#giftTab:focus-visible ~ .post-tabs label[for="giftTab"],
+#needTab:focus-visible ~ .post-tabs label[for="needTab"] {
+    outline: 2px solid #222;
+    outline-offset: -3px;
+}
+
+
+/* Device details - left side */
+
+.create-post .device-details {
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+    padding: 14px;
+    background: white;
+    border: 1px solid var(--post-border);
+    border-radius: 5px;
+}
+
+
+/* Safety checklist - right side */
+
+.create-post .device-checklist {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    min-width: 0;
+    padding: 16px;
+    background: #f5f7f3;
+    border: 1px solid var(--post-border);
+    border-radius: 5px;
+}
+
+.create-post .device-checklist h2 {
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.create-post .device-checklist p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #555;
+    margin: 0 0 14px;
+}
+
+.create-post .device-checklist label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.create-post .device-checklist label:last-child {
+    margin-bottom: 0;
+}
+
+.create-post .device-checklist input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--post-primary);
+}
+
+
+/* Form fields */
+
+.create-post .post-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 10px;
+    min-width: 0;
+}
+
+.create-post .post-field > label {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.create-post .post-field > input,
+.create-post .post-field > select,
+.create-post .post-field > textarea {
+    width: 100%;
+    padding: 6px 9px;
+    border: 1px solid var(--post-border);
+    border-radius: 4px;
+    background: white;
+    color: #222;
+    font: inherit;
+    font-size: 13px;
+}
+
+.create-post .post-field > input,
+.create-post .post-field > select {
+    height: 32px;
+}
+
+.create-post .post-field > textarea {
+    height: 48px;
+    min-height: 48px;
+    resize: vertical;
+}
+
+.create-post .post-field input:focus,
+.create-post .post-field select:focus,
+.create-post .post-field textarea:focus {
+    outline: 2px solid var(--post-primary);
+    outline-offset: 1px;
+}
+
+.create-post .post-field small,
+.create-post .field-help {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #666;
+    margin: 2px 0;
+}
+
+
+/* Side-by-side fields */
+
+.create-post .post-row {
+    display: flex;
+    gap: 12px;
+}
+
+.create-post .post-row > .post-field {
+    flex: 1;
+}
+
+
+/* Picture uploads */
+
+/*
+Keeping the original layout for when the backend
+supports multiple pictures and video.
+
+.create-post .media-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+}
+*/
+
+
+/* Single picture for now */
+
+.create-post .media-grid {
+    display: grid;
+    grid-template-columns: 100px;
+    gap: 6px;
+}
+
+.create-post .media-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    padding: 6px;
+    border: 1px dashed #aaa;
+    border-radius: 4px;
+    background: #fafafa;
+    text-align: center;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.create-post .media-icon {
+    font-size: 20px;
+    line-height: 1;
+    color: var(--post-primary);
+}
+
+.create-post .media-box small {
+    font-size: 10px;
+}
+
+.create-post .media-box:hover {
+    background: #eef1eb;
+    border-color: var(--post-primary);
+}
+
+.create-post .media-box input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.create-post .media-box:focus-within {
+    outline: 2px solid var(--post-primary);
+    outline-offset: 2px;
+}
+
+
+/* Prevent long file names from stretching the upload box */
+
+.create-post #photoLabel {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/*
+Original picture layout for Needs.
+
+#needTab:checked ~ .device-details .media-grid {
+    grid-template-columns: repeat(2, 90px);
+}
+*/
+
+
+/* Post buttons */
+
+.create-post .post-button {
+    width: 100%;
+    padding: 9px;
+    border: none;
+    border-radius: 4px;
+    background: var(--post-primary);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.create-post .post-button:hover {
+    background: #40533c;
+}
+
+.create-post .post-button:focus-visible {
+    outline: 2px solid #222;
+    outline-offset: 2px;
+}
+
+
+/* Show and hide fields based on the selected post type */
+
+#giftTab:checked ~ .need-only,
+#giftTab:checked ~ .device-details .need-only {
+    display: none;
+}
+
+#needTab:checked ~ .gift-only,
+#needTab:checked ~ .device-details .gift-only {
+    display: none;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+
+    .create-post {
+        margin: 12px auto;
+        padding: 0 12px;
+    }
+
+    .create-post .create-post-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .create-post .device-details {
+        grid-column: 1;
+        grid-row: 3;
+        padding: 14px;
+    }
+
+    .create-post .device-checklist {
+        grid-column: 1;
+        grid-row: 4;
+        padding: 14px;
+    }
+
+    .create-post .post-tabs {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .create-post .post-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+}

@@ -2,9 +2,15 @@ const bcrypt = require("bcrypt");
 const mongoose = require("mongoose");
 
 const UserSchema = new mongoose.Schema({
+  name: {type: String, required: true},
+  neighborhood: {type: String},
   userName: { type: String, unique: true },
   email: { type: String, unique: true },
   password: String,
+  createdAt: {
+    type: Date,
+    default: Date.now
+  }
 });
 
 // Password hash middleware.

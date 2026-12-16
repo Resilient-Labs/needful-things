@@ -1,46 +1,88 @@
 <%- include('partials/header') -%>
-<div class="container">
-  <div class="row mt-5">
-      <div class="col-6">
-          <div>
-              <p><strong>User Name</strong>: <%= user.userName %></p>
-              <p><strong>Email</strong>: <%= user.email %></p>
-              <a href="/logout" class="col-3 btn btn-primary">Logout</a>
-          </div>
-          <div class="mt-5">
-            <h2>Add a post</h2>
-            <form action="/post/createPost" enctype="multipart/form-data" method="POST">
-              <div class="mb-3">
-                  <label for="title" class="form-label">Title</label>
-                  <input type="text" class="form-control" id="title" name="title">
+
+  <!-- Main Profile Content -->
+
+  <main class="profile-page">
+
+    <!-- Profile Heading -->
+
+    <section class="profile-heading">
+      <h1>
+        <%= user.userName %>
+      </h1>
+
+      <p>
+        ZIP Code: <%= user.zipCode %> |
+          Member since <%= user.createdAt ? user.createdAt.toLocaleDateString('en-US', { month: 'long' , year: 'numeric'
+            }) : 'Unavailable' %>
+      </p>
+    </section>
+
+    <div class="profile-layout">
+
+      <!-- User Information -->
+
+      <aside class="profile-sidebar">
+        <h2>Profile Information</h2>
+
+        <h3>Email:</h3>
+        <p>
+          <%= user.email %>
+        </p>
+
+        <h3>Description</h3>
+        <p>No description provided.</p>
+
+        <button type="button">Edit Profile</button>
+      </aside>
+
+      <div class="profile-content">
+
+        <!-- Profile Tabs -->
+
+        <nav class="profile-tabs" aria-label="Profile navigation">
+          <button type="button">Gifted</button>
+          <button type="button">Needs</button>
+          <button type="button">Saves</button>
+        </nav>
+
+        <!-- User Listings -->
+        <section class="profile-listings">
+          <h2>My Listings</h2>
+
+          <% if (listings.length===0) { %>
+            <p>No listings available.</p>
+            <% } %>
+              <div class="profile-grid">
+                <% for (let i=0; i < listings.length; i++) { %>
+
+                  <article class="profile-card">
+                    <a href="/listings/<%= listings[i]._id %>">
+<% if (listings[i].img) { %>
+  <img class="profile-card-image" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
+                <% } %>                  
+                        </a>
+
+                    <h3>
+                      <%= listings[i].title %>
+                    </h3>
+
+                    <p>Condition: <%= listings[i].condition || 'Not specified' %>
+                    </p>
+
+                    <p>State: Not available</p>
+
+                    <p>Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US')
+                        : 'Unavailable' %>
+                    </p>
+                  </article>
+
+                  <% } %>
               </div>
-              <div class="mb-3">
-                <label for="caption" class="form-label">Caption</label>
-                <textarea class="form-control" id="caption" name="caption"></textarea>
-              </div>
-              <div class="mb-3">
-                <label for="imgUpload" class="form-label">Image</label>
-                <input type="file" class="form-control" id="imageUpload" name="file">
-              </div>
-              <button type="submit" class="btn btn-primary" value="Upload">Submit</button>
-            </form>
-          </div>
+        </section>
+
       </div>
-      <div class="col-6">
-        <ul class="row list-unstyled">
-        <% for(var i=0; i<posts.length; i++) {%>
-          <li class="col-6 justify-content-between mt-5">
-            <a href="/post/<%= posts[i]._id%>">
-              <img class="img-fluid" src="<%= posts[i].image%>">
-            </a>
-          </li>
-        <% } %>
-        </ul>
-        <div class="row justify-content-center mt-5">
-          <a class="btn btn-primary" href="/feed">Return to Feed</a>
-        </div>  
-      </div>  
     </div>
-  </div>
-</div>
-<%- include('partials/footer') -%>
+  </main>
+
+  <%- include('partials/footer') -%>

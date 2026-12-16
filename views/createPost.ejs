@@ -1,0 +1,411 @@
+
+<%- include('partials/header') %>
+
+<main class="create-post">
+
+    <h1>Create a post</h1>
+
+    <form class="create-post-form"
+          action="/listings"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <!-- Gifts and Needs toggle -->
+
+        <input type="radio"
+               name="postType"
+               id="giftTab"
+               value="give"
+               class="post-radio"
+               checked>
+
+        <input type="radio"
+               name="postType"
+               id="needTab"
+               value="need"
+               class="post-radio">
+
+        <p class="gift-only post-intro">
+            Offer a free device to somebody who needs it.
+        </p>
+
+        <p class="need-only post-intro">
+            Do you need something? Post your need and somebody can help you.
+        </p>
+
+        <div class="post-tabs">
+            <label for="giftTab">Gifts</label>
+            <label for="needTab">Needs</label>
+        </div>
+
+
+        <!-- Device details -->
+
+        <section class="device-details">
+
+            <h2>Device details</h2>
+
+            <div class="post-field">
+
+                <label for="title" class="gift-only">
+                    Title *
+                </label>
+
+                <label for="title" class="need-only">
+                    What do you need? *
+                </label>
+
+                <input type="text"
+                       id="title"
+                       name="title"
+                       placeholder="e.g. Lenovo ThinkPad T480"
+                       required>
+
+            </div>
+
+
+            <!-- Category and condition -->
+
+            <div class="post-row">
+
+                <div class="post-field">
+
+                    <label for="category">Category *</label>
+
+                    <select id="category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="phones">Phones</option>
+                        <option value="computers">Computers</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="appliances">Appliances</option>
+                        <option value="cameras">Cameras</option>
+                        <option value="health and wellness">
+                            Health and Wellness
+                        </option>
+                    </select>
+
+                </div>
+
+                <div class="gift-only post-field">
+
+                    <label for="condition">Condition *</label>
+
+                    <select id="condition" name="condition" required>
+                        <option value="">Select condition</option>
+                        <option value="like new">Like New</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                        <option value="poor">Poor</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Description for Needs -->
+
+            <div class="need-only post-field">
+
+                <label for="description">Description</label>
+
+                <textarea id="description"
+                          name="description"
+                          rows="2"
+                          placeholder="What you need it for, must-haves, nice-to-haves..."></textarea>
+
+            </div>
+
+
+            <!-- Specifications and included items -->
+
+            <div class="post-row">
+
+                <div class="post-field">
+
+                    <label for="specifications">
+                        Specifications
+                    </label>
+
+                    <textarea id="specifications"
+                              name="specifications"
+                              rows="2"
+                              placeholder="e.g. 16 GB RAM, 256 GB SSD"></textarea>
+
+                </div>
+
+                <div class="post-field">
+
+                    <label for="whatsIncluded">
+                        What's included
+                    </label>
+
+                    <textarea id="whatsIncluded"
+                              name="whatsIncluded"
+                              rows="2"
+                              placeholder="e.g. Laptop and USB-C charger"></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- Meetup area -->
+
+            <div class="post-field">
+
+                <label for="meetupSpot">Meetup Area *</label>
+
+                <input type="text"
+                       id="meetupSpot"
+                       name="meetupSpot"
+                       placeholder="Landmark or cross street, e.g. near Central Library"
+                       required>
+
+                <small>
+                    Choose a public meetup location.
+                </small>
+
+            </div>
+
+
+            <!-- Picture upload -->
+
+            <div class="post-field">
+
+                <h3 class="gift-only">Picture *</h3>
+                <h3 class="need-only">Picture (Optional)</h3>
+
+                <p class="need-only field-help">
+                    A reference photo of what you are looking for,
+                    if you have one.
+                </p>
+
+                <div class="media-grid">
+
+                    <!-- Backend only accepts one image for now -->
+
+                    <label class="media-box">
+
+                        <span class="media-icon">+</span>
+                        <span id="photoLabel">Add photo</span>
+
+                        <small class="gift-only">Required</small>
+
+                        <input type="file"
+                               id="postImage"
+                               name="img"
+                               accept="image/*"
+                               aria-label="Upload device photo"
+                               required>
+
+                    </label>
+
+
+                    <!--
+                    Commented out for now until the backend
+                    supports multiple images.
+
+                    Second picture:
+
+                    <label class="media-box">
+
+                        <span class="media-icon">+</span>
+                        <span>Add photo</span>
+
+                        <small class="gift-only">Required</small>
+
+                        <input type="file"
+                               name="extraImage"
+                               accept="image/*"
+                               aria-label="Photo 2">
+
+                    </label>
+                    -->
+
+
+                    <%# Additional pictures - enable when backend supports them %>
+
+                    <%# for (let i = 3; i <= 5; i++) { %>
+
+                    <!--
+                    <label class="gift-only media-box">
+
+                        <span class="media-icon">+</span>
+                        <span>Add photo</span>
+
+                        <input type="file"
+                               name="extraImage"
+                               accept="image/*"
+                               aria-label="Additional photo">
+
+                    </label>
+                    -->
+
+                    <%# } %>
+
+
+                    <!--
+                    Optional video - commented out for now.
+
+                    <label class="gift-only media-box">
+
+                        <span class="media-icon">&#9654;</span>
+                        <span>Video</span>
+                        <small>Optional</small>
+
+                        <input type="file"
+                               name="video"
+                               accept="video/*"
+                               aria-label="Optional video">
+
+                    </label>
+                    -->
+
+                </div>
+
+                <p class="gift-only field-help">
+                    Upload a picture showing the condition of your device.
+                </p>
+
+                <!--
+                At least 2 pictures required, up to 5,
+                plus 1 optional video.
+                -->
+
+            </div>
+
+
+            <!-- Post buttons -->
+
+            <button type="submit"
+                    class="gift-only post-button">
+                Post Gift
+            </button>
+
+            <button type="submit"
+                    class="need-only post-button">
+                Post Need
+            </button>
+
+        </section>
+
+
+        <!-- Gift safety checklist -->
+
+        <aside class="gift-only device-checklist">
+
+            <h2>Wipe your device</h2>
+
+            <p>
+                Before giving away a phone, tablet or computer,
+                protect your personal information.
+            </p>
+
+            <label>
+                <input type="checkbox">
+                Back up the device
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Sign out of your accounts
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Remove the SIM and SD card
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Turn off device lock
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Factory reset the device
+            </label>
+
+        </aside>
+
+
+        <!-- Need safety checklist -->
+
+        <aside class="need-only device-checklist">
+
+            <h2>Test your device</h2>
+
+            <p>
+                When picking up your device, make sure to test it
+                before confirming your pickup. We want to make
+                sure everything goes smoothly!
+            </p>
+
+            <label>
+                <input type="checkbox">
+                Power it on
+            </label>
+
+            <label>
+                <input type="checkbox">
+                Plug in the charger
+            </label>
+
+        </aside>
+
+    </form>
+
+</main>
+
+
+<script>
+
+    const giftTab = document.getElementById("giftTab");
+    const needTab = document.getElementById("needTab");
+    const condition = document.getElementById("condition");
+    const postImage = document.getElementById("postImage");
+    const title = document.getElementById("title");
+    const description = document.getElementById("description");
+    const photoLabel = document.getElementById("photoLabel");
+
+    // Condition and picture are only required for Gifts
+    function updatePostFields() {
+
+        condition.required = giftTab.checked;
+        condition.disabled = needTab.checked;
+
+        postImage.required = giftTab.checked;
+
+        description.disabled = giftTab.checked;
+
+        // Update the title placeholder
+        if (giftTab.checked) {
+            title.placeholder = "e.g. Lenovo ThinkPad T480";
+        } else {
+            title.placeholder = "e.g. Laptop for school";
+        }
+
+    }
+
+    // Update fields when switching between Gifts and Needs
+    giftTab.addEventListener("change", updatePostFields);
+    needTab.addEventListener("change", updatePostFields);
+
+    // Show the selected file name
+    postImage.addEventListener("change", function () {
+
+        if (postImage.files.length > 0) {
+            photoLabel.textContent = postImage.files[0].name;
+        } else {
+            photoLabel.textContent = "Add photo";
+        }
+
+    });
+
+    // Set the correct fields when the page loads
+    updatePostFields();
+
+</script>
+
+<%- include('partials/footer') %>
