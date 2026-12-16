@@ -154,13 +154,16 @@
 
             <div class="post-field mb-2">
 
-                <label for="meetupSpot" class="form-label mb-1">Meetup Area *</label>
+                <label for="meetupSpot" class="form-label mb-1"> Meetup Area *</label>
 
-                <input type="text"
-                       id="meetupSpot"
-                       name="meetupSpot"
-                       placeholder="Landmark or cross street, e.g. near Central Library"
-                       required class="form-control">
+                <select id="meetupSpot" name="meetupSpot" class="form-select" required>
+                    <option value="">Select a meetup location</option>
+                    <% meetupSpots.forEach(spot => { %>
+                        <option value="<%= spot.key %>">
+                            <%= spot.name %> — <%= spot.address %>
+                        </option>
+                    <% }) %>
+                </select>
 
                 <small class="form-text">
                     Choose a public meetup location.
