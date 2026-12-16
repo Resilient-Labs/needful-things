@@ -7,6 +7,8 @@ const profileController = require("../controllers/profile");
 const browseController = require("../controllers/browse");
 const { ensureAuth, ensureGuest } = require("../middleware/auth");
 
+const apiController = require("../controllers/apiMaps");
+
 //Main Routes - simplified for now
 
 router.get("/", homeController.getIndex);
@@ -19,7 +21,9 @@ router.post("/login", authController.postLogin);
 router.get("/logout", authController.logout);
 router.get("/signup", authController.getSignup);
 router.post("/signup", authController.postSignup);
-router.get("/showMaps", homeController.getShowMaps );
+router.get("/map", homeController.getShowMaps );
+router.get("/api/mapPin", apiController.getMapPin);
+
 router.get("/health", (req, res) => {
     res.status(200).json({ status: "ok" });
 });

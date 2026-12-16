@@ -4,16 +4,16 @@
       <h1 class="hero_title">Good tech. Great neighbors</h1>
       <p class="hero_text">Give used electronics a second life in our neighborhood</p>
     </section>
-    <form class="filterBar-maps" role="search" action="/map" method="GET">
+    <form class="filterBar_maps" role="search" action="/map" method="GET">
         <section class="filterBar">
             <div class="filterBar_search">
-            <img class="filterBar_searchIcon" src="" alt="">
-            <label class="visuallyHidden" for="location">Search:</label>
-            <input class="filterBar_input" type="search" id="location" name="location"
-                    placeholder="Search neighborhood or ZIP">
+              <img class="filterBar_searchIcon" src="" alt="">
+              <input class="filterBar_input" type="search" id="location" name="location"
+                      placeholder="Search neighborhood or ZIP">
+              <button class="btnSearch">Search</button>
             </div>
 
-            <button class="filterBar_toggle" href="/listings">Listing</button>
+            <a class="filterBar_toggle" href="/feed">Listing</a>
 
             <label class="visuallyHidden" for="postType">Post type</label>
             <select class="filterBar_select" id="postType" name="postType">
@@ -25,18 +25,21 @@
             <label class="visuallyHidden" for="category">Category</label>
             <select class="filterBar_select" id="category" name="category">
             <option value="">Category</option>
-            <option value="laptop">Laptop</option>
-            <option value="phone">Phone</option>
-            <option value="tablet">Tablet</option>
-            <option value="monitor">Monitor</option>
+            <option value="phones">Phones</option>
+            <option value="computers">Computers</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="appliances">Appliances</option>
+            <option value="cameras">Cameras</option>
+            <option value="health and wellness">Health &amp; Wellness</option>
             </select>
 
             <label class="visuallyHidden" for="condition">Condition</label>
             <select class="filterBar_select" id="condition" name="condition">
             <option value="">Condition</option>
-            <option value="new">Like new</option>
+            <option value="like new">Like new</option>
             <option value="good">Good</option>
             <option value="fair">Fair</option>
+            <option value="poor">Poor</option>
             </select>
         </section>
     </form>
@@ -47,4 +50,10 @@
     </section>
 
   </main>
+  <!--Maps drawing-->
+  <script src="/js/map.js"></script>
+  <script async
+      src="https://maps.googleapis.com/maps/api/js?key=<%= mapsKey %>&callback=getMap">
+  </script>
+    
   <%- include('partials/footer') -%>

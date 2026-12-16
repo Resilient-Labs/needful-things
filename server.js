@@ -53,6 +53,10 @@ app.use(passport.session());
 
 //Use flash messages for errors, info, ect...
 app.use(flash());
+// set up ejs for templating
+app.set('view engine', 'ejs'); 
+// make the google maps key work in ejs
+app.locals.mapsKey = process.env.GOOGLE_MAPS_KEY;
 
 //Setup Routes For Which The Server Is Listening
 app.use('/', mainRoutes);
