@@ -16,13 +16,14 @@ module.exports = {
           filter[field] = value;
         }
       }
-
+      //sending info from the db
       const listings = await Listing.find(
         filter,
-        "title category condition postType meetupSpot"
+        "title category condition postType meetupSpot status img createdAt"
       );
 
       // Group the listings by meetup spot 
+      //store in an array and show as label the number of items in the pin
       const spots = [];
       for (const spot of meetupSpots) {
         // no coordenadas

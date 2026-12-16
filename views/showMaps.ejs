@@ -17,29 +17,35 @@
 
             <label class="visuallyHidden" for="postType">Post type</label>
             <select class="filterBar_select" id="postType" name="postType">
-            <option value="">Post Type</option>
-            <option value="give">Give</option>
-            <option value="need">Need</option>
+            <option value="">All</option>
+            <% for (const type of postTypes ){ %>
+            <option value="<%= type %>" <%= selected.postType === type ? "selected" : "" %>>
+              <!--Upper case the first letter before to show -->
+              <%= type.charAt(0).toUpperCase() + type.slice(1) %>
+            </option>
+            <% } %>
             </select>
 
             <label class="visuallyHidden" for="category">Category</label>
             <select class="filterBar_select" id="category" name="category">
-            <option value="">Category</option>
-            <option value="phones">Phones</option>
-            <option value="computers">Computers</option>
-            <option value="entertainment">Entertainment</option>
-            <option value="appliances">Appliances</option>
-            <option value="cameras">Cameras</option>
-            <option value="health and wellness">Health &amp; Wellness</option>
+            <option value="">All</option>
+            <% for (const category of categories) { %>
+            <option value="<%= category %>" <%= selected.category === category ? "selected" : "" %>>
+              <!--Upper case the first letter before to show -->
+              <%= category.charAt(0).toUpperCase() + category.slice(1) %>
+            </option>
+             <% } %>
             </select>
 
             <label class="visuallyHidden" for="condition">Condition</label>
             <select class="filterBar_select" id="condition" name="condition">
-            <option value="">Condition</option>
-            <option value="like new">Like new</option>
-            <option value="good">Good</option>
-            <option value="fair">Fair</option>
-            <option value="poor">Poor</option>
+            <option value="">All</option>
+            <% for (const condition of conditions) { %>
+            <option value="<%= condition %>" <%= selected.condition === condition ? "selected" : "" %>>
+              <!--Upper case the first letter before to show -->
+              <%= condition.charAt(0).toUpperCase() + condition.slice(1) %>
+            </option>
+            <% } %>
             </select>
         </section>
     </form>
@@ -47,13 +53,14 @@
     <!-- MAP -->
     <section class="mapView" aria-label="Map of nearby items">
       <div class="mapView_map" id="map"></div>
+      <p class="mapView_empty" hidden aria-live="polite">No items match these filters</p>
     </section>
 
   </main>
   <!--Maps drawing-->
   <script src="/js/map.js"></script>
   <script async
-      src="https://maps.googleapis.com/maps/api/js?key=<%= mapsKey %>&callback=getMap">
+      src="https://maps.googleapis.com/maps/api/js?key=<%= mapsKey %>&loading=async&callback=getMap">
   </script>
     
   <%- include('partials/footer') -%>

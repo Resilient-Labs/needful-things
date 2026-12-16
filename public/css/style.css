@@ -10,9 +10,111 @@
     
 }
 
-/*Map*/
+/*============================MAPS==================================*/
 .mapView_map{
   width: 100%;
   height: 450px;
   border-radius: var(--radius-s);
+}
+
+/*Pin of the maps*/
+
+/* Remove Google's default padding/frame  */
+.gm-style .gm-style-iw-c {
+  padding: 0 !important;
+  border-radius: 16px;
+}
+.gm-style .gm-style-iw-d {
+  overflow: auto !important;
+}
+/*customize the hover from the button listing*/
+.gm-style .mapCard_button:hover {
+  color: #ffffff;
+  background: #09112b
+}
+
+.mapInfo {
+  position: relative;
+  width: 340px;
+  max-height: 320px; 
+  padding: 16px;
+  font-family: var(--font-family);
+}
+
+.mapInfo_close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f1f1;
+  cursor: pointer;
+}
+
+.mapCard  {
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.mapCard_top {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mapCard_image {
+  width: 96px;
+  height: 88px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.mapCard_image-empty {
+  background: #e5e5e5;
+}
+
+.mapCard_body {
+  padding-right: 32px; 
+}
+
+.mapCard_title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mapCard_tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+/*chip*/
+.mapCard_tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #d7def4; 
+  color: #152149;    
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mapCard_date {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/*main button item click on the pin*/
+.mapCard_button {
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  background: #223160;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 600;
+  text-decoration: none;
 }
