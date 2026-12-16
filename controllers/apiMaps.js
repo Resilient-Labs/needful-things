@@ -16,7 +16,7 @@ module.exports = {
           filter[field] = value;
         }
       }
-      //sending info from the db
+      //sending info from the db to the frontend
       const listings = await Listing.find(
         filter,
         "title category condition postType meetupSpot status img createdAt"
@@ -28,10 +28,10 @@ module.exports = {
       for (const spot of meetupSpots) {
         // no coordenadas
         if (spot.lat === undefined || spot.lng === undefined) continue; 
-
+        //items at this place
         const here = listings.filter((item) => item.meetupSpot === spot.key);
         if (here.length === 0) continue; // no items at this spot (no pin)
-
+        
         spots.push({
           key: spot.key,
           name: spot.name,
