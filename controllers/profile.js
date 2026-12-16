@@ -6,6 +6,7 @@ const Listing = require("../models/Listing");
 module.exports = {
   getProfile: async (req, res) => {
     try {
+      
       //name giveListing and needListing 
       const giveListings = await Listing.find({
         user: req.user.id,
@@ -28,14 +29,23 @@ module.exports = {
   },
   updateProfile: async (req,res) => {
     try {
-      const { userName, email, neighborhood } = req.body;
-
-      const taken = await User.findOne({ email: email, _id: { $ne: req.user.id }});
+      const { name, userName,neighborhood } = req.body;
+      //lower case email address before saving it
+      const email = req.body.email.trim().toLowerCase();
+      const taken = await User.findOne({ 
+        _id: { $ne: req.user.id },
+        $or:[
+          { email: email },
+          { userName: userName }
+        ]
+      });
+      
       if (taken) {
-        req.flash("errors", { msg: "That email is already in use."});
+        req.flash("errors", { msg: "That email or username is already taken."});
         return res.redirect("/profile");
       }
-      await User.findByIdAndUpdate(req.user.id, { userName, email, neighborhood});
+
+      await User.findByIdAndUpdate(req.user.id, { name, userName, email, neighborhood});
       res.redirect("/profile");
     } catch (err){
       console.log(err);
