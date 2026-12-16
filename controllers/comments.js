@@ -28,27 +28,26 @@ module.exports = {
         listing: req.params.id,
       });
       if (!parent) {
-        return res.status(404).send('Comment not found.');
+        return res.redirect(`/listings/${req.params.id}`);
       }
 
       //CHECKS IF COMMENT IS ALREADY A REPLY, BLOCKS FURTHER REPLIES
       if (parent.parent) {
-        return res.status(400).send('You cannot reply to a reply.');
+        return res.redirect(`/listings/${req.params.id}`);
       }
 
-      //RULE TO ENSURE THAT THE ENTIRE LISTING CAN ONLY HOLD ONE REPLY
+      //RULE TO ENSURE EACH COMMENT CAN ONLY HAVE ONE REPLY
       const replyExist = await Comment.findOne({
-        listing: req.params.id,
-        parent: { $ne: null },
+        parent: req.params.commentId,
       });
       if (replyExist) {
-        return res.status(400).send('This listing already has a reply!');
+        return res.redirect(`/listings/${req.params.id}`);
       }
 
       /*FROM REPLY SUBMISSION, PASS THRU ALL DATA RELATING TO THE COMMENT CONTENT, THE ASSOCIATED LISTING, 
       THE COMMENTING USER, AND THE ORIGINAL COMMENT THE REPLY IS IN RESPONDING TO*/
       await Comment.create({
-        comment: req.body.comment,
+        comment: req.body.reply,
         listing: req.params.id,
         user: req.user.id,
         parent: req.params.commentId,

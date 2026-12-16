@@ -1,0 +1,66 @@
+ <%- include('partials/header') -%>
+ <main class="mapPage">
+    <section class="hero">
+      <h1 class="hero_title">Good tech. Great neighbors</h1>
+      <p class="hero_text">Give used electronics a second life in our neighborhood</p>
+    </section>
+    <form class="filterBar_maps" role="search" action="/map" method="GET">
+        <section class="filterBar">
+            <div class="filterBar_search">
+              <img class="filterBar_searchIcon" src="" alt="">
+              <input class="filterBar_input" type="search" id="location" name="location"
+                      placeholder="Search neighborhood or ZIP">
+              <button class="btnSearch">Search</button>
+            </div>
+
+            <a class="filterBar_toggle" href="/feed">Listing</a>
+
+            <label class="visuallyHidden" for="postType">Post type</label>
+            <select class="filterBar_select" id="postType" name="postType">
+            <option value="">All</option>
+            <% for (const type of postTypes ){ %>
+            <option value="<%= type %>" <%= selected.postType === type ? "selected" : "" %>>
+              <!--Upper case the first letter before to show -->
+              <%= type.charAt(0).toUpperCase() + type.slice(1) %>
+            </option>
+            <% } %>
+            </select>
+
+            <label class="visuallyHidden" for="category">Category</label>
+            <select class="filterBar_select" id="category" name="category">
+            <option value="">All</option>
+            <% for (const category of categories) { %>
+            <option value="<%= category %>" <%= selected.category === category ? "selected" : "" %>>
+              <!--Upper case the first letter before to show -->
+              <%= category.charAt(0).toUpperCase() + category.slice(1) %>
+            </option>
+             <% } %>
+            </select>
+
+            <label class="visuallyHidden" for="condition">Condition</label>
+            <select class="filterBar_select" id="condition" name="condition">
+            <option value="">All</option>
+            <% for (const condition of conditions) { %>
+            <option value="<%= condition %>" <%= selected.condition === condition ? "selected" : "" %>>
+              <!--Upper case the first letter before to show -->
+              <%= condition.charAt(0).toUpperCase() + condition.slice(1) %>
+            </option>
+            <% } %>
+            </select>
+        </section>
+    </form>
+
+    <!-- MAP -->
+    <section class="mapView" aria-label="Map of nearby items">
+      <div class="mapView_map" id="map"></div>
+      <p class="mapView_empty" hidden aria-live="polite">No items match these filters</p>
+    </section>
+
+  </main>
+  <!--Maps drawing-->
+  <script src="/js/map.js"></script>
+  <script async
+      src="https://maps.googleapis.com/maps/api/js?key=<%= mapsKey %>&loading=async&callback=getMap">
+  </script>
+    
+  <%- include('partials/footer') -%>
