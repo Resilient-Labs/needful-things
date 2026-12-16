@@ -2,9 +2,41 @@
 /* Create post page */
 
 .create-post {
+    --bs-secondary-color: var(--color-text-muted);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.4;
     max-width: 1100px;
     margin: 12px auto;
     padding: 0 20px;
+}
+
+.create-post :where(form, div, h1, h2, h3, p, label, small, span) {
+    background-color: transparent;
+}
+
+.create-post h1,
+.create-post h2 {
+    color: var(--color-text-muted);
+    font-family: var(--font-heading);
+}
+
+.create-post h1 {
+    font-size: var(--text-h4);
+}
+
+.create-post h2 {
+    font-size: 17px;
+}
+
+.create-post .device-details,
+.create-post .device-checklist {
+    padding: var(--space-l);
+    background-color: var(--color-border);
+    border: 0;
+    border-radius: var(--radius-s);
 }
 
 
@@ -36,21 +68,60 @@
 /* Gifts and Needs toggle */
 
 .create-post .post-tabs {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
-    width: 200px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    padding: 4px;
+    border-radius: 999px;
+    background-color: var(--color-secondary);
+}
+
+.create-post .post-tabs::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 4px);
+    border-radius: inherit;
+    background-color: var(--color-primary);
+    pointer-events: none;
+}
+
+#needTab:checked ~ .post-tabs::before {
+    transform: translateX(100%);
+}
+
+.create-post .post-tabs > label.btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-primary-dark);
+    font-size: 18px;
+    font-weight: var(--weight-semibold);
+    cursor: pointer;
 }
 
 #giftTab:checked ~ .post-tabs label[for="giftTab"],
 #needTab:checked ~ .post-tabs label[for="needTab"] {
-    background: var(--bs-btn-active-bg);
-    color: var(--bs-btn-active-color);
-    border-color: var(--bs-btn-active-border-color);
+    color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .create-post .post-tabs::before {
+        transition: transform 180ms ease;
+    }
 }
 
 #giftTab:focus-visible ~ .post-tabs label[for="giftTab"],
 #needTab:focus-visible ~ .post-tabs label[for="needTab"] {
-    outline: 2px solid var(--bs-emphasis-color);
+    outline: 2px solid var(--color-primary-dark);
     outline-offset: 2px;
     z-index: 2;
 }
@@ -74,6 +145,25 @@
     min-width: 0;
 }
 
+.create-post .device-checklist label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-bottom: var(--space-s);
+    cursor: pointer;
+}
+
+.create-post input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    border-radius: var(--radius-xs);
+    border-color: var(--color-text-muted);
+}
+
+.create-post input[type="checkbox"]:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
 
 /* Form fields */
 
@@ -81,9 +171,50 @@
     min-width: 0;
 }
 
+.create-post .form-label,
+.create-post .field-help,
+.create-post .form-text {
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
+}
+
 .create-post .post-field > textarea {
-    min-height: 48px;
+    height: 48px;
     resize: vertical;
+}
+
+.create-post .post-field > :is(input, select, textarea) {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    font-size: var(--text-label);
+    line-height: 18px;
+    padding: 5px 9px;
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-s);
+    background-color: var(--color-white);
+    color: var(--color-text);
+}
+
+.create-post .post-field > select {
+    padding-right: var(--space-xl);
+}
+
+.create-post .post-field > :is(input, textarea):not(:placeholder-shown) {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary-dark);
+}
+
+.create-post .post-field > :is(input, select, textarea):focus,
+.create-post input[type="checkbox"]:focus-visible {
+    border-color: var(--color-secondary-dark);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.create-post .post-field > :is(input, select, textarea):user-invalid {
+    border-color: var(--color-error);
 }
 
 
@@ -122,14 +253,21 @@ supports multiple pictures and video.
 }
 
 .create-post .media-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    font-size: 12px;
     min-height: 70px;
-    border: 1px dashed var(--bs-border-color);
-    background: var(--bs-tertiary-bg);
+    border: 1px dashed var(--color-text-muted);
+    background: var(--color-white);
 }
 
 .create-post .media-box:hover {
-    background: var(--bs-secondary-bg);
-    border-color: var(--bs-primary);
+    background: var(--color-secondary-light);
+    border-color: var(--color-primary);
 }
 
 .create-post .media-box input[type="file"] {
@@ -142,7 +280,7 @@ supports multiple pictures and video.
 }
 
 .create-post .media-box:focus-within {
-    outline: 2px solid var(--bs-primary);
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
 
@@ -169,7 +307,31 @@ Original picture layout for Needs.
 
 /* Post buttons */
 
-/* Button styles come from btn-primary and w-100 in createPost.ejs */
+.create-post .post-button {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: var(--weight-light);
+    color: var(--color-white);
+    background-color: var(--color-primary);
+}
+
+.create-post .post-button:hover {
+    color: var(--color-primary-dark);
+    background-color: var(--color-primary-light);
+}
+
+.create-post .post-button:active {
+    color: var(--color-white);
+    background-color: var(--color-primary-dark);
+}
+
+.create-post .post-button:focus-visible {
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 2px;
+}
 
 
 /* Show and hide fields based on the selected post type */

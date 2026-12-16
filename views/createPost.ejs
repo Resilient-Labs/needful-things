@@ -1,6 +1,7 @@
+
 <%- include('partials/header') %>
 
-<main class="create-post container small">
+<main class="create-post container">
 
     <h1 class="h4 mb-1">Create a post</h1>
 
@@ -32,7 +33,7 @@
             Do you need something? Post your need and somebody can help you.
         </p>
 
-        <div class="post-tabs btn-group btn-group-sm">
+        <div class="post-tabs btn-group">
             <label for="giftTab" class="btn btn-outline-primary">Gifts</label>
             <label for="needTab" class="btn btn-outline-primary">Needs</label>
         </div>
@@ -58,7 +59,7 @@
                        id="title"
                        name="title"
                        placeholder="e.g. Lenovo ThinkPad T480"
-                       required class="form-control form-control-sm">
+                       required class="form-control">
 
             </div>
 
@@ -71,7 +72,7 @@
 
                     <label for="category" class="form-label mb-1">Category *</label>
 
-                    <select id="category" name="category" required class="form-select form-select-sm">
+                    <select id="category" name="category" required class="form-select">
                         <option value="">Select category</option>
                         <option value="phones">Phones</option>
                         <option value="computers">Computers</option>
@@ -89,7 +90,7 @@
 
                     <label for="condition" class="form-label mb-1">Condition *</label>
 
-                    <select id="condition" name="condition" required class="form-select form-select-sm">
+                    <select id="condition" name="condition" required class="form-select">
                         <option value="">Select condition</option>
                         <option value="like new">Like New</option>
                         <option value="good">Good</option>
@@ -111,7 +112,7 @@
                 <textarea id="description"
                           name="description"
                           rows="2"
-                          placeholder="What you need it for, must-haves, nice-to-haves..." class="form-control form-control-sm"></textarea>
+                          placeholder="What you need it for, must-haves, nice-to-haves..." class="form-control"></textarea>
 
             </div>
 
@@ -129,7 +130,7 @@
                     <textarea id="specifications"
                               name="specifications"
                               rows="2"
-                              placeholder="e.g. 16 GB RAM, 256 GB SSD" class="form-control form-control-sm"></textarea>
+                              placeholder="e.g. 16 GB RAM, 256 GB SSD" class="form-control"></textarea>
 
                 </div>
 
@@ -142,7 +143,7 @@
                     <textarea id="whatsIncluded"
                               name="whatsIncluded"
                               rows="2"
-                              placeholder="e.g. Laptop and USB-C charger" class="form-control form-control-sm"></textarea>
+                              placeholder="e.g. Laptop and USB-C charger" class="form-control"></textarea>
 
                 </div>
 
@@ -159,7 +160,7 @@
                        id="meetupSpot"
                        name="meetupSpot"
                        placeholder="Landmark or cross street, e.g. near Central Library"
-                       required class="form-control form-control-sm">
+                       required class="form-control">
 
                 <small class="form-text">
                     Choose a public meetup location.
@@ -278,12 +279,12 @@
             <!-- Post buttons -->
 
             <button type="submit"
-                    class="gift-only post-button btn btn-primary btn-sm w-100">
+                    class="gift-only post-button btn btn-primary rounded-pill w-100">
                 Post Gift
             </button>
 
             <button type="submit"
-                    class="need-only post-button btn btn-primary btn-sm w-100">
+                    class="need-only post-button btn btn-primary rounded-pill w-100">
                 Post Need
             </button>
 
@@ -292,7 +293,7 @@
 
         <!-- Gift safety checklist -->
 
-        <aside class="gift-only device-checklist card bg-body-tertiary p-3">
+        <aside class="gift-only device-checklist card p-3">
 
             <h2 class="h6 mb-2">Wipe your device</h2>
 
@@ -331,7 +332,7 @@
 
         <!-- Need safety checklist -->
 
-        <aside class="need-only device-checklist card bg-body-tertiary p-3">
+        <aside class="need-only device-checklist card p-3">
 
             <h2 class="h6 mb-2">Test your device</h2>
 
