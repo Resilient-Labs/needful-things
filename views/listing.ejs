@@ -1,28 +1,110 @@
-<%- include('partials/header') -%>
-<div class="container">
-  <div class="row justify-content-center mt-5">
-    <div class="col-6">
-      <h2><%= listing.title %></h2>
-      <img class="img-fluid" src="<%= listing.img%>" />
-      <div class="row justify-content-between">
-        <%if(listing.user == user.id){ %>
-        <form
-          action="/listings/<%= listing._id %>?_method=DELETE"
-          class="col-3"
-        >
-          <button class="btn btn-primary fa fa-trash" type="submit"></button>
-        </form>
-        <%}%>
-      </div>
-    </div>
-    <div class="col-3 mt-5">
-      <p><%= listing.caption %></p>
-    </div>
-    <div class="col-6 mt-5">
-      <a class="btn btn-primary" href="/profile">Return to Profile</a>
-      <a class="btn btn-primary" href="/feed">Return to Feed</a>
-    </div>
-  </div>
-</div>
+<%- include('partials/header') %>
 
-<%- include('partials/footer') -%>
+<main class="listingDetail container py-4">
+  <div class="row g-4">
+
+    <!-- Left Side -->
+    <section class="listingVisuals col-lg-5">
+      <h1 class="h2 mb-3"><%= listing.title %></h1>
+      <% if (listing.img) { %>
+        <img class="img-fluid rounded shadow-sm w-100 object-fit-cover" style="aspect-ratio: 4 / 3;"
+             src="<%= listing.img %>" alt="<%= listing.title %>">
+      <% } %>
+    </section>
+
+    <!-- Right Side -->
+    <section class="listingInfo col-lg-7">
+      <h3 class="h5 mb-2">Posted by: <%= listing.userName %></h3>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <% if (listing.postType === 'give' && listing.condition) { %>
+          <p class="mb-0">
+            <span class="fw-bold me-1">Condition:</span>
+            <span class="badge bg-success text-capitalize"><%= listing.condition %></span>
+          </p>
+        <% } %>
+        <p class="mb-0 small text-muted">
+          Date posted: <%= new Date(listing.createdAt).toLocaleDateString() %>
+        </p>
+      </div>
+
+      <!-- Specifics and Condition -->
+      <div class="card mb-3">
+        <div class="card-header fw-bold">Specifics and Condition</div>
+        <div class="card-body">
+          <p class="card-text" style="white-space: pre-line;"><%= listing.description || 'No details provided.' %></p>
+        </div>
+      </div>
+
+      <!-- What's Included -->
+      <div class="card mb-4">
+        <div class="card-header fw-bold">What's Included</div>
+        <div class="card-body">
+          <p class="card-text" style="white-space: pre-line;"><%= listing.whatsIncluded || 'Not specified.' %></p>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <section class="comments">
+        <h2 class="h4 mb-3">Comments</h2>
+
+        <% function showComment(comment, depth) { %>
+          <div class="card mb-2">
+            <div class="card-body py-2 px-3">
+              <div class="d-flex justify-content-between align-items-baseline">
+                <strong><%= comment.userName %></strong>
+                <small class="text-muted"><%= new Date(comment.createdAt).toLocaleDateString() %></small>
+              </div>
+
+              <p class="mb-1 mt-1"><%= comment.comment || comment.reply %></p>
+
+              <!-- Reply toggle -->
+              <button class="btn btn-link btn-sm p-0" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#reply-<%= comment._id %>"
+                      aria-expanded="false" aria-controls="reply-<%= comment._id %>">
+                Reply
+              </button>
+
+              <!-- Reply Form (hidden until Reply is clicked) -->
+              <div class="collapse mt-2" id="reply-<%= comment._id %>">
+                <form action="/comments/<%= comment._id %>/reply" method="POST">
+                  <textarea class="form-control form-control-sm mb-2" name="reply" rows="2"
+                            placeholder="Write a reply" required></textarea>
+                  <button class="btn btn-primary btn-sm" type="submit">Post reply</button>
+                </form>
+              </div>
+
+              <!-- Nested Replies: only the first level indents -->
+              <% if (comment.replies && comment.replies.length > 0) { %>
+                <div class="mt-2 <%= depth === 0 ? 'ms-2 ps-3 border-start border-2' : '' %>">
+                  <% comment.replies.forEach(reply => { %>
+                    <% showComment(reply, depth + 1) %>
+                  <% }) %>
+                </div>
+              <% } %>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (comments.length === 0) { %>
+          <p class="text-muted">No comments yet. Ask a question about this item.</p>
+        <% } %>
+
+        <% comments.forEach(comment => { %>
+          <% showComment(comment, 0) %>
+        <% }) %>
+
+        <!-- Add a New Comment -->
+        <form class="mt-3" action="/posts/<%= listing._id %>/comment" method="POST">
+          <label for="newComment" class="form-label visually-hidden">Add a comment</label>
+          <textarea class="form-control mb-2" id="newComment" name="comment" rows="3"
+                    placeholder="Add a comment" required></textarea>
+          <button class="btn btn-primary" type="submit">Post Comment</button>
+        </form>
+      </section>
+    </section>
+
+  </div>
+</main>
+
+<%- include('partials/footer') %>
