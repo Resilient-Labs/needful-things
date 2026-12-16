@@ -1,6 +1,7 @@
 const cloudinary = require('../middleware/cloudinary');
 const Listing = require('../models/Listing');
 const Comment = require('../models/Comment');
+const meetupSpots = require('../config/meetupSpots');
 
 module.exports = {
   getFeed: async (req, res) => {
@@ -12,7 +13,7 @@ module.exports = {
     }
   },
   getNewListing: (req, res) => {
-    res.render('createPost.ejs', { user: req.user });
+    res.render('createPost.ejs', { user: req.user, meetupSpots: meetupSpots });
   },
   getListing: async (req, res) => {
     try {

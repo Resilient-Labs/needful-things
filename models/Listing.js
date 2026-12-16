@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const meetupSpots = require("../config/meetupSpots");
 
 const ListingSchema = new mongoose.Schema({
   title: {
@@ -31,6 +32,7 @@ const ListingSchema = new mongoose.Schema({
   meetupSpot: {
     type: String,
     required: true,
+    enum: meetupSpots.map((spot) => spot.key),
   },
   status: {
     type: String,
@@ -49,6 +51,7 @@ const ListingSchema = new mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
+    required: true,
   },
   createdAt: {
     type: Date,
