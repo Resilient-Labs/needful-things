@@ -1,63 +1,49 @@
 <%- include('partials/header') -%>
 
-<main>
+  <main>
 
-  <section class="signupPage">
+    <section class="formPage">
 
-    <div class="sloganCard">
-      <h1 class="sloganCard_title">Needful Things,<br>Shared Nearby.</h1>
-      <p class="sloganCard_text">Share electronics you do not need and find ones you do.</p>
-    </div>
-
-    <form class="signupForm" action="/signup" method="post">
-      <h2 class="signupForm_title">Sign Up</h2>
-
-      <%# If the server sends back an error, show it here. %>
-      <% if (locals.error) { %>
-        <p class="signupForm_error"><%= error %></p>
-      <% } %>
-
-      <div class="signupForm_row">
-        <label for="name" class="signupForm_label">Full Name</label>
-        <input type="text" id="name" name="name" class="signupForm_input" placeholder="Full Name"
-               value="<%= locals.formData ? formData.name : '' %>" required>
-
-        <label for="userName" class="signupForm_label">Username</label>
-        <input type="text" id="userName" name="userName" class="signupForm_input" placeholder="Username"
-               value="<%= locals.formData ? formData.userName : '' %>" required>
+      <div class="sloganCard">
+        <h1 class="sloganCard_title">Welcome Back,<br>Neighbor.</h1>
+        <p class="sloganCard_text">See what is being shared near you today.</p>
       </div>
 
-      <label for="email" class="signupForm_label">Email</label>
-      <input type="email" id="email" name="email" class="signupForm_input" placeholder="Email"
-             value="<%= locals.formData ? formData.email : '' %>" required>
+      <form class="loginForm" action="/login" method="post">
+        <h2 class="loginForm_title">Log In</h2>
 
-      <%# Never send the password back to the page. %>
-      <label for="password" class="signupForm_label">Password</label>
-      <input type="password" id="password" name="password" class="signupForm_input" placeholder="Password" required>
+        <%# If the server sends back an error, show it here. %>
+        <% if (locals.error) { %>
+          <p class="formError"><%= error %></p>
+        <% } %>
 
-      <%# The server checks that this matches the password above. %>
-      <label for="confirmPassword" class="signupForm_label">Confirm Password</label>
-      <input type="password" id="confirmPassword" name="confirmPassword" class="signupForm_input" placeholder="Confirm Password" required>
+        <%# value="..." refills the email after an error so the user doesn't retype it. %>
+        <label for="email" class="formLabel">Email</label>
+        <input type="email" id="email" name="email" class="formInput" placeholder="Email"
+               value="<%= locals.formData ? formData.email : '' %>" required>
 
-      <button type="submit" class="btn btn-primary btn-wide">Create My Account</button>
+        <%# Never send the password back to the page. %>
+        <label for="password" class="formLabel">Password</label>
+        <input type="password" id="password" name="password" class="formInput" placeholder="Password" required>
 
-      <p class="signupForm_switch">Already have an account? <a href="/login">Log In</a></p>
-    </form>
+        <button type="submit" class="btn btn-primary btn-wide">Log In</button>
 
-  </section>
+        <p class="formSwitch">New to Needful Things? <a href="/signup">Sign Up</a></p>
+      </form>
 
-  <section class="photoStrip">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-  </section>
+    </section>
 
-</main>
+    <section class="photoStrip">
+      <img src="/images/photo-1.jpg" alt="Neighbors gathered around a table" class="photoStrip_image">
+      <img src="/images/photo-2.jpg" alt="Silver stereo with a CD player" class="photoStrip_image">
+      <img src="/images/photo-3.jpg" alt="Community gathering in a garden" class="photoStrip_image">
+      <img src="/images/photo-4.jpg" alt="Small black laptop" class="photoStrip_image">
+      <img src="/images/photo-5.jpg" alt="People at outdoor cafe tables seen from above" class="photoStrip_image">
+      <img src="/images/photo-6.jpg" alt="Desktop computer with keyboard and mouse" class="photoStrip_image">
+      <img src="/images/photo-7.jpg" alt="Hands holding e-readers" class="photoStrip_image">
+    </section>
+
+  </main>
 
 <%- include('partials/footer') -%>
 
