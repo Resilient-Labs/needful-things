@@ -1,55 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Needful Things</title>
-</head>
-<body>
-    <header>
-        <h1>Good tech. Great Neighbors</h1>
-        <p> Give used electronics a second life in your neighboorhood</p>
-    </header>
-    <main>
-        <section id="searchNav">
-        <label for="siteSearch">Search the site:</label>
-            <input type="search" id="siteSearch" name="q" />
-            <button>Search</button> 
-            <a class = "button" href="/ShowMap" target="_blank">Show Map</a>
+<%- include('partials/header') %>
 
-            <label for="postType">Choose a post type</label>
-            <select name="postType" id="postType">
-            <option value="give">Give</option>
-            <option value="need">Need</option>
-            <option value="need">All</option>
-            </select>
+    <body>
+        <header>
+            <h1>Good tech. Great Neighbors</h1>
+            <p> Give used electronics a second life in your neighboorhood</p>
+        </header>
+        <main>
+            <section id="searchNav">
+                <label for="siteSearch">Search the site:</label>
+                <input type="search" id="siteSearch" name="q" />
+                <button>Search</button>
+                <a class="button" href="/ShowMap" target="_blank">Show Map</a>
 
-              <label for="itemCategory">Choose a item category</label>
-            <select name="itemCategory" id="itemCategory">
-            <option value="camera">Camera</option>
-            <option value="computer">Computer</option>
-            <option value="games">Games</option>
-             <option value="music">Music</option>
-            <option value="phone">Phone</option>
-            <option value="tablet">Tablets</option>
-             <option value="tv-monitor">TVs/Monitors</option>
-            <option value="accessories">Accessories</option>
-            <option value="miscellaneous">Miscellaneous</option>
-            </select>
+                <label for="postType">Choose a post type</label>
+                <select name="postType" id="postType">
+                    <option value="give">Give</option>
+                    <option value="need">Need</option>
+                    <option value="need">All</option>
+                </select>
 
-            <label for="itemCondition">Choose a item condition</label>
-            <select name="itemCondition" id="itemCondition">
-            <option value="new">New</option>
-            <option value="likeNew">Used - Like New</option>
-            <option value="good"> Used - Good</option>
-            <option value="fair"> Used - Fair</option>
-            </select>
-        </section>
-        <h2> Free Nearby</h2>
-        <section class="itemCards">
-            <div>show items cards here</div>
-        </section>
-    </main>
-    
-</body>
-</html>
+                <label for="itemCategory">Choose a item category</label>
+                <select name="itemCategory" id="itemCategory">
+                    <option value="phones">Phones</option>
+                    <option value="computers">Computers</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="appliances">Appliances</option>
+                    <option value="cameras">Cameras</option>
+                    <option value="health">Health and Wellness</option>
+                </select>
+
+                <label for="itemCondition">Choose a item condition</label>
+                <select name="itemCondition" id="itemCondition">
+                    <option value="new">New</option>
+                    <option value="good">Good</option>
+                    <option value="fair">Fair</option>
+                    <option value="poor">Poor</option>
+                </select>
+            </section>
+            <h2> Free Nearby</h2>
+            <section class="itemCards">
+
+                    <div class="card listing-card">
+                        <div class="position-relative p-2 pb-0">
+                            <div
+                                class="listing-photo d-flex flex-column align-items-center justify-content-center rounded">
+                                <i class="bi bi-image"></i>
+                                <small>Photo</small>
+                            </div>
+                            <span
+                                class="badge rounded-pill status-badge status-available position-absolute top-0 end-0 m-3">
+                                Available
+                            </span>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <h6 class="card-title mb-1">Lenovo ThinkPad T480</h6>
+                                <button class="btn btn-link p-0 text-dark" aria-label="Save listing">
+                                    <i class="bi bi-heart fs-5"></i>
+                                </button>
+                            </div>
+                            <p class="card-text small fw-semibold text-muted mb-1">
+                                Condition: Good || Distance: 0.8 mi
+                            </p>
+                            <p class="card-text small text-muted mb-0">Date posted: Dec 10</p>
+                        </div>
+                    </div>
+            </section>
+        </main>
+
+    </body>
+
+    <%- include('partials/footer') %>
