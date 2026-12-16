@@ -1,0 +1,44 @@
+:root {
+  /* Colors */
+  --color-primary: #223160;
+  --color-primary-light: #d7def4;
+  --color-primary-dark: #152149;
+  --color-secondary: #aeede0;
+  --color-secondary-light: #dcf8f2;
+  --color-secondary-dark: #61dbc2;
+  --color-error: #d40000;
+  --color-warning: #ffc700;
+  --color-success: #008a57;
+  --color-text: #1a1a1a;
+  --color-text-muted: #646464;
+  --color-border: #d9d9d9;
+  --color-bg: #f9f9f9;
+  --color-white: #ffffff;
+
+  /* Typography */
+  --font-family: "Roboto", sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --text-display-1: 76px;  --lh-display-1: 88px;
+  --text-display-2: 61px;  --lh-display-2: 80px;
+  --text-h1: 48px;         --lh-h1: 64px;
+  --text-h2: 39px;         --lh-h2: 48px;
+  --text-h3: 31px;         --lh-h3: 40px;
+  --text-h4: 25px;         --lh-h4: 32px;
+  --text-h5: 20px;         --lh-h5: 24px;
+  --text-h6: 16px;         --lh-h6: 24px;
+  --text-body: 16px;       --lh-body: 24px;
+  --text-label: 13px;      --lh-label: 16px;
+  --text-tiny: 10px;       --lh-tiny: 12px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-s: 8px;
+  --space-l: 16px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-s: 8px;
+}
