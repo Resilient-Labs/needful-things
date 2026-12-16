@@ -3,46 +3,41 @@ const Listing = require('../models/Listing');
 const Comment = require('../models/Comment');
 const meetupSpots = require('../config/meetupSpots');
 
+const getComments = async (listingId) => {
+  const allComments = await Comment.find({ listing: listingId})
+        .sort({ createdAt: 'asc' })
+        .populate('user', 'name userName')
+        .lean();
+  const comments = allComments
+    .filter((comment) => !comment.parent)
+    .map((comment) => 
+      Object.assign({}, comment, {
+        replies: allComments.filter((reply) => reply.parent && reply.parent.toString() === comment._id.toString(),
+      ),
+    }),
+  );
+  return comments
+};
+
 module.exports = {
-  getFeed: async (req, res) => {
-    try {
-      const listings = await Listing.find().sort({ createdAt: 'desc' }).lean();
-      res.render('feed.ejs', { listings: listings });
-    } catch (err) {
-      console.log(err);
-    }
-  },
   getNewListing: (req, res) => {
     res.render('createPost.ejs', { user: req.user, meetupSpots: meetupSpots });
   },
   getListing: async (req, res) => {
     try {
       const listing = await Listing.findById(req.params.id)
-        .populate('user')
+        .populate('user', 'name userName neighborhood')
         .lean();
       if (!listing) {
         return res.redirect('/listings');
       }
-      const comments = await Comment.find({
-        listing: req.params.id,
-        parent: null,
-      })
-        .sort({ createdAt: 'asc' })
-        .populate('user', 'userName')
-        .lean();
-
-      //GRAB THE SINGULAR REPLY COMMENT
-      const reply = await Comment.findOne({
-        listing: req.params.id,
-        parent: { $ne: null },
-      })
-        .populate('user', 'userName')
-        .lean();
+      const spot = meetupSpots.find((place) => place.key === listing.meetupSpot);
+      const comments = await getComments(req.params.id);
 
       res.render('listing.ejs', {
         listing: listing,
+        spot: spot,
         comments: comments,
-        reply: reply,
         user: req.user,
       });
     } catch (err) {
@@ -111,7 +106,7 @@ module.exports = {
         await cloudinary.uploader.destroy(listing.cloudinaryId);
       }
       await Comment.deleteMany({ listing: req.params.id });
-      await Listing.remove({ _id: req.params.id });
+      await Listing.deleteOne({ _id: req.params.id });
       console.log('Deleted Listing');
       res.redirect('/profile');
     } catch (err) {
