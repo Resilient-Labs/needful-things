@@ -62,10 +62,9 @@ async function loadPins(form) {
       for (const spot of spots) {
         bounds.extend({ lat: spot.lat, lng: spot.lng });
       }
+      //create an empty rectangule with the pins inside 
       map.fitBounds(bounds);
     }
-
-
     showEmptyMessage(spots.length === 0);
   } catch (err) {
     console.log("Could not load map spots", err);
