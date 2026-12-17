@@ -1,12 +1,11 @@
 //import dependencies profile.js
 const User = require('../models/User');
 const Listing = require("../models/Listing");
-//const profile
+const validator = require("validator");
 
 module.exports = {
   getProfile: async (req, res) => {
     try {
-      
       //name giveListing and needListing 
       const giveListings = await Listing.find({
         user: req.user.id,
@@ -32,8 +31,13 @@ module.exports = {
   updateProfile: async (req,res) => {
     try {
       const { name, userName,neighborhood } = req.body;
-      //lower case email address before saving it
-      const email = req.body.email.trim().toLowerCase();
+      //add normalized email - keep it the same as auth.js 
+      // - removed lower case email bit since validator already include that feature - Dec.16.2026
+      if (!req.body.email || !validator.isEmail(req.body.email)) {
+          req.flash("errors", { msg: "Please enter a valid email address." });
+          return res.redirect("/profile");
+      }
+      const email = validator.normalizeEmail(req.body.email, { gmail_remove_dots: false,});
       const taken = await User.findOne({ 
         _id: { $ne: req.user.id },
         $or:[

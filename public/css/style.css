@@ -56,37 +56,82 @@
     --radius-xs: 4px;
     --radius-s: 8px;
     --radius-l: 24px;
+    --radius-pill: 999px; 
+}
 
-    --radius-pill: 999p 
-}
-*{
-    background-color: var(--color-bg);
-}
 body {
+  background-color: var(--color-bg);
   font-family: var(--font-body);
 }
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
+/*============================MAPS VIEW==================================*/
+/*============================MAPS filter container==================================*/
+
+.filterBar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    gap: 8px;
+}
+.container_postType,
+.container_category,
+.container_condition{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.container_filterBar-search{
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.filterBar_select{
+    width: auto;
     
-    .filterBar {
-        display: flex;
-        justify-content: center;
-        padding: 8px;
+}
+/*responsive*/
+@media (max-width: 768px) {
+  .filterBar {
+    flex-direction: column;
+    align-items: stretch; 
+  }
+  .container_filterBar-search,
+  .listingLink,
+  .container_postType,
+  .container_category,
+  .container_condition{
+    width: 100%;
+  }
+  .filterBar_toggle,
+  .filterBar_select{
+    width: 100%;
+  }
 
-    }
+}
+/*============================MAPS items on the pin ==================================*/
 
-    .filterBar_toggle {
-        border: solid 1px black;
+.heroMap{
+  color: var(--color-white);
+   background-image:
+    linear-gradient(90deg, rgba(51, 59, 82, 0.9) 0%, rgba(41, 53, 93, 0.45) 100%),
+    url("/imgs/backgroundHero_map.webp");
+  background-size: cover;
+  background-position: center;
+  padding: 32px;
+}
 
-    }
+.mapView_map{
+  width: 100%;
+  height: 450px;
+  border-radius: var(--radius-s);
+}
 
-    /*============================MAPS==================================*/
-    .mapView_map {
-        width: 100%;
-        height: 450px;
-        border-radius: var(--radius-s);
-    }
+.filterBar_toggle {
+  border: solid 1px black;
+}
 
     /*Pin of the maps*/
 
@@ -108,10 +153,11 @@ h1, h2, h3, h4 {
 
     .mapInfo {
         position: relative;
-        width: 340px;
-        max-height: 320px;
+        width: min(340px, calc(100vw - 64px));
+        max-height: min(320px, 60vh);
         padding: 16px;
-        font-family: var(--font-family);
+        font-family: var(--font-body);
+        box-sizing: border-box;
     }
 
     .mapInfo_close {
@@ -136,7 +182,6 @@ h1, h2, h3, h4 {
         gap: 12px;
         margin-bottom: 12px;
     }
-
     .mapCard_image {
         width: 96px;
         height: 88px;
@@ -158,6 +203,7 @@ h1, h2, h3, h4 {
         font-size: 18px;
         font-weight: 700;
         color: var(--color-text);
+        overflow-wrap: anywhere; 
     }
 
     .mapCard_tags {
@@ -193,3 +239,7 @@ h1, h2, h3, h4 {
         font-weight: 600;
         text-decoration: none;
     }
+
+.hero {
+  background: url('/imgs/map.png') center / cover no-repeat;
+}

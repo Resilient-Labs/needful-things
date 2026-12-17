@@ -1,10 +1,29 @@
 const Listing = require("../models/Listing");
+const buildFilter = require("../helpers/buildFilter");
 
 module.exports = {
     getListings: async (req, res) => {
         try {
-            const listings = await Listing.find({ status: { $in: ["available", "pending"] } }).populate("user").sort({ createdAt: "desc" }).lean()
-            res.render("browse.ejs", { listings: listings, user: req.user });
+            const filter = buildFilter(req.query)
+            const listings = await Listing.find(filter)
+            .populate({
+                path: "user",
+                select: "name userName neighborhood"}) //Mongoose used spaces (NOT COMMAS) when specifying multiple fields in a string
+            .sort({ createdAt: "desc" })
+            .lean()
+
+            const postTypes = Listing.schema.path("postType").enumValues
+            const categories = Listing.schema.path("category").enumValues
+            const conditions = Listing.schema.path("condition").enumValues
+
+            res.render("browse.ejs", { 
+                user:req.user, // protection(optional)
+                listings, 
+                query: req.query,
+                postTypes,
+                categories,
+                conditions
+            });
         }
         catch (err) {
             console.log(err)
@@ -12,4 +31,3 @@ module.exports = {
         }
     }
 }
-    
