@@ -39,21 +39,22 @@ exports.postLogin = (req, res, next) => {
         return next(err);
       }
       req.flash("success", { msg: "Success! You are logged in." });
-      res.redirect(req.session.returnTo || "/listings");
+      res.redirect("/listings");
     });
   })(req, res, next);
 };
 
-exports.logout = (req, res) => {
-  req.logout(() => {
-    console.log('User has logged out.')
-  })
-  req.session.destroy((err) => {
+//moved the destroy inside the logout callback to remove race
+exports.logout = (req, res,next) => {
+  req.logout((err) => {
+    if(err) return next(err)
+    req.session.destroy((err) => {
     if (err)
-      console.log("Error : Failed to destroy the session during logout.", err);
-    req.user = null;
+    console.log("Error : Failed to destroy the session during logout.", err);
     res.redirect("/");
   });
+  })
+  
 };
 
 exports.getSignup = (req, res) => {
