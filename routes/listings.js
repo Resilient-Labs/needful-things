@@ -19,7 +19,7 @@ const uploadImage = (req, res, next) => {
 //Listing Routes - simplified for now
 router.get("/new", ensureAuth, listingsController.getNewListing);
 router.get("/:id", ensureAuth, listingsController.getListing);
-router.post("/", ensureAuth, upload.single("img"), listingsController.createListing);
+router.post("/", ensureAuth, uploadImage, listingsController.createListing);
 router.put("/:id/status", ensureAuth, listingsController.updateStatus);
 router.delete("/:id", ensureAuth, listingsController.deleteListing);
 
