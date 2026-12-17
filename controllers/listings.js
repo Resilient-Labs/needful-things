@@ -67,6 +67,7 @@ module.exports = {
         cloudinaryId: cloudinaryId,
         user: req.user.id,
       });
+      req.flash("success", { msg: "Successfully created a new listing!"});
       res.redirect('/listings');
     } catch (err) {
       console.log(err);
@@ -87,6 +88,12 @@ module.exports = {
         { _id: req.params.id },
         { status: req.body.status },
       );
+      if (req.body.status == 'available'){
+        req.flash("success", { msg: "Successfully changed status to 'available'!"});
+      }
+      if (req.body.status == 'pending'){
+        req.flash("success", { msg: "Successfully changed status to 'pending'!"})
+      }
       res.redirect('/profile');
     } catch (error) {
       console.log(error);
@@ -106,6 +113,7 @@ module.exports = {
       }
       await Comment.deleteMany({ listing: req.params.id });
       await Listing.deleteOne({ _id: req.params.id });
+      req.flash("success", { msg: "Listing successfully deleted!"});
       res.redirect('/profile');
     } catch (err) {
       console.log(err);

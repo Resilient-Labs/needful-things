@@ -1,4 +1,4 @@
-<!-- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -18,37 +18,7 @@
 <body>
   <nav class="navbar navbar-expand bg-primary px-3" data-bs-theme="dark">
     <a class="navbar-brand" href="/">Needful Things</a>
-    <div class="navbar-nav ms-auto">
-      <a class="nav-link" href="/listings/new">Post</a>
-      <a class="nav-link" href="/profile">Profile</a>
-      <a class="nav-link" href="/logout">Logout</a>
-    </div>
-  </nav> -->
-
-  
-
-  <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Needful Things</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;1,200;1,300&family=Archivo:ital,wdth,wght@0,62..125,500;0,62..125,600;1,62..125,500;1,62..125,600&display=swap" rel="stylesheet">
-
-  <link rel="icon" type="image/png" sizes="32x32" href="/imgs/favicon-32x32.png" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/flatly/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/createPost.css">
-</head>
-<body>
-
-  <nav class="navbar navbar-expand bg-primary px-3" data-bs-theme="dark">
-    <a class="navbar-brand" href="/">Needful Things</a>
-    <% if (typeof user !== 'undefined' && user) { %>
+    <% if (locals.user) { %>
       <div class="navbar-nav ms-auto d-none d-lg-flex">
         <a class="nav-link" href="/map">Map</a>
         <a class="nav-link" href="/listings">Listings</a>
@@ -63,3 +33,18 @@
       </div>
     <% } %>
   </nav>
+
+  <% if (locals.messages && (messages.errors || messages.success)) { %>
+    <div class="container mt-3">
+      <% if (messages.errors) { %>
+        <% messages.errors.forEach(el => { %>
+          <div class="alert alert-danger" role="alert"><%= el.msg || el %></div>
+        <% }) %>
+      <% } %>
+      <% if (messages.success) { %>
+        <% messages.success.forEach(msg => { %>
+          <div class="alert alert-success" role="alert"><%= msg.msg || msg %></div>
+        <% }) %>
+      <% } %>
+    </div>
+  <% } %>
