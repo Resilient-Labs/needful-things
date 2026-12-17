@@ -59,10 +59,9 @@
 
     --radius-pill: 999p 
 }
-*{
-    background-color: var(--color-bg);
-}
+
 body {
+  background-color: var(--color-bg);
   font-family: var(--font-body);
 }
 h1, h2, h3, h4 {
