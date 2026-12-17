@@ -56,8 +56,7 @@
     --radius-xs: 4px;
     --radius-s: 8px;
     --radius-l: 24px;
-
-    --radius-pill: 999p 
+    --radius-pill: 999px; 
 }
 
 body {
@@ -114,15 +113,14 @@ h1, h2, h3, h4 {
 }
 /*============================MAPS items on the pin ==================================*/
 
-.mapPage{
-  margin: 8px;
-  padding: 8px;
-}
 .heroMap{
-  border-radius: 8px;
-  background: #2C3E50; /*change to palette color*/
-  color: white;
-  padding: 16px;
+  color: var(--color-white);
+   background-image:
+    linear-gradient(90deg, rgba(51, 59, 82, 0.9) 0%, rgba(41, 53, 93, 0.45) 100%),
+    url("/imgs/backgroundHero_map.webp");
+  background-size: cover;
+  background-position: center;
+  padding: 32px;
 }
 
 .mapView_map{
@@ -155,10 +153,11 @@ h1, h2, h3, h4 {
 
     .mapInfo {
         position: relative;
-        width: 340px;
-        max-height: 320px;
+        width: min(340px, calc(100vw - 64px));
+        max-height: min(320px, 60vh);
         padding: 16px;
-        font-family: var(--font-family);
+        font-family: var(--font-body);
+        box-sizing: border-box;
     }
 
     .mapInfo_close {
@@ -204,6 +203,7 @@ h1, h2, h3, h4 {
         font-size: 18px;
         font-weight: 700;
         color: var(--color-text);
+        overflow-wrap: anywhere; 
     }
 
     .mapCard_tags {
