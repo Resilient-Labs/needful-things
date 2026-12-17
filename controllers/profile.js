@@ -52,6 +52,7 @@ module.exports = {
       }
 
       await User.findByIdAndUpdate(req.user.id, { name, userName, email, neighborhood});
+      req.flash("success", { msg: "Profile updated." });
       res.redirect("/profile");
     } catch (err){
       console.log(err);
