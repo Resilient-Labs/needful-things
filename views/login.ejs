@@ -17,6 +17,9 @@
           <form class="loginForm" action="/login" method="post">
             <h2 class="loginForm_title mb-4">Log In</h2>
 
+                        <% if (locals.messages && messages.errors) { %>
+              <% messages.errors.forEach(el => { %>
+
                 <div class="formError alert alert-danger py-2" role="alert"><%= el.msg %></div>
               <% }) %>
             <% } %>
@@ -43,7 +46,7 @@
       </div>
     </section>
 
-    <section class="photoStrip d-flex gap-4 overflow-hidden py-4">
+    <!-- <section class="photoStrip d-flex gap-4 overflow-hidden py-4">
       <img src="/images/photo-1.jpg" alt="Neighbors gathered around a table" class="photoStrip_image rounded-4">
       <img src="/images/photo-2.jpg" alt="Silver stereo with a CD player" class="photoStrip_image rounded-4">
       <img src="/images/photo-3.jpg" alt="Community gathering in a garden" class="photoStrip_image rounded-4">
@@ -51,7 +54,7 @@
       <img src="/images/photo-5.jpg" alt="People at outdoor cafe tables seen from above" class="photoStrip_image rounded-4">
       <img src="/images/photo-6.jpg" alt="Desktop computer with keyboard and mouse" class="photoStrip_image rounded-4">
       <img src="/images/photo-7.jpg" alt="Hands holding e-readers" class="photoStrip_image rounded-4">
-    </section>
+    </section> -->
 
   </main>
 
