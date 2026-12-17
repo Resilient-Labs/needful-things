@@ -1,5 +1,5 @@
 const Listings = require("../models/Listing")
-
+const meetupSpots = require("../config/meetupSpots")
 function buildFilter(query) {
 
     let filter = {
@@ -13,6 +13,13 @@ function buildFilter(query) {
     let postType = query.postType
     let category = query.category
     let condition = query.condition
+    let neighborhood = query.neighborhood
+
+
+
+
+
+
     if (typeof q === "string" && q !== "") {
         let spCharacters = [
             ".", "*", "+", "?", "^", "$", "{", "}", "(", ")", "[", "]", "\\", "|"
@@ -54,6 +61,19 @@ function buildFilter(query) {
     if (theConditions.includes(condition)) {
 
         filter.condition = condition
+    }
+
+
+    if (typeof neighborhood === "string" && neighborhood !== "") {
+        let matchingMeetupSpots = []
+        for (let i = 0; i < meetupSpots.length; i++) {
+            if (meetupSpots[i].neighborhood === neighborhood) {
+                matchingMeetupSpots.push(meetupSpots[i].key)
+            }
+
+        }
+
+        filter.meetupSpot = { $in: matchingMeetupSpots }
     }
 
     return filter
