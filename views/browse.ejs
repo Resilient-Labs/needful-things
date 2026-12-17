@@ -36,8 +36,10 @@
                     <option value="<%= condition %>" class="text-capitalize" <%= query.condition === condition ? "selected" : "" %>><%= condition %></option>
                     <% }) %>
                 </select>
-
-                <a class="btn btn-secondary ms-auto" href="/map">Show Map</a>
+                <div class="btn-group ms-auto" role="group" aria-label="Choose view">
+                    <a class="btn btn-primary active" href="/listings" aria-current="page">List</a>
+                    <a class="btn btn-outline-primary" href="/map">Map</a>
+                </div>
             </form>
 
             <h2 class="h5">Free nearby</h2>

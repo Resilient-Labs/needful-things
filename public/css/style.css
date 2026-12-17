@@ -71,10 +71,14 @@ h1, h2, h3, h4 {
 
 .filterBar{
     display: flex;
-    justify-content: center;
-    align-items: center;
+    align-items: center;       
     padding: 8px;
     gap: 8px;
+}
+.container_filterBar-search{
+  display: flex;
+  flex: 1;                     
+  gap: 8px;
 }
 .container_postType,
 .container_category,
@@ -83,11 +87,7 @@ h1, h2, h3, h4 {
   align-items: center;
   gap: 8px;
 }
-.container_filterBar-search{
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
+
 .filterBar_select{
     width: auto;
     
@@ -106,7 +106,7 @@ h1, h2, h3, h4 {
     width: 100%;
   }
   .filterBar_toggle,
-  .filterBar_select{
+  .filterBar_select, .listingLink, .btn-group{
     width: 100%;
   }
 
@@ -129,17 +129,14 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-s);
 }
 
-.filterBar_toggle {
-  border: solid 1px black;
-}
 
-    /*Pin of the maps*/
+ /*Pin of the maps*/
 
-    /* Remove Google's default padding/frame  */
-    .gm-style .gm-style-iw-c {
+/* Remove Google's default padding/frame  */
+.gm-style .gm-style-iw-c {
         padding: 0 !important;
         border-radius: 16px;
-    }
+}
 
     .gm-style .gm-style-iw-d {
         overflow: auto !important;

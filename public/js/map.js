@@ -51,6 +51,21 @@ async function loadPins(form) {
     for (const spot of spots) {
       addPin(spot);
     }
+    //zoom in if the maps find coincidences with what
+    if (spots.length === 1) {
+      // One pin: center on it with a neighborhood-level zoom
+      map.setCenter({ lat: spots[0].lat, lng: spots[0].lng });
+      map.setZoom(15);
+    } else if (spots.length > 1) {
+      // Several pins: fit them all on screen
+      const bounds = new google.maps.LatLngBounds();
+      for (const spot of spots) {
+        bounds.extend({ lat: spot.lat, lng: spot.lng });
+      }
+      map.fitBounds(bounds);
+    }
+
+
     showEmptyMessage(spots.length === 0);
   } catch (err) {
     console.log("Could not load map spots", err);
@@ -72,6 +87,7 @@ function addPin(pin) {
       strokeWeight: 2,
     },
   });
+  
   
   //click in the pin
   marker.addListener("click", () => {
