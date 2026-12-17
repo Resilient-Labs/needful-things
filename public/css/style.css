@@ -238,8 +238,33 @@ h1, h2, h3, h4 {
     }
 
 .hero {
-  background: url('/imgs/map.png') center / cover no-repeat;
+  background: url('/imgs/backgroundHero_map.webp') center / cover no-repeat;
 }
+/* Keep footer at the bottom on desktop */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+/* Fixed mobile footer */
+@media (max-width: 991.98px) {
+    .mobile-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1030;
+    }
+
+    body {
+        padding-bottom: 120px;
+    }
+  }
 
 /*============================LOGIN + SIGN UP PAGES==================================*/
 

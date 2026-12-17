@@ -18,20 +18,33 @@
 <body>
   <nav class="navbar navbar-expand bg-primary px-3" data-bs-theme="dark">
     <a class="navbar-brand" href="/">Needful Things</a>
-    <div class="navbar-nav ms-auto">
-      <a class="nav-link" href="/listings/new">Post</a>
-      <a class="nav-link" href="/profile">Profile</a>
-      <a class="nav-link" href="/logout">Logout</a>
-    </div>
+    <% if (locals.user) { %>
+      <div class="navbar-nav ms-auto d-none d-lg-flex">
+        <a class="nav-link" href="/map">Map</a>
+        <a class="nav-link" href="/listings">Listings</a>
+        <a class="nav-link" href="/listings/new">Post</a>
+        <a class="nav-link" href="/profile">Profile</a>
+        <a class="nav-link" href="/logout">Logout</a>
+      </div>
+    <% } else { %>
+      <div class="ms-auto d-flex gap-2">
+        <a href="/signup" class="btn btn-outline-light px-4">Sign up</a>
+        <a href="/login" class="btn btn-outline-light px-4">Log In</a>
+      </div>
+    <% } %>
   </nav>
- <% if (locals.messages && messages.errors) { %>
-  <% messages.errors.forEach(el => { %>
-    <div class="alert alert-danger" role="alert"><%= el.msg || el %></div>
-  <% }) %>
-<% } %>
-<% if (locals.messages && messages.success) { %>
-  <% messages.success.forEach(msg => { %>
-    <div class="alert alert-success" role="alert"><%= msg.msg || msg %></div>
-  <% }) %>
-<% } %>
-  
+
+  <% if (locals.messages && (messages.errors || messages.success)) { %>
+    <div class="container mt-3">
+      <% if (messages.errors) { %>
+        <% messages.errors.forEach(el => { %>
+          <div class="alert alert-danger" role="alert"><%= el.msg || el %></div>
+        <% }) %>
+      <% } %>
+      <% if (messages.success) { %>
+        <% messages.success.forEach(msg => { %>
+          <div class="alert alert-success" role="alert"><%= msg.msg || msg %></div>
+        <% }) %>
+      <% } %>
+    </div>
+  <% } %>

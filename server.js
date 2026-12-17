@@ -51,6 +51,12 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
+// Make the logged-in user available in every view (header/footer nav)
+app.use((req, res, next) => {
+  res.locals.user = req.user;
+  next();
+});
+
 //Use flash messages for errors, info, ect...
 app.use(flash());
 // set up ejs for templating

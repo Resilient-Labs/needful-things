@@ -1,31 +1,21 @@
- <footer class="footer">
-    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
-        <div class="container-fluid">
-            <div class="d-flex flex-column">
-                <a class="navbar-brand" href="/">Needful things</a>
-                <!-- <p class="text-white small">&copy; 2026 Needful Things</p> -->
-            </div>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor01" aria-controls="navbarColor01" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarColor01">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="/listings/new">Post</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/profile">Profile</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/logout">Logout</a>
-                </li>
-
-            </ul>
-
-            </div>
+ <footer class="footer mobile-footer">
+  <div class="bg-primary text-white text-center small py-2">
+    &copy; 2026 Needful Things. Share what you have. Find what you need.
+  </div>
+  <% if (locals.user) { %>
+    <nav class="navbar navbar-expand bg-primary d-lg-none border-top border-white border-opacity-25" data-bs-theme="dark">
+      <div class="container-fluid justify-content-center">
+        <div class="navbar-nav">
+          <a class="nav-link" href="/map">Map</a>
+          <a class="nav-link" href="/listings">Listings</a>
+          <a class="nav-link" href="/listings/new">Post</a>
+          <a class="nav-link" href="/profile">Profile</a>
+          <a class="nav-link" href="/logout">Logout</a>
         </div>
-        </nav>
+      </div>
+    </nav>
+  <% } %>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
