@@ -63,6 +63,17 @@ app.use('/', mainRoutes);
 app.use('/listings', listingRoutes);
 app.use('/listings/:id', commentRoutes);
 
+// 404 - no route matched
+app.use((req, res) => {
+  res.status(404).send('Page not found. <a href="/listings">Back to listings</a>');
+});
+
+// Error handler - catches anything that crashes so users never see a stack trace
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send('Something went wrong. <a href="/listings">Back to listings</a>');
+});
+
 //Server Running
 app.listen(process.env.PORT, () => {
   console.log('Server is running, you better catch it!');
