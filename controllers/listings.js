@@ -51,15 +51,23 @@ module.exports = {
       let cloudinaryId;
 
       if (req.file) {
+         
         const result = await cloudinary.uploader.upload(req.file.path);
         img = result.secure_url;
         cloudinaryId = result.public_id;
       }
+      const details = [
+        req.body.description,
+        req.body.specifications && `Specifications: ${req.body.specifications}`,
+        req.body.whatsIncluded && `What's included: ${req.body.whatsIncluded}`,
+      ]
+        .filter(Boolean)
+        .join("\n\n");
       await Listing.create({
         postType: req.body.postType,
         title: req.body.title,
         category: req.body.category,
-        description: req.body.description,
+        description: details,
         condition: req.body.condition || undefined,
         brand: req.body.brand,
         meetupSpot: req.body.meetupSpot,
