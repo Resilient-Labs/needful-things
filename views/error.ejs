@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<main class="serverError container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6 text-center">
+      <p class="display-1 fw-bold text-danger mb-0">Oops</p>
+      <h1 class="h3 mb-3">Something went wrong on our end</h1>
+      <p class="text-muted mb-4">
+        It's not you. Try again in a moment. If it keeps happening, let us know what you were doing when it broke.
+      </p>
+
+      <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+        <a href="javascript:history.back()" class="btn btn-primary">Go back</a>
+        <a href="/" class="btn btn-outline-secondary">Go home</a>
+      </div>
+
+      <% if (typeof showDetails !== 'undefined' && showDetails && typeof error !== 'undefined') { %>
+        <!-- Only shows in development, never to real users -->
+        <div class="alert alert-secondary text-start mt-5 small">
+          <p class="fw-bold mb-1"><%= error.message %></p>
+          <pre class="mb-0 small" style="white-space: pre-wrap;"><%= error.stack %></pre>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
