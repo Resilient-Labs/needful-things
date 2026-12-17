@@ -113,7 +113,7 @@ module.exports = {
       }
       await Comment.deleteMany({ listing: req.params.id });
       await Listing.deleteOne({ _id: req.params.id });
-      req.flash("success", { msg: "Listing succcessfully deleted!"});
+      req.flash("success", { msg: "Listing successfully deleted!"});
       res.redirect('/profile');
     } catch (err) {
       console.log(err);

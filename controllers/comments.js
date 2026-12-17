@@ -83,7 +83,7 @@ module.exports = {
       res.redirect(`/listings/${listingId}`);
     } catch (err) {
       console.log(err);
-      req.flash("errors", "Something went wrong. Message not deleted.")
+      req.flash("errors", "Something went wrong. Comment not deleted.")
       res.redirect(`/listings/${listingId}`);
     }
   },
