@@ -31,7 +31,7 @@
 <% } %>
 <% if (locals.messages && messages.success) { %>
   <% messages.success.forEach(msg => { %>
-    <div class="alert alert-success" role="alert"><%= msg %></div>
+    <div class="alert alert-success" role="alert"><%= msg.msg || msg %></div>
   <% }) %>
 <% } %>
   
