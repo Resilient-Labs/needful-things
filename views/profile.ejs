@@ -26,20 +26,7 @@
         <div class="card rounded-4 p-4">
           <h2 class="h6 fw-bold mb-1">Profile Information</h2>
 
-          <% if (locals.messages && messages.errors) { %>
-            <% messages.errors.forEach(el=> { %>
-              <div class="alert alert-danger py-2" role="alert">
-                <%= el.msg %>
-              </div>
-              <% }) %>
-                <% } %>
-                  <% if (locals.messages && messages.success) { %>
-                    <% messages.success.forEach(el=> { %>
-                      <div class="alert alert-success py-2" role="alert">
-                        <%= el.msg %>
-                      </div>
-                      <% }) %>
-                        <% } %>
+         
 
                           <form action="/profile?_method=PUT" method="POST">
                             <label for="profileName">Name</label>
