@@ -62,19 +62,38 @@
   <img class="profile-card-image rounded-3 object-fit-cover" style="width: 120px; height: 120px; flex-shrink: 0;" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
                 <% } %>                  
                         </a>
-                    <div>
-                    <h3 >
-                      <%= listings[i].title %>
-                    </h3 class="h6 fw-bold mb-1">
+                                       <div>
+                      <h3 class="h6 fw-bold mb-1">
+                        <a href="/listings/<%= listings[i]._id %>" class="text-reset text-decoration-none"><%= listings[i].title %></a>
+                      </h3>
 
-                    <p class="small text-secondary mb-0">Condition: <%= listings[i].condition || 'Not specified' %>
-                    </p>
+                      <p class="small text-secondary mb-0">Condition: <span class="text-capitalize"><%= listings[i].condition || 'Not specified' %></span></p>
 
-                    <p class="small text-secondary mb-0">State: Not available</p>
+                      <p class="small mb-0">
+                        Status:
+                        <% if (listings[i].status === 'pending') { %>
+                          <span class="badge bg-warning text-dark">Pending</span>
+                        <% } else { %>
+                          <span class="badge bg-success">Available</span>
+                        <% } %>
+                      </p>
 
-                    <p class="small fw-semibold mb-0">Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US')
-                        : 'Unavailable' %>
-                    </p>
+                      <p class="small fw-semibold mb-2">Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US') : 'Unavailable' %></p>
+
+                      <div class="d-flex flex-wrap gap-2">
+                        <form action="/listings/<%= listings[i]._id %>/status?_method=PUT" method="POST">
+                          <% if (listings[i].status === 'pending') { %>
+                            <input type="hidden" name="status" value="available">
+                            <button class="btn btn-outline-primary btn-sm" type="submit">Mark available</button>
+                          <% } else { %>
+                            <input type="hidden" name="status" value="pending">
+                            <button class="btn btn-outline-primary btn-sm" type="submit">Mark pending</button>
+                          <% } %>
+                        </form>
+                        <form action="/listings/<%= listings[i]._id %>?_method=DELETE" method="POST">
+                          <button class="btn btn-outline-danger btn-sm" type="submit"><i class="fas fa-trash"></i> Delete</button>
+                        </form>
+                      </div>
                     </div>
                   </div>
                   </article>
