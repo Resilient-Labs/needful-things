@@ -70,6 +70,7 @@ module.exports = {
       res.redirect('/listings');
     } catch (err) {
       console.log(err);
+      req.flash("errors", { msg: "Something went wrong creating your post. Please check the required fields and try again." });
       res.redirect('/listings/new');
     }
   },

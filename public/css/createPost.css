@@ -2,37 +2,41 @@
 /* Create post page */
 
 .create-post {
-    --post-primary: #52674e;
-    --post-border: #d4d4d4;
-
+    --bs-secondary-color: var(--color-text-muted);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.4;
     max-width: 1100px;
     margin: 12px auto;
     padding: 0 20px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: #222;
 }
 
-.create-post * {
-    box-sizing: border-box;
+.create-post :where(form, div, h1, h2, h3, p, label, small, span) {
+    background-color: transparent;
+}
+
+.create-post h1,
+.create-post h2 {
+    color: var(--color-text-muted);
+    font-family: var(--font-heading);
 }
 
 .create-post h1 {
-    font-size: 24px;
-    margin: 0 0 4px;
-    font-weight: 600;
+    font-size: var(--text-h4);
 }
 
 .create-post h2 {
     font-size: 17px;
-    margin: 0 0 10px;
-    font-weight: 600;
 }
 
-.create-post h3 {
-    font-size: 14px;
-    margin: 0;
-    font-weight: 500;
+.create-post .device-details,
+.create-post .device-checklist {
+    padding: var(--space-l);
+    background-color: var(--color-border);
+    border: 0;
+    border-radius: var(--radius-s);
 }
 
 
@@ -48,9 +52,6 @@
 .create-post .post-intro {
     grid-column: 1 / -1;
     grid-row: 1;
-    font-size: 13px;
-    color: #666;
-    margin: 0;
 }
 
 
@@ -67,36 +68,62 @@
 /* Gifts and Needs toggle */
 
 .create-post .post-tabs {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
-    display: flex;
-    width: 200px;
-    border: 1px solid var(--post-border);
-    border-radius: 5px;
-    overflow: hidden;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    padding: 4px;
+    border-radius: 999px;
+    background-color: var(--color-secondary);
 }
 
-.create-post .post-tabs label {
-    flex: 1;
-    padding: 7px 12px;
+.create-post .post-tabs::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 4px);
+    border-radius: inherit;
+    background-color: var(--color-primary);
+    pointer-events: none;
+}
+
+#needTab:checked ~ .post-tabs::before {
+    transform: translateX(100%);
+}
+
+.create-post .post-tabs > label.btn {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 48px;
     margin: 0;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 500;
-    background: #f5f5f5;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-primary-dark);
+    font-size: 18px;
+    font-weight: var(--weight-semibold);
     cursor: pointer;
 }
 
 #giftTab:checked ~ .post-tabs label[for="giftTab"],
 #needTab:checked ~ .post-tabs label[for="needTab"] {
-    background: var(--post-primary);
-    color: white;
+    color: var(--color-white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .create-post .post-tabs::before {
+        transition: transform 180ms ease;
+    }
 }
 
 #giftTab:focus-visible ~ .post-tabs label[for="giftTab"],
 #needTab:focus-visible ~ .post-tabs label[for="needTab"] {
-    outline: 2px solid #222;
-    outline-offset: -3px;
+    outline: 2px solid var(--color-primary-dark);
+    outline-offset: 2px;
+    z-index: 2;
 }
 
 
@@ -106,10 +133,6 @@
     grid-column: 1;
     grid-row: 3;
     min-width: 0;
-    padding: 14px;
-    background: white;
-    border: 1px solid var(--post-border);
-    border-radius: 5px;
 }
 
 
@@ -120,99 +143,78 @@
     grid-row: 3;
     align-self: start;
     min-width: 0;
-    padding: 16px;
-    background: #f5f7f3;
-    border: 1px solid var(--post-border);
-    border-radius: 5px;
-}
-
-.create-post .device-checklist h2 {
-    font-size: 17px;
-    margin: 0 0 8px;
-}
-
-.create-post .device-checklist p {
-    font-size: 13px;
-    line-height: 1.5;
-    color: #555;
-    margin: 0 0 14px;
 }
 
 .create-post .device-checklist label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin: 0 0 12px;
-    font-size: 13px;
+    gap: var(--space-s);
+    margin-bottom: var(--space-s);
     cursor: pointer;
 }
 
-.create-post .device-checklist label:last-child {
-    margin-bottom: 0;
+.create-post input[type="checkbox"] {
+    accent-color: var(--color-primary);
+    border-radius: var(--radius-xs);
+    border-color: var(--color-text-muted);
 }
 
-.create-post .device-checklist input[type="checkbox"] {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    flex-shrink: 0;
-    accent-color: var(--post-primary);
+.create-post input[type="checkbox"]:checked {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
 }
 
 
 /* Form fields */
 
 .create-post .post-field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin-bottom: 10px;
     min-width: 0;
 }
 
-.create-post .post-field > label {
-    font-size: 13px;
-    font-weight: 500;
-    margin: 0;
-}
-
-.create-post .post-field > input,
-.create-post .post-field > select,
-.create-post .post-field > textarea {
-    width: 100%;
-    padding: 6px 9px;
-    border: 1px solid var(--post-border);
-    border-radius: 4px;
-    background: white;
-    color: #222;
-    font: inherit;
-    font-size: 13px;
-}
-
-.create-post .post-field > input,
-.create-post .post-field > select {
-    height: 32px;
+.create-post .form-label,
+.create-post .field-help,
+.create-post .form-text {
+    font-size: var(--text-label);
+    line-height: var(--lh-label);
 }
 
 .create-post .post-field > textarea {
     height: 48px;
-    min-height: 48px;
     resize: vertical;
 }
 
-.create-post .post-field input:focus,
-.create-post .post-field select:focus,
-.create-post .post-field textarea:focus {
-    outline: 2px solid var(--post-primary);
-    outline-offset: 1px;
+.create-post .post-field > :is(input, select, textarea) {
+    display: block;
+    width: 100%;
+    min-height: 32px;
+    font-size: var(--text-label);
+    line-height: 18px;
+    padding: 5px 9px;
+    border: 1px solid var(--color-text-muted);
+    border-radius: var(--radius-s);
+    background-color: var(--color-white);
+    color: var(--color-text);
 }
 
-.create-post .post-field small,
-.create-post .field-help {
-    font-size: 11px;
-    line-height: 1.4;
-    color: #666;
-    margin: 2px 0;
+.create-post .post-field > select {
+    padding-right: var(--space-xl);
+}
+
+.create-post .post-field > :is(input, textarea):not(:placeholder-shown) {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary-dark);
+}
+
+.create-post .post-field > :is(input, select, textarea):focus,
+.create-post input[type="checkbox"]:focus-visible {
+    border-color: var(--color-secondary-dark);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.create-post .post-field > :is(input, select, textarea):user-invalid {
+    border-color: var(--color-error);
 }
 
 
@@ -256,29 +258,16 @@ supports multiple pictures and video.
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    min-width: 0;
+    font-size: 12px;
     min-height: 70px;
-    padding: 6px;
-    border: 1px dashed #aaa;
-    border-radius: 4px;
-    background: #fafafa;
-    text-align: center;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-.create-post .media-icon {
-    font-size: 20px;
-    line-height: 1;
-    color: var(--post-primary);
-}
-
-.create-post .media-box small {
-    font-size: 10px;
+    border: 1px dashed var(--color-text-muted);
+    background: var(--color-white);
 }
 
 .create-post .media-box:hover {
-    background: #eef1eb;
-    border-color: var(--post-primary);
+    background: var(--color-secondary-light);
+    border-color: var(--color-primary);
 }
 
 .create-post .media-box input[type="file"] {
@@ -291,7 +280,7 @@ supports multiple pictures and video.
 }
 
 .create-post .media-box:focus-within {
-    outline: 2px solid var(--post-primary);
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
 
@@ -320,22 +309,27 @@ Original picture layout for Needs.
 
 .create-post .post-button {
     width: 100%;
-    padding: 9px;
-    border: none;
-    border-radius: 4px;
-    background: var(--post-primary);
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
+    min-height: 48px;
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: var(--weight-light);
+    color: var(--color-white);
+    background-color: var(--color-primary);
 }
 
 .create-post .post-button:hover {
-    background: #40533c;
+    color: var(--color-primary-dark);
+    background-color: var(--color-primary-light);
+}
+
+.create-post .post-button:active {
+    color: var(--color-white);
+    background-color: var(--color-primary-dark);
 }
 
 .create-post .post-button:focus-visible {
-    outline: 2px solid #222;
+    outline: 2px solid var(--color-primary-dark);
     outline-offset: 2px;
 }
 
@@ -370,13 +364,11 @@ Original picture layout for Needs.
     .create-post .device-details {
         grid-column: 1;
         grid-row: 3;
-        padding: 14px;
     }
 
     .create-post .device-checklist {
         grid-column: 1;
         grid-row: 4;
-        padding: 14px;
     }
 
     .create-post .post-tabs {
