@@ -65,13 +65,17 @@ app.use('/listings/:id', commentRoutes);
 
 // 404 - no route matched
 app.use((req, res) => {
-  res.status(404).send('Page not found. <a href="/listings">Back to listings</a>');
+  res.status(404).render('404.ejs', { user: req.user });
 });
 
 // Error handler - catches anything that crashes so users never see a stack trace
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).send('Something went wrong. <a href="/listings">Back to listings</a>');
+  res.status(500).render('error.ejs', {
+    user: req.user,
+    error: err,
+    showDetails: process.env.NODE_ENV !== 'production',
+  });
 });
 
 //Server Running
