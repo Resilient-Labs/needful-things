@@ -1,28 +1,142 @@
 <%- include('partials/header') -%>
-<div class="container">
-  <div class="row justify-content-center mt-5">
-    <div class="col-6">
-      <h2><%= listing.title %></h2>
-      <img class="img-fluid" src="<%= listing.img%>" />
-      <div class="row justify-content-between">
-        <%if(listing.user == user.id){ %>
-        <form
-          action="/listings/<%= listing._id %>?_method=DELETE"
-          class="col-3"
-        >
-          <button class="btn btn-primary fa fa-trash" type="submit"></button>
-        </form>
-        <%}%>
+
+<main class="container py-4">
+  <a href="/listings" class="btn btn-link px-0 mb-3"><i class="fas fa-arrow-left"></i> Back to listings</a>
+
+  <div class="row g-4">
+    <!-- Left: photo -->
+    <section class="col-lg-5">
+      <% if (listing.img) { %>
+        <img class="img-fluid rounded shadow-sm w-100 object-fit-cover" style="aspect-ratio: 4 / 3;"
+             src="<%= listing.img %>" alt="<%= listing.title %>">
+      <% } else { %>
+        <div class="d-flex align-items-center justify-content-center bg-light text-muted rounded" style="aspect-ratio: 4 / 3;">
+          No photo
+        </div>
+      <% } %>
+    </section>
+
+    <!-- Right: details -->
+    <section class="col-lg-7">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <span class="badge bg-primary text-capitalize"><%= listing.postType %></span>
+        <span class="badge bg-secondary text-capitalize"><%= listing.category %></span>
+        <% if (listing.status === 'pending') { %>
+          <span class="badge bg-warning text-dark">Pending</span>
+        <% } else { %>
+          <span class="badge bg-success">Available</span>
+        <% } %>
       </div>
-    </div>
-    <div class="col-3 mt-5">
-      <p><%= listing.caption %></p>
-    </div>
-    <div class="col-6 mt-5">
-      <a class="btn btn-primary" href="/profile">Return to Profile</a>
-      <a class="btn btn-primary" href="/feed">Return to Feed</a>
-    </div>
+
+      <h1 class="h2 mb-1"><%= listing.title %></h1>
+      <p class="text-muted small mb-3">
+        Posted by <strong><%= listing.user ? listing.user.userName : 'Unknown user' %></strong>
+        on <%= new Date(listing.createdAt).toLocaleDateString() %>
+      </p>
+
+      <% if (listing.condition) { %>
+        <p class="mb-1"><span class="fw-bold">Condition:</span> <span class="text-capitalize"><%= listing.condition %></span></p>
+      <% } %>
+      <% if (listing.brand) { %>
+        <p class="mb-1"><span class="fw-bold">Brand:</span> <%= listing.brand %></p>
+      <% } %>
+
+      <div class="card my-3">
+        <div class="card-header fw-bold">Details</div>
+        <div class="card-body">
+          <p class="card-text" style="white-space: pre-line;"><%= listing.description || 'No details provided.' %></p>
+        </div>
+      </div>
+
+      <% if (spot) { %>
+        <div class="card mb-3">
+          <div class="card-header fw-bold"><i class="fas fa-map-marker-alt"></i> Meetup spot</div>
+          <div class="card-body">
+            <p class="mb-0 fw-semibold"><%= spot.name %></p>
+            <p class="mb-0 small text-muted"><%= spot.address %></p>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Owner controls -->
+      <% if (listing.user && listing.user._id == user.id) { %>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <form action="/listings/<%= listing._id %>/status?_method=PUT" method="POST">
+            <% if (listing.status === 'pending') { %>
+              <input type="hidden" name="status" value="available">
+              <button class="btn btn-outline-primary btn-sm" type="submit">Mark as available</button>
+            <% } else { %>
+              <input type="hidden" name="status" value="pending">
+              <button class="btn btn-outline-primary btn-sm" type="submit">Mark as pending</button>
+            <% } %>
+          </form>
+          <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+            <button class="btn btn-danger btn-sm" type="submit"><i class="fas fa-trash"></i> Delete</button>
+          </form>
+        </div>
+      <% } %>
+
+      <!-- Comments -->
+      <section>
+        <h2 class="h4 mb-3">Comments</h2>
+
+        <% if (comments.length === 0) { %>
+          <p class="text-muted">No comments yet. Ask a question about this item.</p>
+        <% } %>
+
+        <% comments.forEach(comment => { %>
+          <div class="card mb-2">
+            <div class="card-body py-2 px-3">
+              <div class="d-flex justify-content-between align-items-baseline">
+                <strong><%= comment.user ? comment.user.userName : 'Unknown user' %></strong>
+                <small class="text-muted"><%= new Date(comment.createdAt).toLocaleDateString() %></small>
+              </div>
+              <p class="mb-1 mt-1"><%= comment.comment %></p>
+
+              <% if (comment.user && comment.user._id == user.id) { %>
+                <form action="/listings/<%= listing._id %>/comments/<%= comment._id %>?_method=DELETE" method="POST">
+                  <button class="btn btn-link btn-sm text-danger p-0" type="submit">Delete</button>
+                </form>
+              <% } %>
+
+              <!-- Replies -->
+              <% comment.replies.forEach(reply => { %>
+                <div class="ms-2 ps-3 mt-2 border-start border-2">
+                  <div class="d-flex justify-content-between align-items-baseline">
+                    <strong><%= reply.user ? reply.user.userName : 'Unknown user' %></strong>
+                    <small class="text-muted"><%= new Date(reply.createdAt).toLocaleDateString() %></small>
+                  </div>
+                  <p class="mb-1"><%= reply.comment %></p>
+                  <% if (reply.user && reply.user._id == user.id) { %>
+                    <form action="/listings/<%= listing._id %>/comments/<%= reply._id %>?_method=DELETE" method="POST">
+                      <button class="btn btn-link btn-sm text-danger p-0" type="submit">Delete</button>
+                    </form>
+                  <% } %>
+                </div>
+              <% }) %>
+
+              <!-- Reply form (one reply per comment) -->
+              <% if (comment.replies.length === 0) { %>
+                <form class="mt-2" action="/listings/<%= listing._id %>/comments/<%= comment._id %>/replies" method="POST">
+                  <textarea class="form-control form-control-sm mb-2" name="reply" rows="2"
+                            placeholder="Write a reply" required></textarea>
+                  <button class="btn btn-primary btn-sm" type="submit">Reply</button>
+                </form>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+
+        <!-- New comment -->
+        <form class="mt-3" action="/listings/<%= listing._id %>/comments" method="POST">
+          <label for="newComment" class="form-label visually-hidden">Add a comment</label>
+          <textarea class="form-control mb-2" id="newComment" name="comment" rows="3"
+                    placeholder="Add a comment" required></textarea>
+          <button class="btn btn-primary" type="submit">Post comment</button>
+        </form>
+      </section>
+    </section>
   </div>
-</div>
+</main>
 
 <%- include('partials/footer') -%>
