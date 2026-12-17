@@ -2,79 +2,81 @@
 
   <!-- Main Profile Content -->
 
-  <main class="profile-page">
+  <main class="profilePage container py-5">
 
     <!-- Profile Heading -->
 
-    <section class="profile-heading">
-      <h1>
-        <%= user.userName %>
-      </h1>
+    <section class="profileHeading mb-4">
+      <h1 class="fw-bold mb-1"><%= user.userName %></h1>
 
-      <p>
+      <p class="text-secondary mb-0">
         ZIP Code: <%= user.zipCode %> |
           Member since <%= user.createdAt ? user.createdAt.toLocaleDateString('en-US', { month: 'long' , year: 'numeric'
             }) : 'Unavailable' %>
       </p>
     </section>
 
-    <div class="profile-layout">
+    <div class="row g-4">
 
       <!-- User Information -->
 
-      <aside class="profile-sidebar">
-        <h2>Profile Information</h2>
+      <aside class="col-lg-3">
+        <div class="card rounded-4 p-4">
+        <h2 class="h6 fw-bold mb-1">Profile Information</h2>
 
         <h3>Email:</h3>
-        <p>
-          <%= user.email %>
-        </p>
+        <p class="text-secondary small"><%= user.email %></p>
 
-        <h3>Description</h3>
-        <p>No description provided.</p>
+        <h3 class="h6 fw-bold mb-1">Description</h3>
+        <p class="text-secondary small">No description provided.</p>
         <button type="button" class="btn btn-primary">Primary</button>
-        <button type="button">Edit Profile</button>
+        <!-- <button type="button">Edit Profile</button> -->
+        </div>
       </aside>
 
-      <div class="profile-content">
+      <div class="card rounded-4 p-4">
 
         <!-- Profile Tabs -->
 
-        <nav class="profile-tabs" aria-label="Profile navigation">
+        <!-- <nav class="profile-tabs" aria-label="Profile navigation">
           <button type="button">Gifted</button>
           <button type="button">Needs</button>
           <button type="button">Saves</button>
-        </nav>
+        </nav> -->
 
         <!-- User Listings -->
         <section class="profile-listings">
-          <h2>My Listings</h2>
+          <h2 class="h5 fw-bold mb-3">My Listings</h2>
 
           <% if (listings.length===0) { %>
-            <p>No listings available.</p>
+            <p class="text-secondary">No listings available.</p>
             <% } %>
-              <div class="profile-grid">
+              <div class="profile-grid row row-cols-1 row-cols-md-2 g-3">
                 <% for (let i=0; i < listings.length; i++) { %>
 
-                  <article class="profile-card">
+                  <article class="profile-card col">
+                    <div class="card rounded-4 p-3 h-100 d-flex flex-row gap-3">
+
                     <a href="/listings/<%= listings[i]._id %>">
 <% if (listings[i].img) { %>
-  <img class="profile-card-image" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
+  <img class="profile-card-image rounded-3 object-fit-cover" style="width: 120px; height: 120px; flex-shrink: 0;" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
                 <% } %>                  
                         </a>
-
-                    <h3>
+                    <div>
+                    <h3 >
                       <%= listings[i].title %>
-                    </h3>
+                    </h3 class="h6 fw-bold mb-1">
 
-                    <p>Condition: <%= listings[i].condition || 'Not specified' %>
+                    <p class="small text-secondary mb-0">Condition: <%= listings[i].condition || 'Not specified' %>
                     </p>
 
-                    <p>State: Not available</p>
+                    <p class="small text-secondary mb-0">State: Not available</p>
 
-                    <p>Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US')
+                    <p class="small fw-semibold mb-0">Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US')
                         : 'Unavailable' %>
                     </p>
+                    </div>
+                  </div>
                   </article>
 
                   <% } %>
