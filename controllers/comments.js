@@ -76,9 +76,14 @@ module.exports = {
       await Comment.deleteMany({ parent: comment._id });
       /* DELETE THE ORIGINAL COMMENT LAST */
       await Comment.deleteOne({ _id: comment._id });
+
+      /* SUCCESS MESSAGE AFTER DELETION */
+      req.flash("success", { msg: "Comment successfully deleted!"})
+
       res.redirect(`/listings/${listingId}`);
     } catch (err) {
       console.log(err);
+      req.flash("errors", "Something went wrong. Message not deleted.")
       res.redirect(`/listings/${listingId}`);
     }
   },
