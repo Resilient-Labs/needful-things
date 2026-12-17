@@ -16,7 +16,7 @@
                 <label for="postType" class="visually-hidden">Choose a post type</label>
                 <select name="postType" id="postType" class="form-select w-auto text-capitalize">
                     <option value="">Post Type</option>
-                    <% ["give", "need"].forEach(type => { %>
+                    <% postTypes.forEach(type => { %>
                     <option value="<%= type %>" class="text-capitalize" <%= query.postType === type ? "selected" : "" %>><%= type %></option>
                     <% }) %>
                 </select>
@@ -24,7 +24,7 @@
                 <label for="category" class="visually-hidden">Choose an item category</label>
                 <select name="category" id="category" class="form-select w-auto text-capitalize">
                     <option value="">Category</option>
-                    <% ["phones", "computers", "entertainment", "appliances", "cameras", "health and wellness"].forEach(category => { %>
+                    <% categories.forEach(category => { %>
                     <option value="<%= category %>" class="text-capitalize" <%= query.category === category ? "selected" : "" %>><%= category %></option>
                     <% }) %>
                 </select>
@@ -32,7 +32,7 @@
                 <label for="condition" class="visually-hidden">Choose an item condition</label>
                 <select name="condition" id="condition" class="form-select w-auto text-capitalize">
                     <option value="">Condition</option>
-                    <% ["like new", "good", "fair", "poor"].forEach(condition => { %>
+                    <% conditions.forEach(condition => { %>
                     <option value="<%= condition %>" class="text-capitalize" <%= query.condition === condition ? "selected" : "" %>><%= condition %></option>
                     <% }) %>
                 </select>

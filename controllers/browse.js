@@ -12,10 +12,17 @@ module.exports = {
             .sort({ createdAt: "desc" })
             .lean()
 
+            const postTypes = Listing.schema.path("postType").enumValues
+            const categories = Listing.schema.path("category").enumValues
+            const conditions = Listing.schema.path("condition").enumValues
+
             res.render("browse.ejs", { 
                 user:req.user, // protection(optional)
                 listings, 
-                query: req.query 
+                query: req.query,
+                postTypes,
+                categories,
+                conditions
             });
         }
         catch (err) {
