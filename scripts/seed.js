@@ -5,6 +5,8 @@
 
 require("dotenv").config({ path: "config/.env" });
 
+
+
 if (process.env.NODE_ENV === "production") {
   console.log("Seed is blocked in production");
   process.exit(1);
@@ -187,8 +189,12 @@ async function connectingSeedData() {
       useUnifiedTopology: true,
       useCreateIndex: true,
     });
-    console.log(`Connected to MongoDB database: ${mongoose.connection.name}`);
 
+      const dbName = mongoose.connection.name;
+      if (/prod|uat/i.test(dbName) && !process.argv.includes("--force")) {
+      console.error(`Refusing to seed "${dbName}". Use --force only if you're sure.`);
+      process.exit(1);
+    }
     // clear old data so every run starts clean
     await Comment.deleteMany({});
     await Listing.deleteMany({});
@@ -237,7 +243,6 @@ async function connectingSeedData() {
     for (const reply of pendingReplies) {
       await Comment.create(reply);
     }
-
     console.log(
       `Inserted ${users.length} users, ${savedListings.length} listings, ` +
         `${commentData.length} top-level comments and ${pendingReplies.length} replies`
