@@ -28,6 +28,7 @@ module.exports = {
         catch (err) {
             console.log(err)
             res.status(500).send("Could not load listings")
+            req.flash("success", { msg: "Success! You are logged in."});
         }
     }
 }
