@@ -2,41 +2,68 @@
 
   <!-- Main Profile Content -->
 
-  <main class="profile-page">
+  <main class="profilePage container py-5">
 
     <!-- Profile Heading -->
 
-    <section class="profile-heading">
-      <h1>
+    <section class="profileHeading mb-4">
+      <h1 class="fw-bold mb-1">
         <%= user.userName %>
       </h1>
 
-      <p>
-        Neighborhood: <%= user.neighborhood %> |
+      <p class="text-secondary mb-0">
+        Neighborhood: <%= user.neighborhood || 'Not set' %> |
           Member since <%= user.createdAt ? user.createdAt.toLocaleDateString('en-US', { month: 'long' , year: 'numeric'
             }) : 'Unavailable' %>
       </p>
     </section>
 
-    <div class="profile-layout">
+    <div class="row g-4">
 
       <!-- User Information -->
 
-      <aside class="profile-sidebar">
-        <h2>Profile Information</h2>
+      <aside class="col-lg-3">
+        <div class="card rounded-4 p-4">
+          <h2 class="h6 fw-bold mb-1">Profile Information</h2>
 
-        <h3>Email:</h3>
-        <p>
-          <%= user.email %>
-        </p>
+          <% if (locals.messages && messages.errors) { %>
+            <% messages.errors.forEach(el=> { %>
+              <div class="alert alert-danger py-2" role="alert">
+                <%= el.msg %>
+              </div>
+              <% }) %>
+                <% } %>
+                  <% if (locals.messages && messages.success) { %>
+                    <% messages.success.forEach(el=> { %>
+                      <div class="alert alert-success py-2" role="alert">
+                        <%= el.msg %>
+                      </div>
+                      <% }) %>
+                        <% } %>
 
-        <h3>Description</h3>
-        <p>No description provided.</p>
+                          <form action="/profile?_method=PUT" method="POST">
+                            <label for="profileName">Name</label>
+                            <input id="profileName" class="form-control mb-2" type="text" name="name"
+                              value="<%= user.name %>" required>
 
-        <button type="button">Edit Profile</button>
+                            <label for="profileUserName">Username</label>
+                            <input id="profileUserName" class="form-control mb-2" type="text" name="userName"
+                              value="<%= user.userName %>" required>
+
+                            <label for="profileEmail">Email</label>
+                            <input id="profileEmail" class="form-control mb-2" type="email" name="email"
+                              value="<%= user.email %>" required>
+
+                            <label for="profileNeighborhood">Neighborhood</label>
+                            <input id="profileNeighborhood" class="form-control mb-2" type="text" name="neighborhood"
+                              value="<%= user.neighborhood || '' %>">
+
+                            <button type="submit" class="btn btn-primary">Update</button>
+                          </form>
+        </div>
       </aside>
 
-      <div class="profile-content">
+      <div class="card rounded-4 p-4">
 
         <!-- Profile Tabs -->
 
@@ -48,34 +75,65 @@
 
         <!-- User Listings -->
         <section class="profile-listings">
-          <h2>My Listings</h2>
+          <h2 class="h5 fw-bold mb-3">My Listings</h2>
 
           <% if (listings.length===0) { %>
-            <p>No listings available.</p>
+            <p class="text-secondary">No listings available.</p>
             <% } %>
-              <div class="profile-grid">
+              <div class="profile-grid row row-cols-1 row-cols-md-2 g-3">
                 <% for (let i=0; i < listings.length; i++) { %>
 
-                  <article class="profile-card">
-                    <a href="/listings/<%= listings[i]._id %>">
-<% if (listings[i].img) { %>
-  <img class="profile-card-image" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
-                <% } %>                  
-                        </a>
+                  <article class="profile-card col">
+                    <div class="card rounded-4 p-3 h-100 d-flex flex-row gap-3">
 
-                    <h3>
-                      <%= listings[i].title %>
-                    </h3>
+                      <a href="/listings/<%= listings[i]._id %>">
+                        <% if (listings[i].img) { %>
+                          <img class="profile-card-image rounded-3 object-fit-cover"
+                            style="width: 120px; height: 120px; flex-shrink: 0;" src="<%= listings[i].img %>"
+                            alt="<%= listings[i].title %>">
+                          <% } %>
+                      </a>
+                      <div>
+                        <h3 class="h6 fw-bold mb-1">
+                          <a href="/listings/<%= listings[i]._id %>" class="text-reset text-decoration-none">
+                            <%= listings[i].title %>
+                          </a>
+                        </h3>
 
-                    <p>Condition: <%= listings[i].condition || 'Not specified' %>
-                    </p>
+                        <p class="small text-secondary mb-0">Condition: <span class="text-capitalize">
+                            <%= listings[i].condition || 'Not specified' %>
+                          </span></p>
 
-                    <p>State: <%= listings[i].status %>
-                    </p>
+                        <p class="small mb-0">
+                          Status:
+                          <% if (listings[i].status==='pending' ) { %>
+                            <span class="badge bg-warning text-dark">Pending</span>
+                            <% } else { %>
+                              <span class="badge bg-success">Available</span>
+                              <% } %>
+                        </p>
 
-                    <p>Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US')
-                        : 'Unavailable' %>
-                    </p>
+                        <p class="small fw-semibold mb-2">Date Posted: <%= listings[i].createdAt ?
+                            listings[i].createdAt.toLocaleDateString('en-US') : 'Unavailable' %>
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2">
+                          <form action="/listings/<%= listings[i]._id %>/status?_method=PUT" method="POST">
+                            <% if (listings[i].status==='pending' ) { %>
+                              <input type="hidden" name="status" value="available">
+                              <button class="btn btn-outline-primary btn-sm" type="submit">Mark available</button>
+                              <% } else { %>
+                                <input type="hidden" name="status" value="pending">
+                                <button class="btn btn-outline-primary btn-sm" type="submit">Mark pending</button>
+                                <% } %>
+                          </form>
+                          <form action="/listings/<%= listings[i]._id %>?_method=DELETE" method="POST">
+                            <button class="btn btn-outline-danger btn-sm" type="submit"><i class="fas fa-trash"></i>
+                              Delete</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
                   </article>
 
                   <% } %>
