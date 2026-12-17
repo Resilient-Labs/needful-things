@@ -1,9 +1,9 @@
 
 <%- include('partials/header') %>
 
-<main class="create-post">
+<main class="create-post container">
 
-    <h1>Create a post</h1>
+    <h1 class="h4 mb-1">Create a post</h1>
 
     <form class="create-post-form"
           action="/listings"
@@ -16,42 +16,42 @@
                name="postType"
                id="giftTab"
                value="give"
-               class="post-radio"
+               class="post-radio visually-hidden"
                checked>
 
         <input type="radio"
                name="postType"
                id="needTab"
                value="need"
-               class="post-radio">
+               class="post-radio visually-hidden">
 
-        <p class="gift-only post-intro">
+        <p class="gift-only post-intro text-body-secondary mb-0">
             Offer a free device to somebody who needs it.
         </p>
 
-        <p class="need-only post-intro">
+        <p class="need-only post-intro text-body-secondary mb-0">
             Do you need something? Post your need and somebody can help you.
         </p>
 
-        <div class="post-tabs">
-            <label for="giftTab">Gifts</label>
-            <label for="needTab">Needs</label>
+        <div class="post-tabs btn-group">
+            <label for="giftTab" class="btn btn-outline-primary">Gifts</label>
+            <label for="needTab" class="btn btn-outline-primary">Needs</label>
         </div>
 
 
         <!-- Device details -->
 
-        <section class="device-details">
+        <section class="device-details card p-3">
 
-            <h2>Device details</h2>
+            <h2 class="h6 mb-2">Device details</h2>
 
-            <div class="post-field">
+            <div class="post-field mb-2">
 
-                <label for="title" class="gift-only">
+                <label for="title" class="gift-only form-label mb-1">
                     Title *
                 </label>
 
-                <label for="title" class="need-only">
+                <label for="title" class="need-only form-label mb-1">
                     What do you need? *
                 </label>
 
@@ -59,7 +59,7 @@
                        id="title"
                        name="title"
                        placeholder="e.g. Lenovo ThinkPad T480"
-                       required>
+                       required class="form-control">
 
             </div>
 
@@ -68,11 +68,11 @@
 
             <div class="post-row">
 
-                <div class="post-field">
+                <div class="post-field mb-2">
 
-                    <label for="category">Category *</label>
+                    <label for="category" class="form-label mb-1">Category *</label>
 
-                    <select id="category" name="category" required>
+                    <select id="category" name="category" required class="form-select">
                         <option value="">Select category</option>
                         <option value="phones">Phones</option>
                         <option value="computers">Computers</option>
@@ -86,11 +86,11 @@
 
                 </div>
 
-                <div class="gift-only post-field">
+                <div class="gift-only post-field mb-2">
 
-                    <label for="condition">Condition *</label>
+                    <label for="condition" class="form-label mb-1">Condition *</label>
 
-                    <select id="condition" name="condition" required>
+                    <select id="condition" name="condition" required class="form-select">
                         <option value="">Select condition</option>
                         <option value="like new">Like New</option>
                         <option value="good">Good</option>
@@ -105,14 +105,14 @@
 
             <!-- Description for Needs -->
 
-            <div class="need-only post-field">
+            <div class="need-only post-field mb-2">
 
-                <label for="description">Description</label>
+                <label for="description" class="form-label mb-1">Description</label>
 
                 <textarea id="description"
                           name="description"
                           rows="2"
-                          placeholder="What you need it for, must-haves, nice-to-haves..."></textarea>
+                          placeholder="What you need it for, must-haves, nice-to-haves..." class="form-control"></textarea>
 
             </div>
 
@@ -121,29 +121,29 @@
 
             <div class="post-row">
 
-                <div class="post-field">
+                <div class="post-field mb-2">
 
-                    <label for="specifications">
+                    <label for="specifications" class="form-label mb-1">
                         Specifications
                     </label>
 
                     <textarea id="specifications"
                               name="specifications"
                               rows="2"
-                              placeholder="e.g. 16 GB RAM, 256 GB SSD"></textarea>
+                              placeholder="e.g. 16 GB RAM, 256 GB SSD" class="form-control"></textarea>
 
                 </div>
 
-                <div class="post-field">
+                <div class="post-field mb-2">
 
-                    <label for="whatsIncluded">
+                    <label for="whatsIncluded" class="form-label mb-1">
                         What's included
                     </label>
 
                     <textarea id="whatsIncluded"
                               name="whatsIncluded"
                               rows="2"
-                              placeholder="e.g. Laptop and USB-C charger"></textarea>
+                              placeholder="e.g. Laptop and USB-C charger" class="form-control"></textarea>
 
                 </div>
 
@@ -152,17 +152,20 @@
 
             <!-- Meetup area -->
 
-            <div class="post-field">
+            <div class="post-field mb-2">
 
-                <label for="meetupSpot">Meetup Area *</label>
+                <label for="meetupSpot" class="form-label mb-1"> Meetup Area *</label>
 
-                <input type="text"
-                       id="meetupSpot"
-                       name="meetupSpot"
-                       placeholder="Landmark or cross street, e.g. near Central Library"
-                       required>
+                <select id="meetupSpot" name="meetupSpot" class="form-select" required>
+                    <option value="">Select a meetup location</option>
+                    <% meetupSpots.forEach(spot => { %>
+                        <option value="<%= spot.key %>">
+                            <%= spot.name %> — <%= spot.address %>
+                        </option>
+                    <% }) %>
+                </select>
 
-                <small>
+                <small class="form-text">
                     Choose a public meetup location.
                 </small>
 
@@ -171,12 +174,12 @@
 
             <!-- Picture upload -->
 
-            <div class="post-field">
+            <div class="post-field mb-2">
 
-                <h3 class="gift-only">Picture *</h3>
-                <h3 class="need-only">Picture (Optional)</h3>
+                <h3 class="gift-only small mb-1">Picture *</h3>
+                <h3 class="need-only small mb-1">Picture (Optional)</h3>
 
-                <p class="need-only field-help">
+                <p class="need-only field-help form-text mb-0">
                     A reference photo of what you are looking for,
                     if you have one.
                 </p>
@@ -185,10 +188,10 @@
 
                     <!-- Backend only accepts one image for now -->
 
-                    <label class="media-box">
+                    <label class="media-box position-relative d-flex flex-column align-items-center justify-content-center rounded text-center p-1">
 
-                        <span class="media-icon">+</span>
-                        <span id="photoLabel">Add photo</span>
+                        <span class="media-icon fs-5 lh-1">+</span>
+                        <span id="photoLabel" class="text-truncate mw-100">Add photo</span>
 
                         <small class="gift-only">Required</small>
 
@@ -264,7 +267,7 @@
 
                 </div>
 
-                <p class="gift-only field-help">
+                <p class="gift-only field-help form-text mb-0">
                     Upload a picture showing the condition of your device.
                 </p>
 
@@ -279,12 +282,12 @@
             <!-- Post buttons -->
 
             <button type="submit"
-                    class="gift-only post-button">
+                    class="gift-only post-button btn btn-primary rounded-pill w-100">
                 Post Gift
             </button>
 
             <button type="submit"
-                    class="need-only post-button">
+                    class="need-only post-button btn btn-primary rounded-pill w-100">
                 Post Need
             </button>
 
@@ -293,37 +296,37 @@
 
         <!-- Gift safety checklist -->
 
-        <aside class="gift-only device-checklist">
+        <aside class="gift-only device-checklist card p-3">
 
-            <h2>Wipe your device</h2>
+            <h2 class="h6 mb-2">Wipe your device</h2>
 
-            <p>
+            <p class="text-body-secondary mb-3">
                 Before giving away a phone, tablet or computer,
                 protect your personal information.
             </p>
 
-            <label>
-                <input type="checkbox">
+            <label class="form-check-label d-flex align-items-center gap-2 mb-2">
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0">
                 Back up the device
             </label>
 
-            <label>
-                <input type="checkbox">
+            <label class="form-check-label d-flex align-items-center gap-2 mb-2">
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0">
                 Sign out of your accounts
             </label>
 
-            <label>
-                <input type="checkbox">
+            <label class="form-check-label d-flex align-items-center gap-2 mb-2">
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0">
                 Remove the SIM and SD card
             </label>
 
-            <label>
-                <input type="checkbox">
+            <label class="form-check-label d-flex align-items-center gap-2 mb-2">
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0">
                 Turn off device lock
             </label>
 
-            <label>
-                <input type="checkbox">
+            <label class="form-check-label d-flex align-items-center gap-2 mb-2">
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0">
                 Factory reset the device
             </label>
 
@@ -332,23 +335,23 @@
 
         <!-- Need safety checklist -->
 
-        <aside class="need-only device-checklist">
+        <aside class="need-only device-checklist card p-3">
 
-            <h2>Test your device</h2>
+            <h2 class="h6 mb-2">Test your device</h2>
 
-            <p>
+            <p class="text-body-secondary mb-3">
                 When picking up your device, make sure to test it
                 before confirming your pickup. We want to make
                 sure everything goes smoothly!
             </p>
 
-            <label>
-                <input type="checkbox">
+            <label class="form-check-label d-flex align-items-center gap-2 mb-2">
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0">
                 Power it on
             </label>
 
-            <label>
-                <input type="checkbox">
+            <label class="form-check-label d-flex align-items-center gap-2 mb-2">
+                <input type="checkbox" class="form-check-input mt-0 flex-shrink-0">
                 Plug in the charger
             </label>
 
