@@ -2,39 +2,41 @@
 
   <!-- Main Profile Content -->
 
-  <main class="profilePage container py-5">
+  <main class="profile-page">
 
     <!-- Profile Heading -->
 
-    <section class="profileHeading mb-4">
-      <h1 class="fw-bold mb-1"><%= user.userName %></h1>
+    <section class="profile-heading">
+      <h1>
+        <%= user.userName %>
+      </h1>
 
-      <p class="text-secondary mb-0">
-        ZIP Code: <%= user.zipCode %> |
+      <p>
+        Neighborhood: <%= user.neighborhood %> |
           Member since <%= user.createdAt ? user.createdAt.toLocaleDateString('en-US', { month: 'long' , year: 'numeric'
             }) : 'Unavailable' %>
       </p>
     </section>
 
-    <div class="row g-4">
+    <div class="profile-layout">
 
       <!-- User Information -->
 
-      <aside class="col-lg-3">
-        <div class="card rounded-4 p-4">
-        <h2 class="h6 fw-bold mb-1">Profile Information</h2>
+      <aside class="profile-sidebar">
+        <h2>Profile Information</h2>
 
         <h3>Email:</h3>
-        <p class="text-secondary small"><%= user.email %></p>
+        <p>
+          <%= user.email %>
+        </p>
 
-        <h3 class="h6 fw-bold mb-1">Description</h3>
-        <p class="text-secondary small">No description provided.</p>
-        <button type="button" class="btn btn-primary">Primary</button>
-        <!-- <button type="button">Edit Profile</button> -->
-        </div>
+        <h3>Description</h3>
+        <p>No description provided.</p>
+
+        <button type="button">Edit Profile</button>
       </aside>
 
-      <div class="card rounded-4 p-4">
+      <div class="profile-content">
 
         <!-- Profile Tabs -->
 
@@ -46,56 +48,34 @@
 
         <!-- User Listings -->
         <section class="profile-listings">
-          <h2 class="h5 fw-bold mb-3">My Listings</h2>
+          <h2>My Listings</h2>
 
           <% if (listings.length===0) { %>
-            <p class="text-secondary">No listings available.</p>
+            <p>No listings available.</p>
             <% } %>
-              <div class="profile-grid row row-cols-1 row-cols-md-2 g-3">
+              <div class="profile-grid">
                 <% for (let i=0; i < listings.length; i++) { %>
 
-                  <article class="profile-card col">
-                    <div class="card rounded-4 p-3 h-100 d-flex flex-row gap-3">
-
+                  <article class="profile-card">
                     <a href="/listings/<%= listings[i]._id %>">
 <% if (listings[i].img) { %>
-  <img class="profile-card-image rounded-3 object-fit-cover" style="width: 120px; height: 120px; flex-shrink: 0;" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
+  <img class="profile-card-image" src="<%= listings[i].img %>" alt="<%= listings[i].title %>">
                 <% } %>                  
                         </a>
-                                       <div>
-                      <h3 class="h6 fw-bold mb-1">
-                        <a href="/listings/<%= listings[i]._id %>" class="text-reset text-decoration-none"><%= listings[i].title %></a>
-                      </h3>
 
-                      <p class="small text-secondary mb-0">Condition: <span class="text-capitalize"><%= listings[i].condition || 'Not specified' %></span></p>
+                    <h3>
+                      <%= listings[i].title %>
+                    </h3>
 
-                      <p class="small mb-0">
-                        Status:
-                        <% if (listings[i].status === 'pending') { %>
-                          <span class="badge bg-warning text-dark">Pending</span>
-                        <% } else { %>
-                          <span class="badge bg-success">Available</span>
-                        <% } %>
-                      </p>
+                    <p>Condition: <%= listings[i].condition || 'Not specified' %>
+                    </p>
 
-                      <p class="small fw-semibold mb-2">Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US') : 'Unavailable' %></p>
+                    <p>State: <%= listings[i].status %>
+                    </p>
 
-                      <div class="d-flex flex-wrap gap-2">
-                        <form action="/listings/<%= listings[i]._id %>/status?_method=PUT" method="POST">
-                          <% if (listings[i].status === 'pending') { %>
-                            <input type="hidden" name="status" value="available">
-                            <button class="btn btn-outline-primary btn-sm" type="submit">Mark available</button>
-                          <% } else { %>
-                            <input type="hidden" name="status" value="pending">
-                            <button class="btn btn-outline-primary btn-sm" type="submit">Mark pending</button>
-                          <% } %>
-                        </form>
-                        <form action="/listings/<%= listings[i]._id %>?_method=DELETE" method="POST">
-                          <button class="btn btn-outline-danger btn-sm" type="submit"><i class="fas fa-trash"></i> Delete</button>
-                        </form>
-                      </div>
-                    </div>
-                  </div>
+                    <p>Date Posted: <%= listings[i].createdAt ? listings[i].createdAt.toLocaleDateString('en-US')
+                        : 'Unavailable' %>
+                    </p>
                   </article>
 
                   <% } %>
