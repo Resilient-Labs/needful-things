@@ -2,61 +2,77 @@
 
 <main>
 
-  <section class="signupPage">
+  <section class="signupPage container py-5">
 
-    <div class="sloganCard">
-      <h1 class="sloganCard_title">Needful Things,<br>Shared Nearby.</h1>
-      <p class="sloganCard_text">Share electronics you do not need and find ones you do.</p>
-    </div>
+    <div class="row align-items-center g-5">
 
-    <form class="signupForm" action="/signup" method="post">
-      <h2 class="signupForm_title">Sign Up</h2>
-
-      <%# If signup fails, the server sends back a list of errors. Show each one here. %>
-      <% if (locals.messages && messages.errors) { %>
-        <% messages.errors.forEach(el => { %>
-          <p class="signupForm_error"><%= el.msg %></p>
-        <% }) %>
-      <% } %>
-
-      <div class="signupForm_row">
-        <label for="name" class="signupForm_label">Full Name</label>
-        <input type="text" id="name" name="name" class="signupForm_input" placeholder="Full Name"
-               value="<%= locals.formData ? formData.name : '' %>" required>
-
-        <label for="userName" class="signupForm_label">Username</label>
-        <input type="text" id="userName" name="userName" class="signupForm_input" placeholder="Username"
-               value="<%= locals.formData ? formData.userName : '' %>" required>
+      <div class="col-lg-7">
+        <div class="sloganCard rounded-4 p-5">
+          <h1 class="sloganCard_title text-uppercase mb-4">Needful Things,<br>Shared Nearby.</h1>
+          <p class="sloganCard_text fs-3 fw-light mb-0">Share electronics you do not need and find ones you do.</p>
+        </div>
       </div>
 
-      <label for="email" class="signupForm_label">Email</label>
-      <input type="email" id="email" name="email" class="signupForm_input" placeholder="Email"
-             value="<%= locals.formData ? formData.email : '' %>" required>
+      <div class="col-lg-5">
+        <form class="signupForm" action="/signup" method="post">
+          <h2 class="signupForm_title mb-4">Sign Up</h2>
 
-      <%# Never send the password back to the page. %>
-      <label for="password" class="signupForm_label">Password</label>
-      <input type="password" id="password" name="password" class="signupForm_input" placeholder="Password" required>
+              <div class="signupForm_error alert alert-danger py-2" role="alert"><%= el.msg %></div>
+            <% }) %>
+          <% } %>
 
-      <%# The server checks that this matches the password above. %>
-      <label for="confirmPassword" class="signupForm_label">Confirm Password</label>
-      <input type="password" id="confirmPassword" name="confirmPassword" class="signupForm_input" placeholder="Confirm Password" required>
+          <div class="signupForm_row row g-2 mb-3">
+            <div class="col-md-6">
+              <label for="name" class="signupForm_label form-label visually-hidden">Full Name</label>
+              <input type="text" id="name" name="name" class="signupForm_input form-control form-control-lg"
+                     placeholder="Full Name" autocomplete="name"
+                     value="<%= locals.formData ? formData.name : '' %>" required>
+            </div>
+            <div class="col-md-6">
+              <label for="userName" class="signupForm_label form-label visually-hidden">Username</label>
+              <input type="text" id="userName" name="userName" class="signupForm_input form-control form-control-lg"
+                     placeholder="Username" autocomplete="username"
+                     value="<%= locals.formData ? formData.userName : '' %>" required>
+            </div>
+          </div>
 
-      <button type="submit" class="btn btn-primary btn-wide">Create My Account</button>
+          <div class="formGroup mb-3">
+            <label for="email" class="signupForm_label form-label visually-hidden">Email</label>
+            <input type="email" id="email" name="email" class="signupForm_input form-control form-control-lg"
+                   placeholder="Email" autocomplete="email"
+                   value="<%= locals.formData ? formData.email : '' %>" required>
+          </div>
 
-      <p class="signupForm_switch">Already have an account? <a href="/login">Log In</a></p>
-    </form>
+          <div class="formGroup mb-3">
+            <label for="password" class="signupForm_label form-label visually-hidden">Password</label>
+            <input type="password" id="password" name="password" class="signupForm_input form-control form-control-lg"
+                   placeholder="Password" autocomplete="new-password" required>
+          </div>
 
+          <div class="formGroup mb-3">
+            <label for="confirmPassword" class="signupForm_label form-label visually-hidden">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="signupForm_input form-control form-control-lg"
+                   placeholder="Confirm Password" autocomplete="new-password" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill mt-3">Create My Account</button>
+
+          <p class="signupForm_switch text-center mt-3 mb-0">Already have an account? <a href="/login" class="link-secondary">Log In</a></p>
+        </form>
+      </div>
+
+    </div>
   </section>
 
-  <section class="photoStrip">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
-    <img src="#" alt="photo" class="photoStrip_image">
+  <section class="photoStrip d-flex gap-4 overflow-hidden py-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
   </section>
 
 </main>
