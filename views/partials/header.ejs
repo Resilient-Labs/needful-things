@@ -24,3 +24,14 @@
       <a class="nav-link" href="/logout">Logout</a>
     </div>
   </nav>
+ <% if (locals.messages && messages.errors) { %>
+  <% messages.errors.forEach(el => { %>
+    <div class="alert alert-danger" role="alert"><%= el.msg || el %></div>
+  <% }) %>
+<% } %>
+<% if (locals.messages && messages.success) { %>
+  <% messages.success.forEach(msg => { %>
+    <div class="alert alert-success" role="alert"><%= msg.msg || msg %></div>
+  <% }) %>
+<% } %>
+  
