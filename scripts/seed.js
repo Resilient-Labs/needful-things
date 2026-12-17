@@ -1,9 +1,11 @@
 // seed.js - fills the DEV database with sample data so the team can test
 // run it from the project root with: npm run seed
-// it deletes ALL users and listings in the database it connects to, then inserts
+// it deletes ALL users, listings and comments in the database it connects to, then inserts
 // fresh sample data. Safe to re-run on dev only.
 
 require("dotenv").config({ path: "config/.env" });
+
+
 
 if (process.env.NODE_ENV === "production") {
   console.log("Seed is blocked in production");
@@ -13,6 +15,7 @@ if (process.env.NODE_ENV === "production") {
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const Listing = require("../models/Listing");
+const Comment = require("../models/Comment");
 
 if (!process.env.DB_STRING_DEV) {
   console.error("DB_STRING_DEV is not set in config/.env.");
@@ -149,6 +152,35 @@ const listingData = [
   },
 ];
 
+// one top-level comment per entry, always from the user who does NOT own the listing
+// entries with a reply get one answer from the listing owner
+// entries without a reply are left open to test the Reply button
+const commentData = [
+  {
+    listingTitle: "Laptop, good for school and video calls",
+    comment: "Is this laptop still available? I could pick it up Saturday at the library.",
+    reply: "Yes! Saturday 2pm works, see you there.",
+  },
+  {
+    listingTitle: "Phone for job applications",
+    comment: "I have an old Android that still works. Would that help for applications?",
+    reply: "That would be perfect. Can we meet at DeKalb library this week?",
+  },
+  {
+    listingTitle: "Game Boy Advance SP",
+    comment: "Does the Game Boy hold a charge? I can come by Friday after work.",
+    reply: "It lasts a few hours. Marking it pending for you, Friday is good.",
+  },
+  {
+    listingTitle: "Over-ear headphones",
+    comment: "Do both sides of the headphones work? I'd use them for online classes.",
+  },
+  {
+    listingTitle: "Desk lamp",
+    comment: "Could I grab the desk lamp Sunday morning? I can meet at the Y.",
+  },
+];
+
 async function connectingSeedData() {
   try {
     // options silence Mongoose 5 deprecation warnings
@@ -157,12 +189,17 @@ async function connectingSeedData() {
       useUnifiedTopology: true,
       useCreateIndex: true,
     });
-    console.log(`Connected to MongoDB database: ${mongoose.connection.name}`);
 
+      const dbName = mongoose.connection.name;
+      if (/prod|uat/i.test(dbName) && !process.argv.includes("--force")) {
+      console.error(`Refusing to seed "${dbName}". Use --force only if you're sure.`);
+      process.exit(1);
+    }
     // clear old data so every run starts clean
+    await Comment.deleteMany({});
     await Listing.deleteMany({});
     await User.deleteMany({});
-    console.log("Cleared old users and listings");
+    console.log("Cleared old users, listings and comments");
 
     // insert users one by one with create(), not insertMany()
     // insertMany skips the pre-save hook, so passwords would not get hashed
@@ -179,7 +216,37 @@ async function connectingSeedData() {
 
     const savedListings = await Listing.insertMany(listings);
 
-    console.log(`Inserted ${users.length} users and ${savedListings.length} listings`);
+    // create all top-level comments first, then the replies,
+    // so every reply has a later createdAt than its parent
+    const pendingReplies = [];
+    for (const { listingTitle, comment, reply } of commentData) {
+      const listing = savedListings.find((l) => l.title === listingTitle);
+      if (!listing) {
+        throw new Error(`No seed listing titled "${listingTitle}"`);
+      }
+      const commenter = users.find((u) => !u._id.equals(listing.user));
+      const parent = await Comment.create({
+        comment,
+        listing: listing._id,
+        user: commenter._id,
+      });
+      if (reply) {
+        pendingReplies.push({
+          comment: reply,
+          listing: listing._id,
+          user: listing.user,
+          parent: parent._id,
+        });
+      }
+    }
+
+    for (const reply of pendingReplies) {
+      await Comment.create(reply);
+    }
+    console.log(
+      `Inserted ${users.length} users, ${savedListings.length} listings, ` +
+        `${commentData.length} top-level comments and ${pendingReplies.length} replies`
+    );
     console.log("Seed done. Test login: testuser1@example.com / password123");
   } catch (err) {
     console.error(err);

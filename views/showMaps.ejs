@@ -1,52 +1,55 @@
  <%- include('partials/header') -%>
  <main class="mapPage">
-    <section class="hero">
-      <h1 class="hero_title">Good tech. Great neighbors</h1>
-      <p class="hero_text">Give used electronics a second life in our neighborhood</p>
-    </section>
+      <section class="heroMap">
+        <h1 class="hero_title">Good tech. Great neighbors</h1>
+        <p class="hero_text">Give used electronics a second life in our neighborhood</p>
+        </section>
     <form class="filterBar_maps" role="search" action="/map" method="GET">
         <section class="filterBar">
-            <div class="filterBar_search">
-              <img class="filterBar_searchIcon" src="" alt="">
-              <input class="filterBar_input" type="search" id="location" name="location"
+            <section class="container_filterBar-search">
+              <input class="filterBar_input form-control" type="search" id="location" name="location"
                       placeholder="Search neighborhood or ZIP">
-              <button class="btnSearch">Search</button>
-            </div>
-
-            <a class="filterBar_toggle" href="/feed">Listing</a>
-
-            <label class="visuallyHidden" for="postType">Post type</label>
-            <select class="filterBar_select" id="postType" name="postType">
-            <option value="">All</option>
-            <% for (const type of postTypes ){ %>
-            <option value="<%= type %>" <%= selected.postType === type ? "selected" : "" %>>
-              <!--Upper case the first letter before to show -->
-              <%= type.charAt(0).toUpperCase() + type.slice(1) %>
-            </option>
-            <% } %>
-            </select>
-
-            <label class="visuallyHidden" for="category">Category</label>
-            <select class="filterBar_select" id="category" name="category">
-            <option value="">All</option>
-            <% for (const category of categories) { %>
-            <option value="<%= category %>" <%= selected.category === category ? "selected" : "" %>>
-              <!--Upper case the first letter before to show -->
-              <%= category.charAt(0).toUpperCase() + category.slice(1) %>
-            </option>
-             <% } %>
-            </select>
-
-            <label class="visuallyHidden" for="condition">Condition</label>
-            <select class="filterBar_select" id="condition" name="condition">
-            <option value="">All</option>
-            <% for (const condition of conditions) { %>
-            <option value="<%= condition %>" <%= selected.condition === condition ? "selected" : "" %>>
-              <!--Upper case the first letter before to show -->
-              <%= condition.charAt(0).toUpperCase() + condition.slice(1) %>
-            </option>
-            <% } %>
-            </select>
+              <button class="btnSearch btn btn-primary">Search</button>
+            </section>
+            <section class="listingLink">
+              <a class="filterBar_toggle btn btn-secondary" href="/listings">Listing</a>
+            </section>
+            <section class="container_postType">
+              <label class="visuallyHidden form-label" for="postType">Post type</label>
+              <select class="filterBar_select form-select" id="postType" name="postType">
+                <option value="">All</option>
+                <% for (const type of postTypes ){ %>
+                <option value="<%= type %>" <%= selected.postType === type ? "selected" : "" %>>
+                <!--Upper case the first letter before to show -->
+                <%= type.charAt(0).toUpperCase() + type.slice(1) %>
+                </option>
+                <% } %>
+              </select>
+            </section>
+            <section class="container_category">
+              <label class="visuallyHidden form-label" for="category">Category</label>
+                <select class="filterBar_select form-select" id="category" name="category">
+                <option value="">All</option>
+                <% for (const category of categories) { %>
+                <option value="<%= category %>" <%= selected.category === category ? "selected" : "" %>>
+                  <!--Upper case the first letter before to show -->
+                  <%= category.charAt(0).toUpperCase() + category.slice(1) %>
+                </option>
+                <% } %>
+                </select>
+            </section>
+            <section class="container_condition">
+              <label class="visuallyHidden form-label" for="condition">Condition</label>
+              <select class="filterBar_select form-select" id="condition" name="condition">
+              <option value="">All</option>
+              <% for (const condition of conditions) { %>
+              <option value="<%= condition %>" <%= selected.condition === condition ? "selected" : "" %>>
+                <!--Upper case the first letter before to show -->
+                <%= condition.charAt(0).toUpperCase() + condition.slice(1) %>
+              </option>
+              <% } %>
+              </select>
+            </section>
         </section>
     </form>
 

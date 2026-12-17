@@ -1,43 +1,82 @@
 <%- include('partials/header') -%>
-    <main class="container">
-        <div class="row justify-content-center">
-            <section class="col-6 mt-5">
-                <% if (locals.messages.errors) { %>
-                    <% messages.errors.forEach( el => { %>
-                        <div class="alert alert-danger"><%= el.msg %></div>
-                    <% }) %>    
-                <% } %>
-                <% if (locals.messages.info) { %>
-                    <% messages.info.forEach( el => { %>
-                        <div class="alert alert-info"><%= el.msg %></div>
-                    <% }) %>    
-                <% } %>
-                <form action="/signup" method="POST">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="name" name="name" placeholder="Full name" required>
-                      </div>
-                    <div class="mb-3">
-                        <label for="userName" class="form-label">User Name</label>
-                        <input type="text" class="form-control" id="userName" name="userName">
-                    </div>
-                    <div class="mb-3">
-                        <label for="exampleInputEmail1" class="form-label">Email address</label>
-                        <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email">
-                        <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password">
-                    </div>
-                    <div class="mb-3">
-                        <label for="confirmPassword" class="form-label">Confirm Password</label>
-                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword">
-                      </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                </form>
-            </section>
+
+<main>
+
+  <section class="signupPage container py-5">
+
+    <div class="row align-items-center g-5">
+
+      <div class="col-lg-7">
+        <div class="sloganCard rounded-4 p-5">
+          <h1 class="sloganCard_title text-uppercase mb-4">Needful Things,<br>Shared Nearby.</h1>
+          <p class="sloganCard_text fs-3 fw-light mb-0">Share electronics you do not need and find ones you do.</p>
         </div>
-    </main>
+      </div>
+
+      <div class="col-lg-5">
+        <form class="signupForm" action="/signup" method="post">
+          <h2 class="signupForm_title mb-4">Sign Up</h2>
+          <% if (locals.messages && messages.errors) { %>
+            <% messages.errors.forEach(el => { %>
+
+              <div class="signupForm_error alert alert-danger py-2" role="alert"><%= el.msg %></div>
+            <% }) %>
+          <% } %>
+
+          <div class="signupForm_row row g-2 mb-3">
+            <div class="col-md-6">
+              <label for="name" class="signupForm_label form-label visually-hidden">Full Name</label>
+              <input type="text" id="name" name="name" class="signupForm_input form-control form-control-lg"
+                     placeholder="Full Name" autocomplete="name"
+                     value="<%= locals.formData ? formData.name : '' %>" required>
+            </div>
+            <div class="col-md-6">
+              <label for="userName" class="signupForm_label form-label visually-hidden">Username</label>
+              <input type="text" id="userName" name="userName" class="signupForm_input form-control form-control-lg"
+                     placeholder="Username" autocomplete="username"
+                     value="<%= locals.formData ? formData.userName : '' %>" required>
+            </div>
+          </div>
+
+          <div class="formGroup mb-3">
+            <label for="email" class="signupForm_label form-label visually-hidden">Email</label>
+            <input type="email" id="email" name="email" class="signupForm_input form-control form-control-lg"
+                   placeholder="Email" autocomplete="email"
+                   value="<%= locals.formData ? formData.email : '' %>" required>
+          </div>
+
+          <div class="formGroup mb-3">
+            <label for="password" class="signupForm_label form-label visually-hidden">Password</label>
+            <input type="password" id="password" name="password" class="signupForm_input form-control form-control-lg"
+                   placeholder="Password" autocomplete="new-password" required>
+          </div>
+
+          <div class="formGroup mb-3">
+            <label for="confirmPassword" class="signupForm_label form-label visually-hidden">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" class="signupForm_input form-control form-control-lg"
+                   placeholder="Confirm Password" autocomplete="new-password" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill mt-3">Create My Account</button>
+
+          <p class="signupForm_switch text-center mt-3 mb-0">Already have an account? <a href="/login" class="link-secondary">Log In</a></p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- <section class="photoStrip d-flex gap-4 overflow-hidden py-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+    <img src="#" alt="photo" class="photoStrip_image rounded-4">
+  </section> -->
+
+</main>
 
 <%- include('partials/footer') -%>

@@ -1,55 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Needful Things</title>
-</head>
-<body>
-    <header>
-        <h1>Good tech. Great Neighbors</h1>
-        <p> Give used electronics a second life in your neighboorhood</p>
-    </header>
-    <main>
-        <section id="searchNav">
-        <label for="siteSearch">Search the site:</label>
-            <input type="search" id="siteSearch" name="q" />
-            <button>Search</button> 
-            <a class = "button" href="/ShowMap" target="_blank">Show Map</a>
+<%- include('partials/header') %>
+        <main class="container-fluid py-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h1 class="card-title">Good tech. Great neighbors</h1>
+                    <p class="card-text text-muted">Give used electronics a second life in our neighborhood</p>
+                </div>
+            </div>
 
-            <label for="postType">Choose a post type</label>
-            <select name="postType" id="postType">
-            <option value="give">Give</option>
-            <option value="need">Need</option>
-            <option value="need">All</option>
-            </select>
+            <form id="searchNav" method="GET" class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                <label for="siteSearch" class="visually-hidden">Search the site</label>
+                <input type="search" id="siteSearch" name="q" class="form-control w-auto flex-grow-1" value="<%= query.q || '' %>">
 
-              <label for="itemCategory">Choose a item category</label>
-            <select name="itemCategory" id="itemCategory">
-            <option value="camera">Camera</option>
-            <option value="computer">Computer</option>
-            <option value="games">Games</option>
-             <option value="music">Music</option>
-            <option value="phone">Phone</option>
-            <option value="tablet">Tablets</option>
-             <option value="tv-monitor">TVs/Monitors</option>
-            <option value="accessories">Accessories</option>
-            <option value="miscellaneous">Miscellaneous</option>
-            </select>
+                <button type="submit" class="btn btn-primary">Search</button>
 
-            <label for="itemCondition">Choose a item condition</label>
-            <select name="itemCondition" id="itemCondition">
-            <option value="new">New</option>
-            <option value="likeNew">Used - Like New</option>
-            <option value="good"> Used - Good</option>
-            <option value="fair"> Used - Fair</option>
-            </select>
-        </section>
-        <h2> Free Nearby</h2>
-        <section class="itemCards">
-            <div>show items cards here</div>
-        </section>
-    </main>
-    
-</body>
-</html>
+                <label for="postType" class="visually-hidden">Choose a post type</label>
+                <select name="postType" id="postType" class="form-select w-auto text-capitalize">
+                    <option value="">Post Type</option>
+                    <% postTypes.forEach(type => { %>
+                    <option value="<%= type %>" class="text-capitalize" <%= query.postType === type ? "selected" : "" %>><%= type %></option>
+                    <% }) %>
+                </select>
+
+                <label for="category" class="visually-hidden">Choose an item category</label>
+                <select name="category" id="category" class="form-select w-auto text-capitalize">
+                    <option value="">Category</option>
+                    <% categories.forEach(category => { %>
+                    <option value="<%= category %>" class="text-capitalize" <%= query.category === category ? "selected" : "" %>><%= category %></option>
+                    <% }) %>
+                </select>
+
+                <label for="condition" class="visually-hidden">Choose an item condition</label>
+                <select name="condition" id="condition" class="form-select w-auto text-capitalize">
+                    <option value="">Condition</option>
+                    <% conditions.forEach(condition => { %>
+                    <option value="<%= condition %>" class="text-capitalize" <%= query.condition === condition ? "selected" : "" %>><%= condition %></option>
+                    <% }) %>
+                </select>
+
+                <a class="btn btn-secondary ms-auto" href="/map">Show Map</a>
+            </form>
+
+            <h2 class="h5">Free nearby</h2>
+
+            <% if (listings.length === 0) { %>
+                <p>No listings match your filters.</p>
+            <% } else { %>
+                <section class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3">
+                    <% listings.forEach(listing => { %>
+                    <div class="col">
+                        <div class="card h-100">
+                            <div class="ratio ratio-4x3">
+                                <% if (listing.img) { %>
+                                    <img src="<%= listing.img %>" alt="<%= listing.title %>" class="card-img-top object-fit-cover">
+                                <% } else { %>
+                                    <div class="d-flex align-items-center justify-content-center bg-light text-muted">Photo</div>
+                                <% } %>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="card-title">
+                                        <a href="/listings/<%= listing._id %>" class="stretched-link text-reset text-decoration-none"><%= listing.title %></a>
+                                    </h6>
+                                    <i class="far fa-heart"></i>
+                                </div>
+                                <% if (listing.condition) { %>
+                                    <p class="card-text small text-muted text-capitalize mb-0">Condition: <%= listing.condition %></p>
+                                <% } %>
+                                <p class="card-text small text-muted">Date posted: <%= new Date(listing.createdAt).toLocaleDateString() %></p>
+                            </div>
+                        </div>
+                    </div>
+                    <% }) %>
+                </section>
+            <% } %>
+        </main>
+
+    <%- include('partials/footer') %> 
