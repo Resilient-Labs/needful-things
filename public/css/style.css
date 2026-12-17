@@ -240,3 +240,106 @@ h1, h2, h3, h4 {
 .hero {
   background: url('/imgs/map.png') center / cover no-repeat;
 }
+
+/*============================LOGIN + SIGN UP PAGES==================================*/
+
+.sloganCard {
+  background-color: var(--color-border);
+}
+
+.sloganCard_title {
+  font-weight: var(--weight-bold);              
+  font-size: var(--text-h2);                
+  line-height: var(--lh-h2);
+  letter-spacing: var(--letter-spacing-caps);   
+  color: var(--color-text-muted);              
+}
+
+.sloganCard_text {
+  color: var(--color-text-muted);            
+}
+
+.signupForm_title,
+.loginForm_title {
+  color: var(--color-text-muted);
+}
+
+.signupForm_input,
+.formInput {
+  border: 2px solid var(--color-text-muted);  
+  border-radius: var(--radius-s);     
+  background-color: var(--color-bg);      
+  font-weight: var(--weight-light);
+}
+
+.signupForm_input:focus,
+.formInput:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.signupForm_input:not(:placeholder-shown),
+.formInput:not(:placeholder-shown) {
+  background-color: var(--color-secondary);  
+  border-color: var(--color-secondary-dark); 
+}
+
+.signupForm_error,
+.formError {
+  background-color: var(--color-white);
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius-s);
+  color: var(--color-error);
+}
+
+.signupForm .btn-primary,
+.loginForm .btn-primary {
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+  --bs-btn-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-primary-light);
+  --bs-btn-hover-border-color: var(--color-primary-light);
+  --bs-btn-hover-color: var(--color-primary);
+  --bs-btn-active-bg: var(--color-primary-dark);
+  --bs-btn-active-border-color: var(--color-primary-dark);
+  --bs-btn-active-color: var(--color-white);
+  font-weight: var(--weight-light);
+}
+
+.signupForm_switch,
+.formSwitch {
+  color: var(--color-text-muted);
+}
+
+.signupForm_switch a,
+.formSwitch a {
+  color: var(--color-text-muted);
+}
+
+.signupForm_switch a:hover,
+.formSwitch a:hover {
+  color: var(--color-primary);
+}
+
+.photoStrip_image {
+  height: 240px; 
+  width: auto;  
+  flex-shrink: 0;  
+  object-fit: cover;
+  background-color: var(--color-border); 
+}
+
+.authMain {
+  min-height: calc(100vh - 100px);
+}
+
+@media (max-width: 991.98px) {
+  .sloganCard_title {
+    font-size: var(--text-h3);          
+    line-height: var(--lh-h3);
+    
+  }
+  .photoStrip_image {
+    height: 160px;
+  }
+}
