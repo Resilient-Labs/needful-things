@@ -13,8 +13,7 @@ function buildFilter(query) {
     let postType = query.postType
     let category = query.category
     let condition = query.condition
-    let neighborhood = query.neighborhood
-
+    let neighborhood = typeof query.neighborhood === "string" ? query.neighborhood.trim().toLowerCase() : ""
 
 
 
