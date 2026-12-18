@@ -81,6 +81,10 @@
                             <%= listings[i].condition || 'Not specified' %>
                           </span></p>
 
+                           <h5 class="small text-secondary mb-0 fw-bold">Neighborhood: <span class="text-capitalize fw-bold">
+                            <%= neighborhoodBySpot[listings[i].meetupSpot] || 'Not set' %>
+                          </span></h5>
+
                         <p class="small mb-0">
                           Status:
                           <% if (listings[i].status==='pending' ) { %>
