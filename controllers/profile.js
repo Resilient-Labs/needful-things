@@ -2,7 +2,7 @@
 const User = require('../models/User');
 const Listing = require("../models/Listing");
 const validator = require("validator");
-
+const meetupSpots = require("../config/meetupSpots");
 module.exports = {
   getProfile: async (req, res, next) => {
     try {
@@ -17,10 +17,15 @@ module.exports = {
         postType: "need",
       }).sort({ createdAt: "desc" });
 
+      const neighborhoodBySpot = {}
+      meetupSpots.forEach((spot)=>{
+        neighborhoodBySpot[spot.key] = spot.neighborhood
+      })
      res.render("profile.ejs", {
   gives: giveListings,
   needs: needListings,
   listings: [...giveListings, ...needListings],
+  neighborhoodBySpot, 
   user: req.user,
 });
     } catch (err) {
