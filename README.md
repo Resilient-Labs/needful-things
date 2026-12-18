@@ -25,7 +25,8 @@ The platform allows neighbors to donate and request electronics for free, withou
 
 ### Landing Page
 
-![Landing Page](docs/screenshots/landing.webp)
+<img width="2880" height="1564" alt="image" src="https://github.com/user-attachments/assets/88c9b698-72a2-4195-9557-a84eafcb50b6" />
+
 
 ### Browse Listings
 
