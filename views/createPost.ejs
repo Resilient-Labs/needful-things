@@ -5,12 +5,6 @@
 
     <h1 class="h4 mb-1">Create a post</h1>
 
-    <!-- <% if (locals.messages && messages.errors) { %>
-  <% messages.errors.forEach(el => { %>
-    <div class="alert alert-danger"><%= el.msg %></div>
-  <% }) %>
-<% } %> -->
-
     <form class="create-post-form"
           action="/listings"
           method="POST"
@@ -121,41 +115,7 @@
                           placeholder="What you need it for, must-haves, nice-to-haves..." class="form-control"></textarea>
 
             </div>
-
-
-            <!-- Specifications and included items -->
-
-            <div class="post-row">
-
-                <div class="post-field mb-2">
-
-                    <label for="specifications" class="form-label mb-1">
-                        Specifications
-                    </label>
-
-                    <textarea id="specifications"
-                              name="specifications"
-                              rows="2"
-                              placeholder="e.g. 16 GB RAM, 256 GB SSD" class="form-control"></textarea>
-
-                </div>
-
-                <div class="post-field mb-2">
-
-                    <label for="whatsIncluded" class="form-label mb-1">
-                        What's included
-                    </label>
-
-                    <textarea id="whatsIncluded"
-                              name="whatsIncluded"
-                              rows="2"
-                              placeholder="e.g. Laptop and USB-C charger" class="form-control"></textarea>
-
-                </div>
-
-            </div>
-
-
+            
             <!-- Meetup area -->
 
             <div class="post-field mb-2">
@@ -210,66 +170,12 @@
 
                     </label>
 
-
-                    <!--
-                    Commented out for now until the backend
-                    supports multiple images.
-
-                    Second picture:
-
-                    <label class="media-box">
-
-                        <span class="media-icon">+</span>
-                        <span>Add photo</span>
-
-                        <small class="gift-only">Required</small>
-
-                        <input type="file"
-                               name="extraImage"
-                               accept="image/*"
-                               aria-label="Photo 2">
-
-                    </label>
-                    -->
-
-
                     <%# Additional pictures - enable when backend supports them %>
 
                     <%# for (let i = 3; i <= 5; i++) { %>
 
-                    <!--
-                    <label class="gift-only media-box">
-
-                        <span class="media-icon">+</span>
-                        <span>Add photo</span>
-
-                        <input type="file"
-                               name="extraImage"
-                               accept="image/*"
-                               aria-label="Additional photo">
-
-                    </label>
-                    -->
 
                     <%# } %>
-
-
-                    <!--
-                    Optional video - commented out for now.
-
-                    <label class="gift-only media-box">
-
-                        <span class="media-icon">&#9654;</span>
-                        <span>Video</span>
-                        <small>Optional</small>
-
-                        <input type="file"
-                               name="video"
-                               accept="video/*"
-                               aria-label="Optional video">
-
-                    </label>
-                    -->
 
                 </div>
 
@@ -277,10 +183,6 @@
                     Upload a picture showing the condition of your device.
                 </p>
 
-                <!--
-                At least 2 pictures required, up to 5,
-                plus 1 optional video.
-                -->
 
             </div>
 
