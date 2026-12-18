@@ -45,7 +45,7 @@
             <h2 class="h5">Free nearby</h2>
 
             <% if (listings.length === 0) { %>
-                <p>No listings match your filters.</p>
+                                <%- include('partials/emptyListings', { variant: Object.keys(query).length ? 'search' : 'all' }) %>
             <% } else { %>
                 <section class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3">
                     <% listings.forEach(listing => { %>
