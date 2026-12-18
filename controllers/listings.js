@@ -102,10 +102,10 @@ module.exports = {
       if (req.body.status == 'pending'){
         req.flash("success", { msg: "Successfully changed status to 'pending'!"})
       }
-      res.redirect('/profile');
+      res.redirect('back');
     } catch (error) {
       console.log(error);
-      res.redirect('/profile');
+      res.redirect('back');
     }
   },
   deleteListing: async (req, res) => {
