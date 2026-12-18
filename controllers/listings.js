@@ -102,10 +102,10 @@ module.exports = {
       if (req.body.status == 'pending'){
         req.flash("success", { msg: "Successfully changed status to 'pending'!"})
       }
-      res.redirect('/profile');
+      res.redirect('back');
     } catch (error) {
       console.log(error);
-      res.redirect('/profile');
+      res.redirect('back');
     }
   },
   deleteListing: async (req, res) => {
@@ -122,10 +122,10 @@ module.exports = {
       await Comment.deleteMany({ listing: req.params.id });
       await Listing.deleteOne({ _id: req.params.id });
       req.flash("success", { msg: "Listing successfully deleted!"});
-      res.redirect('/profile');
+      res.redirect('back');
     } catch (err) {
       console.log(err);
-      res.redirect('/profile');
+      res.redirect('back');
     }
   },
 };

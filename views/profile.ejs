@@ -56,8 +56,8 @@
           <h2 class="h5 fw-bold mb-3">My Listings</h2>
 
           <% if (listings.length===0) { %>
-            <p class="text-secondary">No listings available.</p>
-            <% } %>
+                       <%- include('partials/emptyListings', { variant: 'mine' }) %>
+                       <% } %>
               <div class="profile-grid row row-cols-1 row-cols-md-2 g-3">
                 <% for (let i=0; i < listings.length; i++) { %>
 
