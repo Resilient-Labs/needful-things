@@ -4,7 +4,7 @@ const Listing = require("../models/Listing");
 const validator = require("validator");
 
 module.exports = {
-  getProfile: async (req, res) => {
+  getProfile: async (req, res, next) => {
     try {
       //name giveListing and needListing 
       const giveListings = await Listing.find({
@@ -25,7 +25,7 @@ module.exports = {
 });
     } catch (err) {
       console.log(err);
-      res.status(500).send("Server Error");
+      next(err);
     }
   },
   updateProfile: async (req,res) => {

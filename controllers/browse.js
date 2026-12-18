@@ -2,7 +2,7 @@ const Listing = require("../models/Listing");
 const buildFilter = require("../helpers/buildFilter");
 
 module.exports = {
-    getListings: async (req, res) => {
+    getListings: async (req, res, next) => {
         try {
             const filter = buildFilter(req.query)
             const listings = await Listing.find(filter)
@@ -26,8 +26,8 @@ module.exports = {
             });
         }
         catch (err) {
-            console.log(err)
-            res.status(500).send("Could not load listings")
-        }
+            console.log(err);
+            next(err);
     }
+}
 }
