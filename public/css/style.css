@@ -238,7 +238,7 @@ h1, h2, h3, h4 {
     }
 
 .hero {
-  background: url('/imgs/backgroundHero_map.webp') center / cover no-repeat;
+  background: url('/imgs/backM.jpg') center / cover no-repeat;
 }
 /* Keep footer at the bottom on desktop */
 body {
